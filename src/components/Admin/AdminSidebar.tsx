@@ -12,7 +12,8 @@ import {
   X,
   Users,
   Briefcase,
-  FileText
+  FileText,
+  Calendar
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
@@ -30,6 +31,11 @@ const sidebarItems = [
     title: 'Lead Management',
     href: '/admin/leads',
     icon: Users,
+  },
+  {
+    title: 'GITEX Submissions',
+    href: '/admin/gitex',
+    icon: Calendar,
   },
   {
     title: 'Career Posts',
