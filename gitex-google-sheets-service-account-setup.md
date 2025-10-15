@@ -14,7 +14,7 @@ The Google Sheets API requires OAuth2 authentication with a service account, not
 
 ## Step 2: Create Service Account
 
-1. Go to "APIs & Services" > "Credentials"
+1. Go to "APIs & Services" > "Credentials" 
 2. Click "Create Credentials" > "Service Account"
 3. Fill in the details:
    - **Service account name**: `gitex-form-service`
