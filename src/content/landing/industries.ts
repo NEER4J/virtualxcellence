@@ -1,13 +1,11 @@
 import { clips, media } from "@/content/media";
-import type { Backdrop, HeroSpec, Visual } from "./types";
+import type { Backdrop, HeroSpec } from "./types";
 
 export interface IndustryLanding {
   hero: HeroSpec;
   /** An example of one ordinary case, told in four steps. */
   story: { title: string; intro: string; steps: { title: string; text: string }[] };
   offerTitle: string;
-  /** One picture per offer in industries.ts, in the same order. */
-  visuals: Visual[];
   enquireTitle: string;
   enquireBack: Backdrop;
 }
@@ -34,13 +32,6 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { title: "The record is kept", text: "The reason, the answer and the time are stored for audit." },
     ] },
     offerTitle: "Built for regulated work",
-    visuals: [
-      { k: "phone", t: "Accounts", r: ["Everyday  $3,204", "Savings  $18,900", "Card  -$412"], b: "Send money" },
-      { k: "flow", r: ["Card checked", "Payment routed", "Settled", "Receipt sent"] },
-      { k: "gauge", v: 22, n: "22 / 100", t: "Risk score, cleared below 40" },
-      { k: "cols", t: "Products by age group", r: [["18", 34], ["30", 62], ["45", 80], ["60", 48]], hi: 2 },
-      { k: "layers", r: ["Mobile and web", "Open APIs", "Core banking"] },
-    ],
     enquireTitle: "Which service would you improve first?", enquireBack: b(media.finance.src, "50% 46%"),
   },
   retail: {
@@ -62,13 +53,6 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { title: "She returns it in store", text: "The stock count, refund and history update together." },
     ] },
     offerTitle: "What we build for retailers",
-    visuals: [
-      { k: "phone", t: "Autumn coats", r: ["Wool coat  $189", "Rain shell  $120", "Parka  $240"], b: "Add to bag" },
-      { k: "hub", c: "One stock count", n: ["Shopify", "WooCommerce", "SAP", "Stripe"] },
-      { k: "rows", t: "Shown to Maya", r: [["Scarf", "Bought the coat", "First"], ["Gloves", "Same colour", "Second"]] },
-      { k: "line", t: "Page load, seconds", a: [82, 70, 52, 40, 28, 22], l: ["Mobile shop"] },
-      { k: "gauge", v: 12, n: "12", t: "Fraud risk out of 100: approved" },
-    ],
     enquireTitle: "Where does stock let you down?", enquireBack: b(media.retail.src, "50% 22%"),
   },
   manufacturing: {
@@ -77,7 +61,7 @@ export const industryLandings: Record<string, IndustryLanding> = {
       title: "Hear about the fault before the line stops",
       lead: "Predictive maintenance, quality control, connected equipment and supply chain systems.",
       cards: [
-        { tone: "dark", label: "Press 4, bearing temperature", visual: { k: "line", a: [34, 36, 35, 40, 46], b: [46, 58, 74], l: ["Now", "Next week"] } },
+        { tone: "dark", label: "Press 4, bearing temperature", visual: { k: "trend", a: [34, 36, 35, 40, 46], b: [46, 58, 74], l: ["Now", "Next week"] } },
         { tone: "white", label: "Line 2, this shift", visual: { k: "rows", r: [["Robot arm", "", "Running"], ["Conveyor", "", "Running"], ["Press 4", "", "!Service Friday"]] } },
         { tone: "glass", label: "Works with older machines", say: "Add a sensor| before you buy a new press." },
         { tone: "soft", label: "First, we check", say: "Is there enough| failure history?" },
@@ -90,13 +74,6 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { title: "The part is waiting", text: "Stock is checked and the bearing is ordered the same day." },
     ] },
     offerTitle: "From the machine to the plan",
-    visuals: [
-      { k: "rows", t: "Line 2", r: [["Robot arm", "61 °C", "Normal"], ["Press 4", "78 °C", "!Rising"], ["Oven", "204 °C", "Normal"]] },
-      { k: "line", t: "Press 4, vibration", a: [30, 32, 31, 38, 47], b: [47, 60, 78], l: ["Measured", "Expected"] },
-      { k: "matrix", c: ["Edge", "Weld", "Paint"], r: [["Part 118", [1, 1, 1]], ["Part 119", [1, 0, 1]], ["Part 120", [1, 1, 1]]] },
-      { k: "feed", r: [["Mon", "Steel leaves the supplier"], ["Wed", "!Port delay, two days"], ["Wed", "Second supplier booked"], ["Fri", "Line stays on plan"]] },
-      { k: "gantt", t: "This week", c: ["Mon", "Tue", "Wed", "Thu", "Fri"], r: [["Order 88", 0, 2], ["Order 91", 1, 3], ["Service", 4, 1]] },
-    ],
     enquireTitle: "Which machine worries you most?", enquireBack: b(media.factory.src, "50% 34%"),
   },
   government: {
@@ -118,14 +95,6 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { title: "The answer arrives", text: "The applicant sees the decision and the reason for it." },
     ] },
     offerTitle: "Where we can help",
-    visuals: [
-      { k: "phone", t: "My services", r: ["Renew a permit", "Book an appointment", "Check a status"], b: "Continue" },
-      { k: "doc", t: "Application 3307", f: [["Name", "A. Rahman"], ["Date", "12 May"], ["Signature", "Unclear"]] },
-      { k: "chat", m: ["?Which form for a home business?", "Form B-12. It replaced B-9 in March."], s: "Licensing guide, section 4" },
-      { k: "hub", c: "Shared record", n: ["Tax", "Permits", "Transport", "Health"] },
-      { k: "layers", r: ["Public website", "Protected services", "In-country hosting"] },
-      { k: "rows", t: "Handover", r: [["Run the service", "", "Trained"], ["Fix a fault", "", "Trained"], ["Add a form", "", "!Next week"]] },
-    ],
     enquireTitle: "Which service gets the most complaints?", enquireBack: b(media.columns.src, "50% 60%"),
   },
   healthcare: {
@@ -147,13 +116,6 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { title: "The plan is followed", text: "The prescription, reminder and bill go out without re-typing." },
     ] },
     offerTitle: "Systems that support care",
-    visuals: [
-      { k: "rows", t: "For review by a clinician", r: [["Scan 2204", "", "!Look first"], ["Scan 2205", "", "Routine"], ["Scan 2206", "", "Routine"]] },
-      { k: "phone", t: "My care", r: ["Tuesday, 10:20", "Repeat prescription", "Lab results"], b: "Join video visit" },
-      { k: "line", t: "Flu visits per week", a: [28, 34, 46, 60], b: [60, 78, 88, 70], l: ["Seen", "Expected"] },
-      { k: "chat", m: ["Good morning. How is the knee?", "?Better. I can use the stairs.", "Good. Let's lower the dose."], s: "Video visit, 10:20" },
-      { k: "feed", r: [["10:18", "Dr. Osei opened the record"], ["10:41", "Prescription added"], ["11:02", "!Access from billing refused"]] },
-    ],
     enquireTitle: "Where does paperwork slow care down?", enquireBack: b(media.healthcare.src, "50% 44%"),
   },
   education: {
@@ -175,13 +137,6 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { title: "Records stay right", text: "Attendance and marks update once, everywhere." },
     ] },
     offerTitle: "For the classroom and the office",
-    visuals: [
-      { k: "phone", t: "My courses", r: ["Biology, 82%", "Algebra, 64%", "History, new"], b: "Continue lesson" },
-      { k: "rows", t: "Enrolment", r: [["Forms", "412", "Read"], ["Fees", "398", "Matched"], ["Missing", "14", "!Contact"]] },
-      { k: "bars", t: "Lesson formats used", r: [["Video", 70, "70%"], ["Text and audio", 55, "55%"], ["Captions on", 88, "88%"]] },
-      { k: "cols", t: "Class results", r: [["D", 18], ["C", 46], ["B", 82], ["A", 54]], hi: 2 },
-      { k: "board", c: [["Draft", ["Unit 7"]], ["Review", ["!Unit 6"]], ["Live", ["Unit 4", "Unit 5"]]] },
-    ],
     enquireTitle: "What would help your teachers most?", enquireBack: { ...clips.classroom, focus: "50% 30%" },
   },
 };

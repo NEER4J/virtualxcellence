@@ -2,18 +2,18 @@
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/site/Icons";
 import type { Backdrop, ScreenFeature } from "@/content/landing/types";
-import Screen from "./Screen";
+import AppWindow from "@/components/mock/AppWindow";
+import type { AppSpec } from "@/components/mock/types";
 import Photo from "@/components/site/Photo";
 
 const STEP = 7000;
 
 /** Tabs across the top, one large screen below. Moves on by itself until someone takes over. */
-const Explorer = ({ app, items, back }: { app: string; items: ScreenFeature[]; back: Backdrop }) => {
+const Explorer = ({ app, items, back }: { app: AppSpec; items: ScreenFeature[]; back: Backdrop }) => {
   const [on, setOn] = useState(0);
   const [auto, setAuto] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
-  const nav = items.map((i) => i.title);
   const f = items[on];
 
   useEffect(() => {
@@ -60,7 +60,7 @@ const Explorer = ({ app, items, back }: { app: string; items: ScreenFeature[]; b
           <p>{f.text}</p>
           {f.items && <ul>{f.items.map((x) => <li key={x}>{x}</li>)}</ul>}
         </div>
-        <div className="xp__screen" key={`s${on}`}><Screen app={app} nav={nav} on={on} title={f.title} spec={f.screen} /></div>
+        <div className="xp__screen" key={`s${on}`}><AppWindow app={app} spec={f.win} main={f.main} /></div>
       </div>
     </div>
   );

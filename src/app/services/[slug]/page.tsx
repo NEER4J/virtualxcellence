@@ -16,6 +16,7 @@ import { solutionForService, solutions } from "@/content/solutions";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 import PageSchema from "@/components/SEO/PageSchema";
+import { servicePictures } from "@/content/landing/pictures-services";
 import RelatedReading from "@/components/site/RelatedReading";
 import { seo } from "@/content/seo";
 import { service } from "@/lib/schema";
@@ -59,9 +60,9 @@ export default async function ServicePage({ params }: Props) {
 
   const sections: Record<SectionKey, ReactNode> = {
     logos: <LogoStrip />,
-    shift: <ShiftShow title={l.shiftTitle} look={plan.shift || "rows"} app={s.title} rows={problems.map((p, i) => [p.replace(/\.$/, ""), l.answers[i]])} />,
-    features: <Showcase id={`services/${s.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={s.offers.map((o, i) => ({ ...o, visual: l.visuals[i] }))} />,
-    results: <Try id={s.slug} />,
+    shift: <ShiftShow title={l.shiftTitle} look={plan.shift || "rows"} app={s.title} photos={plan.photos} rows={problems.map((p, i) => [p.replace(/\.$/, ""), l.answers[i]])} />,
+    features: <Showcase id={`services/${s.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={s.offers.map((o, i) => ({ ...o, visual: servicePictures[s.slug][i] }))} />,
+    results: <Try id={s.slug} back={plan.stage[plan.stage.length - 1]} />,
     steps: plan.steps === "strips" ? <StripSteps title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} photos={plan.photos} /> : plan.steps === "track" ? <TrackSteps title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} /> : <StepsOn title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} back={l.stepsBack} />,
     approach: (
       <Collage photos={plan.pics} note={plan.note} flip={plan.flip}>

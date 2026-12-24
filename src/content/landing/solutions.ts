@@ -1,5 +1,5 @@
 import { clips, media } from "@/content/media";
-import type { Backdrop, HeroSpec, Visual } from "./types";
+import type { Backdrop, HeroSpec } from "./types";
 
 export interface SolutionLanding {
   hero: HeroSpec;
@@ -7,8 +7,6 @@ export interface SolutionLanding {
   /** One reply per situation in solutions.ts, in the same order. */
   answers: string[];
   offerTitle: string;
-  /** One picture per capability in solutions.ts, in the same order. */
-  visuals: Visual[];
   enquireTitle: string;
   enquireBack: Backdrop;
   /** true puts the offer before the comparison. */
@@ -33,14 +31,6 @@ export const solutionLandings: Record<string, SolutionLanding> = {
     shiftTitle: "If this sounds familiar",
     answers: ["Ask once, and get the answer with its source", "Documents read and checked, with odd cases sent to a person", "A pilot built inside your systems, with your own test cases", "Models hosted on your premises or in a private cloud"],
     offerTitle: "What AI can take off your desk",
-    visuals: [
-      { k: "chat", m: ["?What's our warranty on model 40?", "Three years for parts, one year for labour."], s: "Warranty terms 2026, page 4" },
-      { k: "flow", r: ["Email read", "Order found in the ERP", "!Over the limit: ask a manager", "Reply sent and logged"] },
-      { k: "line", t: "Orders per week", a: [40, 48, 44, 58, 62], b: [62, 70, 78, 74], l: ["Actual", "Forecast"] },
-      { k: "layers", r: ["Your staff", "Private model", "Your data centre"] },
-      { k: "hub", c: "Assistant", n: ["SAP", "Salesforce", "Google Workspace", "Zendesk"] },
-      { k: "rows", t: "Before each release", r: [["Accuracy test", "", "Passed"], ["Misuse test", "", "Passed"], ["Owner sign-off", "", "!Waiting"]] },
-    ],
     enquireTitle: "Which process would you start with?", enquireBack: b(media.dusk.src),
   },
   "digital-engineering-cloud": {
@@ -58,14 +48,6 @@ export const solutionLandings: Record<string, SolutionLanding> = {
     shiftTitle: "What slows teams down, and what we do about it",
     answers: ["Replaced piece by piece, with every decision written down", "APIs that move the data, and check it on the way", "Every cost given an owner, and idle services switched off", "Automated tests and releases, with a way back each time"],
     offerTitle: "Everything from first line to steady running", offerFirst: true,
-    visuals: [
-      { k: "phone", t: "Approvals", r: ["Purchase, $1,280", "Leave, 3 days", "Travel, Calgary"], b: "Review next" },
-      { k: "gantt", t: "Replacing a core system", c: ["Q1", "Q2", "Q3", "Q4"], r: [["Orders", 0, 2], ["Stock", 1, 2], ["Billing", 2, 2]] },
-      { k: "hub", c: "ERP", n: ["Shopify", "Salesforce", "Power BI"] },
-      { k: "bars", t: "Monthly cloud bill", r: [["Before review", 100, "$42k"], ["After", 63, "$26k"]] },
-      { k: "code", t: "pipeline", l: ["$ push to main", "+ 214 tests passed", "+ deployed", "rollback ready"] },
-      { k: "rows", t: "Tonight", r: [["Patches", "", "Applied"], ["Backups", "", "Checked"], ["Disk, db-2", "", "!Growing"]] },
-    ],
     enquireTitle: "Have something to build or replace?", enquireBack: b(media.developer.src, "50% 30%"),
   },
   "cybersecurity-resilience": {
@@ -83,14 +65,6 @@ export const solutionLandings: Record<string, SolutionLanding> = {
     shiftTitle: "From worry to a plan",
     answers: ["An evidence pack mapped to the framework they asked about", "An owner and an action for every alert that matters", "Recovery rehearsed, timed and improved", "Controls for AI and cloud designed in, not added later"],
     offerTitle: "Six layers of protection",
-    visuals: [
-      { k: "cols", t: "Gaps by impact", r: [["High", 88], ["Medium", 60], ["Low", 34]], hi: 0 },
-      { k: "layers", r: ["Identity", "Network and data", "Applications"] },
-      { k: "rows", t: "Evidence", r: [["Access review", "June", "Current"], ["Risk register", "May", "Current"], ["Supplier list", "2024", "!Update"]] },
-      { k: "code", t: "security checks", l: ["$ scan dependencies", "- 1 package needs an update", "+ no secrets in the code"] },
-      { k: "feed", r: [["02:14", "!Alert raised"], ["02:20", "Lead called"], ["02:45", "Machine isolated"], ["04:10", "Service restored"]] },
-      { k: "gauge", v: 82, n: "2 h 50", t: "Last recovery test, against a 4-hour target" },
-    ],
     enquireTitle: "Want to know where you stand?", enquireBack: b(media.server.src, "50% 30%"),
   },
   "advisory-managed-services": {
@@ -108,14 +82,6 @@ export const solutionLandings: Record<string, SolutionLanding> = {
     shiftTitle: "When it's time to call",
     answers: ["The judgement for the days you need, without the salary", "One sequence, with costs and a decision after each stage", "A trained team that takes the routine work", "A written opinion from someone with nothing to sell"],
     offerTitle: "People and plans you can lean on",
-    visuals: [
-      { k: "gantt", t: "Technology roadmap", c: ["Q1", "Q2", "Q3", "Q4"], r: [["Stabilize", 0, 2], ["Launch mobile", 1, 2], ["New market", 2, 2]] },
-      { k: "line", t: "Cash forecast", a: [60, 56, 64, 58], b: [58, 50, 62, 80], l: ["Actual", "Forecast"] },
-      { k: "board", c: [["First", ["Fix data"]], ["Next", ["!New CRM"]], ["Later", ["Mobile", "AI"]]] },
-      { k: "flow", r: ["Request arrives", "Checked once, not three times", "!Exception goes to a manager", "Done the same day"] },
-      { k: "rows", t: "Today's queue", r: [["Order status", "61%", "Answered"], ["Returns", "22%", "Answered"], ["Complaints", "17%", "!To a person"]] },
-      { k: "compare", c: ["Keep", "Upgrade", "Replace"], r: [["Cost", "Low", "Mid", "High"], ["Risk", "High", "Low", "Mid"]], hi: 1 },
-    ],
     enquireTitle: "What decision is in front of you?", enquireBack: b(media.meeting.src, "50% 40%"),
   },
 };

@@ -8,6 +8,7 @@ import { company, history, locations, yearsInBusiness } from "@/content/company"
 import type { FeatureSpec, HeroSpec } from "@/content/landing/types";
 import { clips, media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
+import { principlePictures } from "@/content/landing/pictures-company";
 import PageSchema from "@/components/SEO/PageSchema";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
@@ -16,12 +17,12 @@ export const revalidate = 300;
 export const generateMetadata = (): Promise<Metadata> => pageMeta("/about");
 
 const principles: FeatureSpec[] = [
-  { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover.", visual: { k: "feed", r: [["May", "You meet your lead"], ["Jul", "Same person, first release"], ["Oct", "Same person, handover"]] } },
-  { title: "Evidence over claims", text: "We record a baseline first, so results can be checked by someone other than us.", visual: { k: "bars", r: [["Before we start", 100, "12 min"], ["After the pilot", 40, "5 min"]] } },
-  { title: "People approve what matters", text: "Automation handles routine cases. Decisions with consequences go to a person.", visual: { k: "flow", r: ["Invoice matches: posted", "Address change: updated", "!New bank details: a person decides"] } },
-  { title: "You own the work", text: "Code, documentation and data sit in your accounts, and you can continue without us.", visual: { k: "layers", r: ["Your data", "Your code", "Your accounts"] } },
-  { title: "Security from the start", text: "Access rules, logging and review are part of the first release.", visual: { k: "matrix", c: ["Read", "Change", "Approve"], r: [["Team", [1, 0, 0]], ["Lead", [1, 1, 0]], ["Owner", [1, 1, 1]]] } },
-  { title: "Straight answers", text: "If we're not the right supplier, we'd rather say so in the first meeting.", visual: { k: "chat", m: ["?Should we build our own model?", "Not for this. A simple rule does the job, and costs less."] } },
+  { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover.", visual: principlePictures[0] },
+  { title: "Evidence over claims", text: "We record a baseline first, so results can be checked by someone other than us.", visual: principlePictures[1] },
+  { title: "People approve what matters", text: "Automation handles routine cases. Decisions with consequences go to a person.", visual: principlePictures[2] },
+  { title: "You own the work", text: "Code, documentation and data sit in your accounts, and you can continue without us.", visual: principlePictures[3] },
+  { title: "Security from the start", text: "Access rules, logging and review are part of the first release.", visual: principlePictures[4] },
+  { title: "Straight answers", text: "If we're not the right supplier, we'd rather say so in the first meeting.", visual: principlePictures[5] },
 ];
 
 const hero: HeroSpec = {

@@ -83,33 +83,43 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
   > .vx-btn { min-height: 40px; padding: 8px 20px; font-size: 14px; }
 }
 
-/* Mega menu: links ease in one after another using --i */
+/* Mega menu. Computers: one shared panel (.vx-mega) glides to the open menu's height while contents cross-fade.
+   Header.tsx sets --mega (height / 1000), --tab-x and --tab-w. Only transform and opacity move, so it stays smooth. */
 .vx-menu {
   li > a > span, &__all { display: inline-flex; align-items: center; gap: 8px; svg { flex: none; width: 18px; height: 18px; } }
   li small { display: block; color: var(--vx-muted); }
   &__all { font-weight: var(--vx-mid); }
   &__card { position: relative; overflow: hidden; color: #fff; img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } &::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(16, 16, 17, .86)); } span { position: relative; z-index: 1; } &:hover { color: #fff; } }
 }
-.vx-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(16, 16, 17, .45); opacity: 0; pointer-events: none; transition: opacity .35s; @media (min-width: 1200px) { &.is-on { opacity: 1; } } }
+.vx-mega, .vx-nav__line { display: none; }
+.vx-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(16, 16, 17, .4); opacity: 0; pointer-events: none; transition: opacity .32s ease; @media (min-width: 1200px) { &.is-on { opacity: 1; transition-duration: .45s; } } }
 
 @media (min-width: 1200px) {
-  .vx-menu {
-    position: absolute; z-index: 1; top: 100%; left: 0; right: 0; max-height: calc(100svh - var(--vx-header)); background: #fff; overflow: hidden auto;
-    visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .28s cubic-bezier(.5, 0, .75, 0), visibility 0s .28s;
+  .vx-header { --glide: cubic-bezier(.32, .72, 0, 1); }
+  .vx-header__bar { position: relative; z-index: 2; background: #fff; }
+  .vx-mega { display: block; position: absolute; z-index: 0; top: 100%; left: 0; right: 0; height: 1000px; background: #fff; transform: scaleY(var(--mega, 0)); transform-origin: top; transition: transform .36s var(--glide); pointer-events: none; .has-menu > & { transition-duration: .5s; } .is-switching > & { transition-duration: .42s; } }
+  .vx-nav__line { display: block; position: absolute; z-index: 3; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--vx-ink); opacity: 0; transform: translateX(var(--tab-x, 0)) scaleX(var(--tab-w, .5)); transform-origin: left; transition: opacity .2s; pointer-events: none; .has-menu & { opacity: 1; } .is-switching & { transition: opacity .2s, transform .42s var(--glide); } }
+  .vx-nav { position: relative; }
 
-    .is-open > & { z-index: 2; visibility: visible; clip-path: inset(0); transition: clip-path .55s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  .vx-menu {
+    position: fixed; z-index: 1; top: calc(var(--vx-header) + 1px); left: 0; right: 0; max-height: calc(100svh - var(--vx-header)); overflow: hidden auto; overscroll-behavior: contain;
+    visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .16s ease, transform .3s ease, visibility 0s .3s;
+    .is-before > & { transform: translateX(-36px); } .is-after > & { transform: translateX(36px); }
+    .is-open > & { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .32s .07s ease, transform .5s .02s var(--glide), visibility 0s; }
+
     &__in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 64px; padding: 52px max(24px, calc((100vw - 1240px) / 2)) 64px; }
-    &__lead, li, &__card { opacity: 0; transform: translateY(22px); transition: opacity .15s, transform .15s; }
-    .is-open > & &__lead, .is-open > & li, .is-open > & &__card { opacity: 1; transform: none; transition: opacity .5s calc(.08s + var(--i) * .045s), transform .7s calc(.08s + var(--i) * .045s) cubic-bezier(.22, 1, .36, 1); }
+    &__lead, li, &__card { transform: translateY(12px); transition: transform .3s; }
+    .is-open > & :is(.vx-menu__lead, li, .vx-menu__card) { transform: none; transition: transform .6s calc(.04s + var(--i) * .035s) var(--glide); }
+    .is-switching & :is(.vx-menu__lead, li, .vx-menu__card) { transform: none; transition: none; }
 
     &__lead { display: flex; flex-direction: column; align-items: start; p { font-size: 32px; font-weight: var(--vx-title); line-height: 1.1; letter-spacing: -.02em; } > span { max-width: 26ch; margin-top: 12px; font-size: 15px; color: var(--vx-muted); } }
-    &__all { margin-top: auto; padding: 9px 16px; border-radius: 99px; background: #ececea; font-size: 14px; transition: background-color .2s; &:hover { background: var(--vx-ink); color: #fff; } }
+    &__all { margin-top: auto; padding: 9px 16px; border-radius: 99px; background: #ececea; font-size: 14px; transition: background-color .2s, color .2s; &:hover { background: var(--vx-ink); color: #fff; } }
     ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 0 40px; }
-    li a { display: block; padding: 18px 0 22px; border-top: 1px solid var(--vx-line); transition: border-color .25s; > span { font-size: 17px; font-weight: var(--vx-mid); line-height: 1.35; letter-spacing: -.005em; svg { color: var(--vx-red); opacity: 0; transform: translate(-8px, 8px); transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1); } } small { margin-top: 4px; font-size: 14px; line-height: 1.55; }
+    li a { display: block; padding: 18px 0 22px; border-top: 1px solid var(--vx-line); transition: border-color .25s; > span { font-size: 17px; font-weight: var(--vx-mid); line-height: 1.35; letter-spacing: -.005em; svg { color: var(--vx-red); opacity: 0; transform: translate(-8px, 8px); transition: opacity .25s, transform .35s var(--glide); } } small { margin-top: 4px; font-size: 14px; line-height: 1.55; }
       &:hover, &:focus-visible { border-color: var(--vx-ink); color: var(--vx-ink); > span svg { opacity: 1; transform: none; } } }
-    &__card { display: flex; align-items: end; min-height: 250px; padding: 20px; border-radius: 16px; img { transform: scale(1.12); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); } span { font-size: 17px; font-weight: var(--vx-mid); line-height: 1.4; letter-spacing: -.005em; } }
-    .is-open > & &__card img { transform: none; } .is-open > & &__card:hover img { transform: scale(1.05); }
+    &__card { display: flex; align-items: end; min-height: 250px; padding: 20px; border-radius: 16px; background: #dededb; img { transition: transform .9s var(--glide); } &:hover img { transform: scale(1.05); } span { font-size: 17px; font-weight: var(--vx-mid); line-height: 1.4; letter-spacing: -.005em; } }
   }
+  @media (prefers-reduced-motion: reduce) { .vx-mega, .vx-nav__line, .vx-menu, .vx-menu * { transition: none !important; } }
 }
 
 @media (max-width: 1199px) {

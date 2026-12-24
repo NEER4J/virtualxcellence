@@ -20,8 +20,25 @@ const Count = ({ value, prefix = "", suffix = "" }: { value: number; prefix?: st
     frame = requestAnimationFrame(run);
     return () => cancelAnimationFrame(frame);
   }, [value]);
-  const digits = Number.isInteger(value) ? 0 : 1;
+  const digits = Number.isInteger(value) ? 0 : prefix === "$" ? 2 : 1;
   return <>{prefix}{n.toFixed(digits)}{suffix}</>;
+};
+
+/** How a figure moved over twelve weeks. The path is an example, between two example figures. */
+const Course = ({ from, to, after }: { from: number; to: number; after: boolean }) => {
+  const hi = Math.max(from, to) * 1.08, lo = Math.min(from, to) * 0.6;
+  const steps = [0, 0.02, 0.09, 0.2, 0.36, 0.5, 0.68, 0.8, 0.9, 0.95, 0.98, 1];
+  const y = (v: number) => 100 - ((v - lo) / (hi - lo)) * 100;
+  const line = steps.map((t, i) => `${((i / 11) * 100).toFixed(1)},${y(from + (to - from) * t).toFixed(1)}`).join(" ");
+  return (
+    <div className={`brd__course${after ? " is-after" : ""}`} aria-hidden="true">
+      <div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points={`0,100 ${line} 100,100`} /><polyline points={line} /></svg>
+        <i style={{ left: after ? "100%" : "0%", top: `${y(after ? to : from)}%` }} />
+      </div>
+      <p><span>Week 0</span><span>Week 12</span></p>
+    </div>
+  );
 };
 
 /** A results board. The switch moves every figure from the first day to the end of a pilot. */
@@ -51,12 +68,12 @@ const Score = ({ items }: { items: ScoreSpec[] }) => {
       </header>
       <ul>
         {items.map((s) => {
-          const v = after ? s.after : s.before, max = Math.max(s.before, s.after);
+          const v = after ? s.after : s.before;
           return (
             <li key={s.label}>
               <p>{s.label}</p>
               <strong><Count value={v} prefix={s.prefix} suffix={s.suffix} /></strong>
-              <div aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} className={i < Math.round((v / max) * 24) ? "is-on" : undefined} style={{ transitionDelay: `${i * 18}ms` }} />)}</div>
+              <Course from={s.before} to={s.after} after={after} />
             </li>
           );
         })}

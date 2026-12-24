@@ -4,7 +4,7 @@ import FooterSection from "@/components/Home/FooterSection";
 import { Finder } from "@/components/landing/Play";
 import { Band, Chapters, Enquire, EnquireButton, LogoStrip } from "@/components/landing/sections";
 import { Trail } from "@/components/site/ui";
-import { solutionLandings } from "@/content/landing/solutions";
+import { solutionPictures } from "@/content/landing/pictures-solutions";
 import { clips, media } from "@/content/media";
 import { solutions } from "@/content/solutions";
 import { pageMeta } from "@/lib/page-meta";
@@ -41,7 +41,7 @@ const SolutionsPage = () => (
         <div className="vx-actions"><EnquireButton /></div>
       </section>
       <Chapters
-        items={solutions.map((s, i) => ({ title: s.title, text: s.summary, href: `/solutions/${s.slug}`, button: "See how it works", links: s.services.map(({ title, href }) => ({ title, href })), back: backs[i], visual: solutionLandings[s.slug].visuals[[1, 4, 4, 0][i]] }))}
+        items={solutions.map((s, i) => ({ title: s.title, text: s.summary, href: `/solutions/${s.slug}`, button: "See how it works", links: s.services.map(({ title, href }) => ({ title, href })), back: backs[i], visual: solutionPictures[s.slug][[1, 4, 4, 0][i]] }))}
       />
       <Band title="Which of these sounds like you?" intro="Pick one. We'll show you where to start."><Finder asks={asks} answers={answers} /></Band>
       <LogoStrip />

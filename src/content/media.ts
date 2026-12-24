@@ -45,12 +45,12 @@ export const media = {
   overlook: { src: img("overlook-r"), stock: "AdobeStock_220692551" },
   payment: { src: img("payment"), stock: "AdobeStock_733465413" },
   advisorHeader: { src: img("advisor-r"), stock: "AdobeStock_314755092" },
-  // Videos that came with the original website template.
-  teamVideo: { src: "/videos/Business_People.mp4", poster: img("team-poster") },
-  leadVideo: { src: "/videos/Man_Looking.mp4", poster: img("lead-poster") },
+  // Videos that came with the original website template. Each video exists as <name>-1280.mp4 and <name>-720.mp4.
+  teamVideo: { src: "/videos/business-people", poster: img("team-poster") },
+  leadVideo: { src: "/videos/man-looking", poster: img("lead-poster") },
 };
 
-const clip = (name: string, stock: string) => ({ video: `/videos/${name}.mp4`, src: img(`${name}-poster`), stock });
+const clip = (name: string, stock: string) => ({ video: `/videos/${name}`, src: img(`${name}-poster`), stock });
 
 /** Silent background clips. `src` is the still shown before and instead of the video. */
 export const clips = {

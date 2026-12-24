@@ -1,29 +1,68 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowIcon } from "@/components/site/Icons";
+import Photo from "@/components/site/Photo";
 import { nav } from "@/content/nav";
 import { contactHref } from "@/content/topics";
-import Photo from "@/components/site/Photo";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const isDesktop = () => window.matchMedia("(min-width: 1200px)").matches;
+const useBrowserLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+/** Pauses in milliseconds. Long enough to ignore a pointer passing by, short enough to feel immediate. */
+const OPEN = 70, SWITCH = 30, SWITCH_ON_THE_WAY_DOWN = 280, CLOSE = 220;
+
+/**
+ * On computers all menus share one panel: its background glides to the height of the open menu
+ * while the contents cross-fade sideways. On phones each menu opens in place as a list.
+ */
 const Header: React.FC = () => {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [openMenu, setOpenMenu] = useState<number | null>(null);
+  /** True while moving from one open menu to another, so contents slide sideways instead of dropping in. */
+  const [switching, setSwitching] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
+  const current = useRef<number | null>(null);
+  const openedAt = useRef(0);
+  const pointer = useRef({ x: 0, y: 0, dx: 0, dy: 0 });
 
-  const close = useCallback(() => {
+  const show = useCallback((menu: number | null) => {
     clearTimeout(timer.current);
-    setMobileOpen(false);
-    setOpenMenu(null);
+    if (menu === current.current) return;
+    setSwitching(menu !== null && current.current !== null);
+    if (menu !== null) openedAt.current = Date.now();
+    current.current = menu;
+    setOpenMenu(menu);
   }, []);
 
+  const close = useCallback(() => {
+    setMobileOpen(false);
+    show(null);
+  }, [show]);
+
   useEffect(close, [pathname, close]);
+
+  // Sizes the shared panel and the line under the open tab.
+  useBrowserLayout(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const measure = () => {
+      if (openMenu === null || !isDesktop()) return header.style.setProperty("--mega", "0");
+      const item = header.querySelectorAll<HTMLElement>(".vx-nav > ul > li")[openMenu];
+      const panel = item?.querySelector<HTMLElement>(".vx-menu"), tab = item?.querySelector<HTMLElement>("button");
+      if (!panel || !tab) return;
+      header.style.setProperty("--mega", String(panel.offsetHeight / 1000));
+      header.style.setProperty("--tab-x", `${item.offsetLeft + 14}px`);
+      header.style.setProperty("--tab-w", String((tab.offsetWidth - 28) / 100));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [openMenu]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -33,17 +72,28 @@ const Header: React.FC = () => {
       item?.querySelector("button")?.focus();
       close();
     };
-    const onClick = (e: MouseEvent) => {
-      if (!headerRef.current?.contains(e.target as Node)) setOpenMenu(null);
+    const outside = (e: Event) => {
+      if (!headerRef.current?.contains(e.target as Node)) show(null);
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", outside);
+    document.addEventListener("focusin", outside);
     return () => {
       clearTimeout(timer.current);
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", outside);
+      document.removeEventListener("focusin", outside);
     };
-  }, [close]);
+  }, [close, show]);
+
+  // Scrolling the page is a sign that someone is done with the menu.
+  useEffect(() => {
+    if (openMenu === null || !isDesktop()) return;
+    const from = window.scrollY;
+    const onScroll = () => { if (Math.abs(window.scrollY - from) > 60) show(null); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [openMenu, show]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -52,27 +102,47 @@ const Header: React.FC = () => {
     };
   }, [mobileOpen]);
 
-  /** Mouse only: open on hover after a short pause, so crossing the bar doesn't flicker. */
-  const hover = (e: React.PointerEvent, menu: string | null, wait: number) => {
-    if (e.pointerType !== "mouse" || !isDesktop()) return;
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpenMenu(menu), wait);
+  const track = (e: React.PointerEvent) => {
+    const p = pointer.current;
+    p.dx = p.dx * 0.6 + (e.clientX - p.x) * 0.4;
+    p.dy = p.dy * 0.6 + (e.clientY - p.y) * 0.4;
+    p.x = e.clientX;
+    p.y = e.clientY;
   };
 
-  const press = (e: React.MouseEvent, menu: string) => {
+  const hover = (e: React.PointerEvent, menu: number | null, wait: number) => {
+    if (e.pointerType !== "mouse" || !isDesktop()) return;
     clearTimeout(timer.current);
-    const pointer = (e.nativeEvent as PointerEvent).pointerType;
-    // A mouse click keeps a hovered menu open. Touch and keyboard toggle it.
-    const keep = pointer === "mouse" && isDesktop();
-    setOpenMenu((current) => (current === menu && !keep ? null : menu));
+    if (menu !== current.current) timer.current = setTimeout(() => show(menu), wait);
+  };
+
+  /** Heading down towards the open menu often brushes the next tab. That shouldn't switch menus. */
+  const enterTab = (e: React.PointerEvent, menu: number | null) => {
+    const { dx, dy } = pointer.current;
+    const headingDown = dy > 0.6 && dy > Math.abs(dx) * 0.35;
+    hover(e, menu, current.current === null ? OPEN : headingDown ? SWITCH_ON_THE_WAY_DOWN : SWITCH);
+  };
+
+  const press = (e: React.MouseEvent, menu: number) => {
+    const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse" && isDesktop();
+    // The hover that comes with a click has just opened it, so the click shouldn't close it again.
+    const justOpened = mouse && Date.now() - openedAt.current < 450;
+    show(current.current === menu && !justOpened ? null : menu);
   };
 
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
-      <header className="vx vx-header" ref={headerRef} onPointerLeave={(e) => hover(e, null, 180)}>
+      <header
+        className={`vx vx-header${openMenu !== null ? " has-menu" : ""}${switching ? " is-switching" : ""}`}
+        ref={headerRef}
+        onPointerMove={track}
+        onPointerEnter={(e) => { if (current.current !== null) hover(e, current.current, 0); }}
+        onPointerLeave={(e) => hover(e, null, CLOSE)}
+      >
         <a href="#main" className="vx-skip">Skip to content</a>
+        <div className="vx-mega" aria-hidden="true" />
         <div className="container vx-header__bar">
           <Link href="/" className="vx-header__logo" onClick={close}>
             <img src="/assets/imgs/logo/VX-Logo.png" alt="Virtual Xcellence home" width={148} height={36} />
@@ -84,20 +154,21 @@ const Header: React.FC = () => {
 
           <nav id="site-nav" aria-label="Main" className={`vx-nav${mobileOpen ? " is-open" : ""}`}>
             <ul>
-              {nav.map((item) => {
-                const open = openMenu === item.title;
+              {nav.map((item, n) => {
+                const open = openMenu === n;
                 const id = `menu-${item.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
-                const state = `${open ? "is-open" : ""}${isCurrent(item.href) ? " is-current" : ""}`;
+                const side = openMenu === null || open ? "" : n < openMenu ? " is-before" : " is-after";
+                const state = `${open ? "is-open" : ""}${side}${isCurrent(item.href) ? " is-current" : ""}`.trim();
                 if (!item.children) {
                   return (
-                    <li key={item.title} className={state} onPointerEnter={(e) => hover(e, null, 90)}>
+                    <li key={item.title} className={state} onPointerEnter={(e) => enterTab(e, null)}>
                       <Link href={item.href} onClick={close}>{item.title}</Link>
                     </li>
                   );
                 }
                 return (
-                  <li key={item.title} className={state} onPointerEnter={(e) => hover(e, item.title, 90)}>
-                    <button type="button" aria-expanded={open} aria-controls={id} onClick={(e) => press(e, item.title)}>
+                  <li key={item.title} className={state} onPointerEnter={(e) => enterTab(e, n)}>
+                    <button type="button" aria-expanded={open} aria-controls={id} onClick={(e) => press(e, n)}>
                       {item.title}
                     </button>
                     <div className="vx-menu" id={id}>
@@ -111,7 +182,7 @@ const Header: React.FC = () => {
                         </div>
                         <ul>
                           {item.children.map((c, i) => (
-                            <li key={c.href} style={order(i + 1)}>
+                            <li key={c.href} style={order(Math.floor(i / 2) + 1)}>
                               <Link href={c.href} onClick={close}>
                                 <span>{c.title}<ArrowIcon /></span>
                                 {c.text && <small>{c.text}</small>}
@@ -120,8 +191,8 @@ const Header: React.FC = () => {
                           ))}
                         </ul>
                         {item.feature && (
-                          <Link href={item.feature.href} className="vx-menu__card" style={order(3)} onClick={close}>
-                            <Photo src={item.feature.image} sizes="400px" />
+                          <Link href={item.feature.href} className="vx-menu__card" style={order(2)} onClick={close}>
+                            <Photo src={item.feature.image} sizes="360px" />
                             <span>{item.feature.text}</span>
                           </Link>
                         )}
@@ -131,11 +202,12 @@ const Header: React.FC = () => {
                 );
               })}
             </ul>
+            <span className="vx-nav__line" aria-hidden="true" />
             <Link href={contactHref("project")} className="vx-btn vx-btn--primary" onClick={close}>Discuss your project</Link>
           </nav>
         </div>
       </header>
-      <div className={`vx-scrim${openMenu && !mobileOpen ? " is-on" : ""}`} aria-hidden="true" />
+      <div className={`vx-scrim${openMenu !== null && !mobileOpen ? " is-on" : ""}`} aria-hidden="true" />
     </>
   );
 };

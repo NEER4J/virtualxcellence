@@ -10,6 +10,7 @@ import type { FeatureSpec } from "@/content/landing/types";
 import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
 import PageSchema from "@/components/SEO/PageSchema";
+import { safeguardPictures } from "@/content/landing/pictures-company";
 import RelatedReading from "@/components/site/RelatedReading";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
@@ -24,12 +25,12 @@ const relationshipTitles: Record<Exclude<Relationship, "unconfirmed">, string> =
 };
 
 const safeguards: FeatureSpec[] = [
-  { title: "Secure development", text: "Code review, dependency and secret scanning, separate environments, and evidence for each release.", visual: { k: "code", t: "release evidence", l: ["+ reviewed by two people", "+ no secrets found", "- 1 package updated", "+ approved for release"] } },
-  { title: "Intellectual property", text: "Who owns code, models, prompts and data, and what happens to them when the contract ends.", visual: { k: "rows", t: "At the end of the contract", r: [["Code", "", "Yours"], ["Prompts", "", "Yours"], ["Your data", "", "Returned, then deleted"]] } },
-  { title: "Subcontractors", text: "No subcontractor without your written approval, and the same obligations passed on to them.", visual: { k: "flow", r: ["We name the subcontractor", "!You approve in writing", "Same terms apply to them"] } },
-  { title: "Personnel suitability", text: "Named individuals, the background checks you require, and confidentiality agreements.", visual: { k: "rows", t: "Project team", r: [["Lead", "Checked", "Named"], ["Engineer", "Checked", "Named"], ["Analyst", "In progress", "!No access yet"]] } },
-  { title: "Access", text: "Least privilege, time-limited accounts, and logs you can inspect.", visual: { k: "matrix", c: ["Test", "Live", "Data"], r: [["Engineer", [1, 0, 0]], ["Lead", [1, 1, 0]], ["Your admin", [1, 1, 1]]] } },
-  { title: "Operating location", text: "Where work is done, where data sits, and who can connect from outside.", visual: { k: "layers", r: ["Work: agreed offices", "Data: agreed country", "Outside access: off"] } },
+  { title: "Secure development", text: "Code review, dependency and secret scanning, separate environments, and evidence for each release.", visual: safeguardPictures[0] },
+  { title: "Intellectual property", text: "Who owns code, models, prompts and data, and what happens to them when the contract ends.", visual: safeguardPictures[1] },
+  { title: "Subcontractors", text: "No subcontractor without your written approval, and the same obligations passed on to them.", visual: safeguardPictures[2] },
+  { title: "Personnel suitability", text: "Named individuals, the background checks you require, and confidentiality agreements.", visual: safeguardPictures[3] },
+  { title: "Access", text: "Least privilege, time-limited accounts, and logs you can inspect.", visual: safeguardPictures[4] },
+  { title: "Operating location", text: "Where work is done, where data sits, and who can connect from outside.", visual: safeguardPictures[5] },
 ];
 
 const CredentialsPage = () => {

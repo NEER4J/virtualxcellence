@@ -4,11 +4,12 @@ import { Anatomy } from "@/components/landing/Play";
 import { Band, Chapters, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
 import DemoTiles from "@/components/site/lab/DemoTiles";
 import { Button, ContentNeeded, LogoGrid, TextLink } from "@/components/site/ui";
-import type { HeroSpec, Visual } from "@/content/landing/types";
+import type { HeroSpec } from "@/content/landing/types";
 import { clips, workPhotos } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { CASE_STUDY_EVIDENCE, engagements } from "@/content/work";
 import { pageMeta } from "@/lib/page-meta";
+import { workPictures } from "@/content/landing/pictures-company";
 import PageSchema from "@/components/SEO/PageSchema";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
@@ -30,12 +31,6 @@ const hero: HeroSpec = {
   ],
 };
 
-const visuals: Visual[] = [
-  { k: "cols", t: "Example: units per week", r: [["W1", 48], ["W2", 62], ["W3", 54], ["W4", 76], ["W5", 88], ["W6", 80]], hi: 4, from: 5 },
-  { k: "chat", m: ["?Where is my delivery?", "It left Hamilton at 07:40 and should arrive before noon.", "?Can I change the address?", "Yes. I'm passing you to Sam now."] },
-  { k: "feed", r: [["Mon", "Asks about a loan in the app"], ["Tue", "Calls the branch"], ["Tue", "Staff see Monday's question"], ["Wed", "Signs online"]] },
-];
-
 const WorkPage = () => {
   const incomplete = engagements.filter((e) => !e.caseStudy);
   return (
@@ -54,7 +49,7 @@ const WorkPage = () => {
             href: e.caseStudy ? `/work/${e.slug}` : `${contactHref("references")}&ref=${e.slug}`,
             button: e.caseStudy ? "Read the case study" : "Ask about this project",
             back: { src: workPhotos[e.slug], focus: "50% 26%" },
-            visual: visuals[i],
+            visual: workPictures[i],
           }))}
         />
         {incomplete.length > 0 && (

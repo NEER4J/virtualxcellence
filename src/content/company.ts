@@ -126,7 +126,7 @@ export const leaders: Leader[] = [];
 /** Add only certifications a buyer can verify. */
 export const certifications: Certification[] = [];
 
-const logo = (file: string) => `/assets/imgs/clients/${file}.png`;
+const logo = (file: string) => `/assets/imgs/clients/${file}.webp`;
 
 /** Set `relationship` once confirmed; the Credentials page then groups them automatically. */
 export const clients: ClientOrg[] = [

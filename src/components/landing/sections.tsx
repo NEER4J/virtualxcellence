@@ -18,7 +18,7 @@ const Say = ({ text }: { text: string }) => {
 const Card = ({ c }: { c: HeroCard }) => {
   const inner = (
     <>
-      {c.visual && <Visual v={c.visual} bare />}
+      {c.visual && <Visual v={c.visual} />}
       {c.big && <strong>{c.big}</strong>}
       {c.say && <Say text={c.say} />}
       <b className="label">{c.label}</b>

@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { ScreenFeature } from "@/content/landing/types";
-import Screen from "./Screen";
+import AppWindow from "@/components/mock/AppWindow";
+import type { AppSpec } from "@/components/mock/types";
 import Photo from "@/components/site/Photo";
 
 /** The text scrolls past while one large screen stays put and changes with it. */
-const Scrolly = ({ app, items, photos }: { app: string; items: ScreenFeature[]; photos: string[] }) => {
+const Scrolly = ({ app, items, photos }: { app: AppSpec; items: ScreenFeature[]; photos: string[] }) => {
   const [on, setOn] = useState(0);
   const list = useRef<HTMLOListElement>(null);
-  const nav = items.map((i) => i.title);
 
   useEffect(() => {
     const steps = Array.from(list.current?.children || []);
@@ -29,13 +29,13 @@ const Scrolly = ({ app, items, photos }: { app: string; items: ScreenFeature[]; 
             <h3>{f.title}</h3>
             <p>{f.text}</p>
             {f.items && <ul>{f.items.map((x) => <li key={x}>{x}</li>)}</ul>}
-            <div className="sc__small"><Photo src={photos[i % photos.length]} /><Screen app={app} nav={nav} on={i} title={f.title} spec={f.screen} /></div>
+            <div className="sc__small"><Photo src={photos[i % photos.length]} /><AppWindow app={app} spec={f.win} main={f.main} /></div>
           </li>
         ))}
       </ol>
       <div className="sc__stage" aria-hidden="true">
         {photos.map((p, i) => <Photo key={p} src={p} sizes="60vw" className={i === on % photos.length ? "is-on" : undefined} />)}
-        <div key={on}><Screen app={app} nav={nav} on={on} title={items[on].title} spec={items[on].screen} /></div>
+        <div key={on}><AppWindow app={app} spec={items[on].win} main={items[on].main} /></div>
         <p>{items.map((f, i) => <b key={f.title} className={i <= on ? "is-on" : undefined} />)}</p>
       </div>
     </div>

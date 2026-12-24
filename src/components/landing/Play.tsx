@@ -1,8 +1,10 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { Chip, Face, Icon, type IconName } from "@/components/mock/kit";
 import { Button } from "@/components/site/ui";
 import type { Backdrop } from "@/content/landing/types";
+import { industryPlans } from "@/content/landing/plans";
 import Try from "./try/Try";
 import Photo from "@/components/site/Photo";
 
@@ -38,7 +40,7 @@ export const SectorPlay = ({ items }: { items: { id: string; name: string }[] })
       <div className="spl__tabs" role="group" aria-label="Choose a sector">
         {items.map((i) => <button key={i.id} type="button" aria-pressed={i.id === id} onClick={() => setId(i.id)}>{i.name}</button>)}
       </div>
-      <Try key={id} id={id}><p className="spl__more"><Link className="vx-link" href={`/industries/${id}`}>More for {items.find((i) => i.id === id)!.name.toLowerCase()}</Link></p></Try>
+      <Try key={id} id={id} back={industryPlans[id].stage[industryPlans[id].stage.length - 1]}><p className="spl__more"><Link className="vx-link" href={`/industries/${id}`}>More for {items.find((i) => i.id === id)!.name.toLowerCase()}</Link></p></Try>
     </div>
   );
 };
@@ -66,7 +68,7 @@ export const RequestPack = ({ groups, email }: { groups: { title: string; items:
           <p>We&apos;re reviewing suppliers. Please send us:</p>
           <ul>{picked.map((x) => <li key={x}>{x}</li>)}{!picked.length && <li className="is-empty">Tick at least one document</li>}</ul>
           <p>Kind regards,</p>
-          <i />
+          <p>Your name, your company</p>
         </div>
         {picked.length > 0 && <a className="vx-btn vx-btn--primary" href={`mailto:${email}?subject=${encodeURIComponent("Due diligence request")}&body=${encodeURIComponent(body)}`}>Open in your email</a>}
       </div>
@@ -74,7 +76,7 @@ export const RequestPack = ({ groups, email }: { groups: { title: string; items:
   );
 };
 
-/** Our work: what each part of a full case study has to prove. */
+/** Our work: what each part of a full case study has to prove, on an example page. */
 export const Anatomy = ({ items }: { items: string[] }) => {
   const [on, setOn] = useState(0);
   const [auto, setAuto] = useState(false);
@@ -88,21 +90,24 @@ export const Anatomy = ({ items }: { items: string[] }) => {
   // Reads through the page once.
   useEffect(() => {
     if (!auto || on === items.length - 1) return;
-    const t = setTimeout(() => setOn((n) => n + 1), 1900);
+    const t = setTimeout(() => setOn((n) => n + 1), 2400);
     return () => clearTimeout(t);
   }, [auto, on, items.length]);
   const choose = (i: number) => { setAuto(false); setOn(i); };
-  const mark = (i: number) => (i === on ? "is-on" : undefined);
+  const part = (i: number, title: string, children: ReactNode, half?: boolean) => <section className={`${i === on ? "is-on" : ""}${half ? " is-half" : ""}`}><h6><i>{i + 1}</i>{title}</h6>{children}</section>;
+  const phases: [string, string, number, number][] = [["Measure", "2 weeks", 0, 2], ["Build", "7 weeks", 2, 7], ["Side by side", "3 weeks", 9, 3]];
+  const days: [string, number, number][] = [["Coats", 92, 38], ["Boots", 74, 33], ["Knitwear", 61, 24]];
   return (
     <div className="ana" ref={box}>
       <ol>{items.map((x, i) => <li key={x}><button type="button" aria-pressed={i === on} onClick={() => choose(i)} onMouseEnter={() => choose(i)}><i>{i + 1}</i>{x}</button></li>)}</ol>
-      <div className="ana__page" aria-hidden="true">
-        <div className={mark(0)}><b /><u /><u /></div>
-        <div className={mark(1)}><s /><s /><s /><s /><s /><s /></div>
-        <div className={mark(2)}><span /><span /><span /><span /></div>
-        <div className={mark(3)}><em style={{ height: "82%" }} /><em style={{ height: "74%" }} /><em style={{ height: "88%" }} /><em style={{ height: "79%" }} /></div>
-        <div className={mark(4)}><em style={{ height: "46%" }} /><em style={{ height: "38%" }} /><em style={{ height: "30%" }} /><em style={{ height: "24%" }} /></div>
-        <div className={mark(5)}><b /><u /><u /></div>
+      <div className="ana__page mk" aria-hidden="true">
+        <header><span className="mk-two"><b>Fewer empty shelves in 14 stores</b><small>Retail, Canada. Example page with invented figures</small></span><Chip x="+Client approved" /></header>
+        {part(0, "Challenge and scope", <p>Stores ordered by hand and ran out of winter stock in week three. <b>In scope:</b> 14 stores, 1,200 items. <b>Not in scope:</b> pricing.</p>)}
+        {part(1, "Dates", <div className="ana__time">{phases.map(([a, b, from, len], i) => <span key={a} className={i === 1 ? "is-ink" : undefined} style={{ gridColumn: `${from + 1} / span ${len}` }}><b>{a}</b><small>{b}</small></span>)}<small>3 March</small><small>23 May</small></div>)}
+        {part(2, "How it's built", <div className="ana__flow">{([["store", "Tills"], ["database", "Sales history"], ["brain", "Forecast"], ["user", "Buyer approves"], ["truck", "Order"]] as [IconName, string][]).map(([ic, t], i) => <span key={t} className={i === 3 ? "is-hot" : undefined}><i className="mk-tile"><Icon n={ic} /></i><small>{t}</small></span>)}</div>)}
+        {part(3, "Baseline", <dl><div><dt>Days out of stock</dt><dd>227</dd></div><div><dt>Counted by</dt><dd>Client</dd></div><div><dt>Period</dt><dd>12 weeks</dd></div></dl>, true)}
+        {part(4, "Outcome", <ul>{days.map(([a, x, y]) => <li key={a}><span>{a}</span><i><u style={{ width: `${x}%` }} /><u style={{ width: `${y}%` }} /></i><b>{y}</b></li>)}</ul>, true)}
+        {part(5, "Reference", <div className="ana__ref"><Face name="Joan Pike" /><span className="mk-two"><b>Head of buying</b><small>Has agreed to take a call</small></span><i className="mk-btn"><Icon n="phone" />Arrange a call</i></div>)}
       </div>
     </div>
   );

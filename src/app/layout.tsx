@@ -5,6 +5,7 @@ import "@/scss/landing.scss";
 import "@/scss/pages.scss";
 import "@/scss/landing-pages.scss";
 import "@/scss/visuals.scss";
+import "@/scss/mock.scss";
 import "@/scss/showcase.scss";
 import "@/scss/articles.scss";
 import type { Metadata, Viewport } from "next";
@@ -12,6 +13,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import ConditionalHeader from "@/components/ConditionalHeader";
 import OrganizationSchema from "@/components/SEO/OrganizationSchema";
+import LoadAhead from "@/components/site/LoadAhead";
 import { company } from "@/content/company";
 
 // Default metadata - will be overridden by individual pages
@@ -38,6 +40,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body suppressHydrationWarning={true}>
         <ConditionalHeader />
         <div id="main" tabIndex={-1}>{children}</div>
+        <LoadAhead />
         <OrganizationSchema />
         <Analytics />
 

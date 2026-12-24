@@ -10,7 +10,7 @@ export interface Invoice {
 
 export const invoices: Invoice[] = [
   { id: "A-1041", supplier: "Northfield Office Supply", amount: 640, order: 640, confidence: 98 },
-  { id: "A-1042", supplier: "Harbour Freight Lines", amount: 4200, order: 4200, confidence: 94 },
+  { id: "A-1042", supplier: "Harbour Lines", amount: 4200, order: 4200, confidence: 94 },
   { id: "A-1043", supplier: "Maple Cloud Hosting", amount: 11800, order: 11800, confidence: 97 },
   { id: "A-1044", supplier: "Cedar Print Works", amount: 1350, order: 1100, confidence: 96 },
   { id: "A-1045", supplier: "Lakeview Cleaning", amount: 900, order: 900, confidence: 83 },

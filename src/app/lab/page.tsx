@@ -28,7 +28,6 @@ const LabPage = () => (
           <h1>Don&apos;t take our word for it. Try it</h1>
           <p>Working demos and the designs behind them. Everything here uses sample data, and each demo says what is real and what is simplified.</p>
           <div className="vx-actions">
-        <RelatedReading path="/lab" title="Read before you build" />
             <EnquireButton>Book a live demonstration</EnquireButton>
             <Button href="#architectures" variant="glass">See the architectures</Button>
           </div>
@@ -121,6 +120,7 @@ const LabPage = () => (
           ]}
         />
       </Section>
+      <RelatedReading path="/lab" title="Read before you build" />
       <Enquire title="See it with your own data" text="Send us a few non-sensitive sample documents and we'll show you what works and what doesn't." topic="demo" back={{ src: media.hero.src, focus: "50% 60%" }} />
     </main>
     <PageSchema path="/lab" />

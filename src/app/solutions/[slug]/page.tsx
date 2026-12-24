@@ -16,6 +16,7 @@ import { getSolution, solutions } from "@/content/solutions";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 import PageSchema from "@/components/SEO/PageSchema";
+import { deliverablePictures, solutionPictures } from "@/content/landing/pictures-solutions";
 import RelatedReading from "@/components/site/RelatedReading";
 import { seo } from "@/content/seo";
 import { service } from "@/lib/schema";
@@ -45,7 +46,7 @@ export default async function SolutionPage({ params }: Props) {
   const path = `/solutions/${s.slug}`;
   const count = s.services.length;
   const plan = solutionPlans[s.slug], board = solutionBoards[s.slug];
-  const offer = <Showcase id={`solutions/${s.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={s.capabilities.map((c, i) => ({ ...c, visual: l.visuals[i] }))} />;
+  const offer = <Showcase id={`solutions/${s.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={s.capabilities.map((c, i) => ({ ...c, visual: solutionPictures[s.slug][i] }))} />;
 
   return (
     <div className="body-wrapper">
@@ -56,7 +57,7 @@ export default async function SolutionPage({ params }: Props) {
         </LandingHero>
         <LogoStrip />
         {l.offerFirst && offer}
-        <ShiftShow title={l.shiftTitle} look={plan.shift || "rows"} app={s.short} rows={s.situations.map((x, i) => [x.replace(/\.$/, ""), l.answers[i]])} />
+        <ShiftShow title={l.shiftTitle} look={plan.shift || "rows"} app={s.short} photos={plan.photos} rows={s.situations.map((x, i) => [x.replace(/\.$/, ""), l.answers[i]])} />
         {!l.offerFirst && offer}
 
         {s.slug === "ai-automation" && (
@@ -71,8 +72,8 @@ export default async function SolutionPage({ params }: Props) {
           </div>
         )}
 
-        {s.slug !== "ai-automation" && <Try id={s.slug} />}
-        <Pack items={s.deliverables} docs={board.docs} />
+        {s.slug !== "ai-automation" && <Try id={s.slug} back={plan.stage[plan.stage.length - 1]} />}
+        <Pack items={s.deliverables} docs={deliverablePictures[s.slug]} />
         <Board items={board.scores} />
 
         <Band title={count > 1 ? "Choose a starting point" : undefined}>
