@@ -34,7 +34,10 @@ await Promise.all([1, 2, 3, 4].map(async () => {
       const title = h1.textContent.replace(/\s+/g, " ").trim();
       const label = [...document.querySelectorAll("main .vx-trail a")].slice(1).map((a) => a.textContent).filter((t) => t !== title).pop() || "";
       const big = title.length < 38 ? 78 : title.length < 60 ? 66 : 56;
-      document.body.innerHTML = `<div id="og" dir="${rtl ? "rtl" : "ltr"}" style="position:fixed;inset:0;overflow:hidden;background:#101011;color:#fff;font-family:'Google Sans Flex Variable',system-ui,sans-serif">
+      // Added beside <body>, so the page can't redraw over it.
+      const card = document.createElement("div");
+      document.documentElement.append(card);
+      card.innerHTML = `<div id="og" dir="${rtl ? "rtl" : "ltr"}" style="position:fixed;inset:0;z-index:99999;overflow:hidden;background:#101011;color:#fff;font-family:'Google Sans Flex Variable',system-ui,sans-serif">
         <img src="${src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${focus};${flip ? "transform:scaleX(-1)" : ""}">
         <div style="position:absolute;inset:0;background:linear-gradient(${rtl ? 270 : 90}deg,rgba(12,13,14,.93) 0%,rgba(12,13,14,.78) 52%,rgba(12,13,14,.18) 100%)"></div>
         <div style="position:absolute;inset:60px 64px;display:flex;flex-direction:column;justify-content:space-between">
@@ -43,7 +46,7 @@ await Promise.all([1, 2, 3, 4].map(async () => {
           <div style="display:flex;align-items:center;gap:16px;font-size:25px;line-height:1.2"><i style="width:44px;height:5px;border-radius:9px;background:#db1f2b"></i>virtualxcellence.com</div>
         </div></div>`;
       document.querySelector("#og > div:last-child > div:nth-child(2)").textContent = title;
-      await Promise.all([...document.images].map((i) => i.decode().catch(() => 0)));
+      await Promise.all([...card.querySelectorAll("img")].map((i) => i.decode().catch(() => 0)));
       await document.fonts.ready;
     });
     await page.screenshot({ path: path.join(out, `${keyOf(p)}.jpg`), type: "jpeg", quality: 78 });

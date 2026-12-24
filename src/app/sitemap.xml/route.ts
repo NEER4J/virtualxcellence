@@ -1,5 +1,6 @@
 import { company } from "@/content/company";
 import { allPages } from "@/content/pages";
+import { REDESIGNED } from "@/lib/runtime-seo";
 import { createClient } from "@/lib/supabase/server";
 
 export const revalidate = 300;
@@ -12,7 +13,7 @@ type Entry = { path: string; changed?: string };
 async function fromDatabase(): Promise<Entry[]> {
   const db = createClient();
   const [pages, jobs] = await Promise.allSettled([
-    db.from("seo_pages").select("page_path").eq("sitemap_included", true),
+    db.from("seo_pages").select("page_path").eq("sitemap_included", true).gte("updated_at", REDESIGNED),
     db.from("careers_posts").select("slug, updated_at").eq("is_active", true),
   ]);
   const rows = <T>(r: PromiseSettledResult<{ data: T[] | null; error: unknown }>) => (r.status === "fulfilled" && !r.value.error ? r.value.data || [] : []);
