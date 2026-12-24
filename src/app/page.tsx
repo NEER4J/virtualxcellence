@@ -65,7 +65,7 @@ const Home = () => (
               <b>Invoice agent, sample data</b>
             </Link>
           </li>
-          <li className="red">
+          <li className="stat">
             <Link href="/work">
               <strong>{logistics.reported?.value}</strong>
               <b>{logistics.reported?.label} for a {logistics.client.toLowerCase()}</b>
@@ -92,7 +92,7 @@ const Home = () => (
           <Clip src={media.teamVideo.src} poster={media.teamVideo.poster} label="Two colleagues reviewing work on a tablet" />
           <p>One lead, from the first meeting to handover</p>
         </div>
-        <div className="tile red">
+        <div className="tile black">
           <span>{retail.sector}</span>
           <strong>{retail.reported?.value}</strong>
           <p>{retail.reported?.label} from {retail.title}</p>
