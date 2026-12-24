@@ -25,7 +25,7 @@
 }
 @keyframes vx-settle { from { transform: scale(1.06); } }
 .vx-lead { max-width: 36em; font-size: 17px !important; line-height: 1.65 !important; color: var(--vx-muted) !important; @media (max-width: 767px) { font-size: 16px !important; } }
-.vx-trail { display: flex; flex-wrap: wrap; font-size: 14px; color: var(--vx-muted);
+.vx-trail { display: flex; flex-wrap: wrap; a { display: inline-block; padding-block: 4px; } font-size: 14px; color: var(--vx-muted);
   li + li::before { content: "/"; margin: 0 10px; color: #a9a9ab; }
   a:hover { color: var(--vx-ink); text-decoration: underline; text-underline-offset: 3px; }
 }
@@ -145,8 +145,8 @@
 /* Innovation Lab */
 .vx-demos--flush .vx-demos { padding-top: 0; }
 .vx-demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 64px; li { min-width: 0; }
-  a { display: flex; flex-direction: column; gap: 24px; height: 100%; padding: 20px 20px 24px; border-radius: 22px; background: var(--vx-tint); transition: background-color .3s; > .mk { flex: 1; font-size: 12.5px; transition: transform .5s cubic-bezier(.2, .8, .2, 1); .mk-panel { min-height: 25em; } } &:hover { background: #ebebe8; > .mk { transform: translateY(-6px); } .go { background: var(--vx-ink); color: #fff; } } }
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: 6px; font-size: 18px; line-height: 1.35; letter-spacing: -.01em; } .go { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--vx-ink); transition: background-color .2s, color .2s; svg { width: 16px; } }
+  a { display: block; > .shot { height: 400px; } &:hover .go { background: var(--vx-ink); color: #fff; } }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; font-size: 18px; line-height: 1.35; letter-spacing: -.01em; } .go { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--vx-tint); color: var(--vx-ink); transition: background-color .2s, color .2s; svg { width: 16px; } }
   @media (max-width: 991px) { grid-template-columns: 1fr; }
 }
 

@@ -8,7 +8,7 @@ import { Button, PageHero } from "@/components/site/ui";
 import { industries } from "@/content/industries";
 import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
-import { sectorPicture } from "@/content/landing/pictures-company";
+import { sectorShot } from "@/content/landing/shots-company";
 import PageSchema from "@/components/SEO/PageSchema";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
@@ -30,7 +30,7 @@ const IndustriesPage = () => (
       <Big
         text="A bank, a hospital and a factory can use the same technology. They can't use it the same way."
         more="So we start with your rules, your systems and your busiest day, and choose the tools second."
-        visual={sectorPicture}
+        visual={sectorShot}
       />
       <Collage flip photos={[{ src: media.riyadhNight.src, focus: "50% 50%" }, { src: media.gulfLead.src, focus: "60% 24%" }, { src: media.datacentre.src, focus: "70% 50%" }]} note="Arabic and English from the first release.">
         <h2>Working in Saudi Arabia and the Gulf</h2>

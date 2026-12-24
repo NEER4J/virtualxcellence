@@ -1,17 +1,27 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Chip, Icon, Panel } from "@/components/mock/kit";
-import { MockBody } from "@/components/mock/Mocks";
-import Photo from "@/components/site/Photo";
-import type { Backdrop } from "@/content/landing/types";
+import { Icon } from "@/components/mock/kit";
+import { Ic, Line, Rows, Scene, Two } from "@/components/mock/Shots";
+import { isDark, type SceneName } from "@/content/scenes";
 import { Logo } from "../Visual";
 import { trySpecs, type TrySpec } from "./specs";
 
 type Of<K extends TrySpec["kind"]> = Extract<TrySpec, { kind: K }>;
 
-const Calc = ({ s }: { s: Of<"calc"> }) => {
+/** Behind each tool's result. */
+const scenes: Record<string, SceneName> = {
+  "ai-automation": "sky", "integration-and-professional-services": "mist", development: "sage", "cloud-infrastructure": "racks", cybersecurity: "pine", consultation: "haze", "fractional-cto": "desk", "fractional-cfo": "meadow", "business-transformation": "grass", "business-process-outsourcing": "clay",
+  "digital-engineering-cloud": "office", "cybersecurity-resilience": "city", "advisory-managed-services": "sand", finance: "dawn", retail: "shop", manufacturing: "plant", government: "hall", healthcare: "clinic", education: "class",
+};
+
+/** The result: one card on a scene. */
+const Out = ({ bg, children, bare }: { bg: SceneName; children: ReactNode; bare?: boolean }) => (
+  <div className={`try__out shot${isDark(bg) ? " is-night" : ""}`}><Scene bg={bg} />{bare ? children : <div className="sh"><div className="sh-card">{children}</div></div>}</div>
+);
+
+const Calc = ({ s, bg }: { s: Of<"calc">; bg: SceneName }) => {
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(s.fields.map((f) => [f.k, f.v])));
-  const out = s.run(v);
+  const out = s.run(v), c = out.chart;
   return (
     <>
       <div className="try__in">
@@ -21,43 +31,38 @@ const Calc = ({ s }: { s: Of<"calc"> }) => {
             <input type="range" min={f.min} max={f.max} step={f.step} value={v[f.k]} onChange={(e) => setV({ ...v, [f.k]: +e.target.value })} />
           </label>
         ))}
+        <p className="try__note">{out.note}</p>
       </div>
-      <Out>
-        <Panel i={s.icon} t={s.name} s="Your figures, updated as you move" right={<Chip x="+Live" />} foot={<span className="is-wrap">{out.note}</span>}>
-          <p className="tr-big" aria-live="polite"><strong>{out.big}</strong><span>{out.line}</span></p>
-          {out.bars && <ul className="tr-bars">{out.bars.map(([a, w, n], i) => <li key={a} className={i ? "is-hi" : undefined}><span>{a}</span><i><u style={{ width: `${Math.max(2, w)}%` }} /></i><b>{n}</b></li>)}</ul>}
-          {out.chart && <MockBody v={{ k: "chart", t: "", ...out.chart }} />}
-          <dl className="tr-facts">{out.rows.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-        </Panel>
+      <Out bg={bg}>
+        <p className="sh-fig" aria-live="polite"><small>{s.name}</small><strong>{out.big}</strong><small>{out.line}</small></p>
+        {out.bars && <ul className="tr-bars">{out.bars.map(([a, w, n], i) => <li key={a} className={i ? "is-on" : undefined}><p><span>{a}</span><b>{n}</b></p><i><u style={{ width: `${Math.max(2, w)}%` }} /></i></li>)}</ul>}
+        {c && <div className="tr-chart">{c.lim && <s style={{ bottom: `${((c.lim[0] - c.y[0]) / (c.y[1] - c.y[0])) * 100}%` }}><em>{c.lim[1]}</em></s>}<Line a={c.a} range={c.y} at={c.mark?.[0]} /><p className="sh-x">{c.x.map((x, i) => <span key={x + i}>{x}</span>)}</p></div>}
+        <Rows r={out.rows} />
       </Out>
     </>
   );
 };
 
-const Check = ({ s }: { s: Of<"check"> }) => {
+const Check = ({ s, bg }: { s: Of<"check">; bg: SceneName }) => {
   const [on, setOn] = useState<boolean[]>(() => s.ask.map((_, i) => i % 3 === 0));
-  const n = on.filter(Boolean).length, gaps = s.ask.filter((_, i) => !on[i]);
-  const flip = (i: number) => setOn(on.map((x, j) => (j === i ? !x : x)));
+  const n = on.filter(Boolean).length, first = on.indexOf(false);
   return (
     <>
       <ul className="try__in try__asks">
-        {s.ask.map(([q], i) => <li key={q}><label><input type="checkbox" role="switch" checked={on[i]} onChange={() => flip(i)} /><span>{q}</span></label></li>)}
+        {s.ask.map(([q], i) => <li key={q}><label><input type="checkbox" role="switch" checked={on[i]} onChange={() => setOn(on.map((x, j) => (j === i ? !x : x)))} /><span>{q}</span></label></li>)}
       </ul>
-      <Out>
-        <Panel i="clipboard" t="Your result" s="Nothing is sent or saved" right={<Chip x={n === s.ask.length ? "+All covered" : n * 2 >= s.ask.length ? "~Part way" : "!Start today"} />}>
-          <div className="tr-score" aria-live="polite">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" /><circle className="is-on" cx="60" cy="60" r="51" pathLength={100} strokeDasharray={`${(n / s.ask.length) * 100} 100`} /></svg>
-            <p><strong>{n} of {s.ask.length}</strong><span>{s.unit}</span></p>
-          </div>
-          <div className="tr-next"><i className="mk-tile"><Icon n={gaps.length ? "flag" : "check"} /></i><p><small>{gaps.length ? "Start here" : "All covered"}</small><b>{gaps.length ? gaps[0][1] : s.done}</b></p></div>
-          <ul className="tr-list">{s.ask.map(([q], i) => <li key={q}><i className={on[i] ? "mk-tick" : "mk-tick is-open"}>{on[i] && <Icon n="check" />}</i><span>{q}</span><Chip x={on[i] ? "+Covered" : i === on.indexOf(false) ? "!First" : "=Open"} /></li>)}</ul>
-        </Panel>
+      <Out bg={bg}>
+        <div className="tr-score" aria-live="polite">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle className="is-on" cx="60" cy="60" r="52" pathLength={100} strokeDasharray={`${(n / s.ask.length) * 100} 100`} /></svg>
+          <p><strong>{n} of {s.ask.length}</strong><small>{s.unit}</small></p>
+        </div>
+        <div className="tr-next"><small>{first < 0 ? "All covered" : "Start here"}</small><p>{first < 0 ? s.done : s.ask[first][1]}</p></div>
       </Out>
     </>
   );
 };
 
-const Sim = ({ s }: { s: Of<"sim"> }) => {
+const Sim = ({ s, bg }: { s: Of<"sim">; bg: SceneName }) => {
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(s.picks.map((p) => [p.k, 0])));
   const [run, setRun] = useState(0);
   const out = s.run(v), key = JSON.stringify(v) + run;
@@ -72,19 +77,17 @@ const Sim = ({ s }: { s: Of<"sim"> }) => {
         ))}
         <button type="button" className="vx-btn vx-btn--primary" onClick={() => setRun(run + 1)}>Run it again</button>
       </div>
-      <Out tone={out.tone}>
-        <Panel i={s.icon} t={s.name} s={s.sub} right={<Chip x={out.state} />}>
-          <ul className="tr-tiles">{out.facts.map(([ic, a, b]) => <li key={a}><Icon n={ic} /><span><small>{a}</small><b key={b}>{b}</b></span></li>)}</ul>
-          {out.score && <div className="tr-meter"><p><span>{out.score[0]}</span><b>{out.score[1]} <small>of 100</small></b></p><i style={{ "--v": `${out.score[1]}%`, "--lim": `${out.score[2]}%` } as React.CSSProperties}><u /><s /></i><p><small>Clears at once</small><small>Asks the customer</small><small>A person decides</small></p></div>}
-          <ol className="mk-log" key={key}>{out.log.map(([time, ic, a, b, flag], i) => <li key={time + a} className={flag === "!" ? "is-hot" : flag === "+" ? "is-ok" : undefined} style={{ animationDelay: `${i * 0.4}s` }}><time>{time}</time><i><Icon n={ic} /></i><span className="mk-two"><b>{a}</b><small>{b}</small></span></li>)}</ol>
-          <p className="tr-verdict" key={`v${key}`} style={{ animationDelay: `${out.log.length * 0.4}s` }} aria-live="polite"><Icon n={out.tone === "ok" ? "check" : out.tone === "hold" ? "user" : "alert"} />{out.verdict}</p>
-        </Panel>
+      <Out bg={bg}>
+        <div className="sh-who"><Ic n={s.icon} tone={out.tone === "ok" ? "mint" : out.tone === "hold" ? "sand" : "rose"} /><Two a={s.name} b={s.sub} /></div>
+        <div className="tr-say" key={`v${key}`} aria-live="polite"><strong>{out.state.slice(1)}</strong><p className="tr-verdict">{out.verdict}</p></div>
+        {out.score && <div className="tr-meter"><p><span>{out.score[0]}</span><b>{out.score[1]}</b></p><i style={{ "--v": `${out.score[1]}%` } as React.CSSProperties}><u /></i></div>}
+        <ol className="tr-steps" key={key}>{out.log.map(([time, , a, , flag], i) => <li key={time + a} className={flag === "!" ? "is-hot" : flag === "+" ? "is-ok" : undefined} style={{ animationDelay: `${i * 0.35}s` }}><i /><span>{a}</span><time>{time}</time></li>)}</ol>
       </Out>
     </>
   );
 };
 
-const Rank = ({ s }: { s: Of<"rank"> }) => {
+const Rank = ({ s, bg }: { s: Of<"rank">; bg: SceneName }) => {
   const [w, setW] = useState<number[]>(() => s.weights.map((_, i) => [6, 8, 4, 5][i] ?? 5));
   const total = w.reduce((a, b) => a + b, 0) || 1;
   const scored = useMemo(() => s.options.map((o) => ({ ...o, v: o.scores.reduce((a, x, i) => a + x * w[i], 0) / total })), [s, w, total]);
@@ -98,26 +101,11 @@ const Rank = ({ s }: { s: Of<"rank"> }) => {
             <input type="range" min={0} max={10} value={w[i]} onChange={(e) => setW(w.map((x, j) => (j === i ? +e.target.value : x)))} />
           </label>
         ))}
+        <p className="try__note">Example scores. With you, we&apos;d replace them with evidence from your own systems.</p>
       </div>
-      <Out>
-        <Panel i="scale" t="Ranked for you" s="The order follows what you said matters" right={<Chip x="+Live" />} foot={<span className="is-wrap">Example scores. With you, we&apos;d replace them with evidence from your own systems.</span>}>
-          <ul className="tr-rank" aria-live="polite">
-            {scored.map((o) => {
-              const at = order.indexOf(o.name);
-              return (
-                <li key={o.name} className={at === 0 ? "is-top" : undefined} style={{ transform: `translateY(${at * 100}%)` }}>
-                  <div>
-                    <i>{at + 1}</i>
-                    <span className="mk-two"><b>{o.name}</b><small>{o.text}</small></span>
-                    <ul aria-hidden="true">{o.scores.map((x, i) => <li key={s.weights[i]} title={s.weights[i]} style={{ opacity: 0.25 + (w[i] / 10) * 0.75 }}><u style={{ height: `${x * 10}%` }} /></li>)}</ul>
-                    <strong>{(o.v * 10).toFixed(0)}</strong>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="tr-legend" aria-hidden="true">Bars, left to right: {s.weights.join(", ").toLowerCase()}</p>
-        </Panel>
+      <Out bg={bg}>
+        <p className="sh-cap">Best for you</p>
+        <ul className="tr-rank" aria-live="polite">{scored.map((o) => { const at = order.indexOf(o.name); return <li key={o.name} className={at === 0 ? "is-top" : undefined} style={{ transform: `translateY(${at * 100}%)` }}><div><i style={{ width: `${o.v * 10}%` }} /><Two a={o.name} b={o.text} /><strong>{(o.v * 10).toFixed(0)}</strong></div></li>; })}</ul>
       </Out>
     </>
   );
@@ -132,75 +120,67 @@ const Toggles = ({ all, on, set, max }: { all: string[]; on: string[]; set: (v: 
   </div>
 );
 
-const Hub = ({ s }: { s: Of<"hub"> }) => {
+const Hub = ({ s, bg }: { s: Of<"hub">; bg: SceneName }) => {
   const [on, setOn] = useState(s.start);
   const [hub, setHub] = useState(false);
   useEffect(() => { const t = setTimeout(() => setHub(true), 2600); return () => clearTimeout(t); }, []);
-  const at = on.map((_, i) => { const r = (i / on.length) * Math.PI * 2 - Math.PI / 2; return [50 + Math.cos(r) * 37, 50 + Math.sin(r) * 38]; });
+  const at = on.map((_, i) => { const r = (i / on.length) * Math.PI * 2 - Math.PI / 2; return [50 + Math.cos(r) * 36, 50 + Math.sin(r) * 37]; });
   const pairs = at.flatMap((a, i) => at.slice(i + 1).map((b) => [a, b]));
   return (
     <>
       <div className="try__in"><Toggles all={s.choices} on={on} set={setOn} max={8} />
         <div className="swt" role="group" aria-label="How they connect"><button type="button" aria-pressed={!hub} onClick={() => setHub(false)}>Each to each</button><button type="button" aria-pressed={hub} onClick={() => setHub(true)}>One hub</button></div>
       </div>
-      <Out>
-        <Panel i="network" t="Your systems" s={`${on.length} tools selected`} right={<Chip x={hub ? "+Tidy" : pairs.length > 6 ? "!Tangled" : "~Manageable"} />}>
-          <div className={`tr-hub${hub ? " is-hub" : ""}`}>
-            <div aria-hidden="true">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                <g>{pairs.map(([a, b], i) => <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)}</g>
-                <g>{at.map((a, i) => <line key={i} x1="50" y1="50" x2={a[0]} y2={a[1]} />)}</g>
-              </svg>
-              <b><Icon n="refresh" />Shared API</b>
-              {on.map((n, i) => <span key={n} style={{ left: `${at[i][0]}%`, top: `${at[i][1]}%` }}><Logo name={n} /></span>)}
-            </div>
+      <Out bg={bg} bare>
+        <div className={`tr-hub${hub ? " is-hub" : ""}`}>
+          <div aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+              <g>{pairs.map(([a, b], i) => <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)}</g>
+              <g>{at.map((a, i) => <line key={i} x1="50" y1="50" x2={a[0]} y2={a[1]} />)}</g>
+            </svg>
+            <b><Icon n="refresh" />Hub</b>
+            {on.map((n, i) => <span key={n} style={{ left: `${at[i][0]}%`, top: `${at[i][1]}%` }}><Logo name={n} /></span>)}
           </div>
-          <dl className="tr-facts" aria-live="polite"><div><dt>Connections to build</dt><dd>{hub ? on.length : pairs.length}</dd></div><div><dt>To fix when one tool changes</dt><dd>{hub ? Math.min(1, on.length) : Math.max(0, on.length - 1)}</dd></div><div><dt>Places to look for a fault</dt><dd>{hub ? 1 : pairs.length}</dd></div></dl>
-        </Panel>
+          <p aria-live="polite"><strong>{hub ? on.length : pairs.length}</strong>{hub ? "connections to look after" : "separate connections to look after"}</p>
+        </div>
       </Out>
     </>
   );
 };
 
-const Plan = ({ s }: { s: Of<"plan"> }) => {
+const Plan = ({ s, bg }: { s: Of<"plan">; bg: SceneName }) => {
   const [on, setOn] = useState(s.start);
   const weeks = Object.fromEntries(s.choices);
   return (
     <>
       <Toggles all={s.choices.map(([c]) => c)} on={on} set={setOn} max={s.size * s.groups.length} />
-      <Out>
-        <Panel i="flag" t="Your plan" s="In the order you tapped" right={<Chip x={`=${on.length} chosen`} />} foot={<span className="is-wrap">Lengths are examples. We&apos;d estimate yours after a first look.</span>}>
-          <div className="mk-kan tr-plan" aria-live="polite">
-            {s.groups.map((g, n) => {
-              const mine = on.slice(n * s.size, (n + 1) * s.size), sum = mine.reduce((a, x) => a + weeks[x], 0);
-              return (
-                <div key={g}>
-                  <p>{g}<em>{mine.length ? `${sum} wk` : ""}</em></p>
-                  {mine.map((x, i) => <div key={x} className="mk-kcard"><small>{n * s.size + i + 1}</small><b>{x}</b><span><i><u style={{ width: `${Math.min(100, weeks[x] * (s.size === 3 ? 16 : 6))}%` }} /></i><em>{weeks[x]} {weeks[x] === 1 ? "week" : "weeks"}</em></span></div>)}
-                  {mine.length < s.size && <div className="tr-empty"><Icon n="plus" />Tap to add</div>}
-                </div>
-              );
-            })}
-          </div>
-        </Panel>
+      <Out bg={bg} bare>
+        <div className="tr-plan" aria-live="polite">
+          {s.groups.map((g, n) => {
+            const mine = on.slice(n * s.size, (n + 1) * s.size);
+            return (
+              <div key={g}>
+                <p>{g}{mine.length > 0 && <small>{mine.reduce((a, x) => a + weeks[x], 0)} weeks</small>}</p>
+                {mine.map((x) => <span key={x}>{x}</span>)}
+                {mine.length < s.size && <span className="is-empty">Tap to add</span>}
+              </div>
+            );
+          })}
+        </div>
       </Out>
     </>
   );
 };
 
-/** The result side: a working panel. The photo behind it comes from the page. */
-const Out = ({ children, tone }: { children: ReactNode; tone?: string }) => <div className={`try__out mk${tone ? ` is-${tone}` : ""}`}>{children}</div>;
-
 /** The interactive tool of a landing page. */
-const Try = ({ id, back, children }: { id: string; back?: Backdrop; children?: ReactNode }) => {
-  const s = trySpecs[id];
+const Try = ({ id, children }: { id: string; children?: ReactNode }) => {
+  const s = trySpecs[id], bg = scenes[id] || "sand";
   if (!s) return null;
   return (
     <section className={`vx try try--${s.kind}`} id="try">
       <div className="try__card">
         <header><h2>{s.title}</h2><p>{s.text}</p></header>
-        {back && <div className="try__back" aria-hidden="true"><Photo src={back.src} focus={back.focus} sizes="(max-width: 991px) 100vw, 50vw" /></div>}
-        {s.kind === "calc" ? <Calc s={s} /> : s.kind === "check" ? <Check s={s} /> : s.kind === "sim" ? <Sim s={s} /> : s.kind === "rank" ? <Rank s={s} /> : s.kind === "hub" ? <Hub s={s} /> : <Plan s={s} />}
+        {s.kind === "calc" ? <Calc s={s} bg={bg} /> : s.kind === "check" ? <Check s={s} bg={bg} /> : s.kind === "sim" ? <Sim s={s} bg={bg} /> : s.kind === "rank" ? <Rank s={s} bg={bg} /> : s.kind === "hub" ? <Hub s={s} bg={bg} /> : <Plan s={s} bg={bg} />}
         {children}
       </div>
     </section>

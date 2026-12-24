@@ -1,7 +1,5 @@
-import { Icon } from "@/components/mock/kit";
-import { Brand, MockBody } from "@/components/mock/Mocks";
-import type { Mock } from "@/components/mock/types";
-import type { Glance, Visual as Spec } from "@/content/landing/types";
+import { Brand, Icon } from "@/components/mock/kit";
+import type { Glance as Spec } from "@/content/landing/types";
 import InView from "./InView";
 import { logos } from "@/content/logos";
 
@@ -10,8 +8,6 @@ export const Logo = ({ name }: { name: string }) => {
   return l ? <img src={`/assets/imgs/logos/${l[0]}.webp`} alt={name} width={l[1]} height={l[2]} loading="lazy" /> : <b>{name}</b>;
 };
 
-const glances = ["rows", "bars", "cols", "trend", "chat", "hub", "flow", "gantt", "gauge", "compare", "matrix", "week", "feed"];
-const isGlance = (v: Spec): v is Glance => glances.includes(v.k);
 const hot = (x?: string) => (x?.[0] === "!" ? "is-hot" : undefined);
 const plain = (x: string) => x.replace(/^!/, "");
 
@@ -30,7 +26,7 @@ const Trend = ({ a, b, l }: { a: number[]; b?: number[]; l: [string, string?] })
   );
 };
 
-const body = (v: Glance) => {
+const body = (v: Spec) => {
   switch (v.k) {
     case "rows": return <ul className="g-rows">{v.r.map(([a, b, c]) => <li key={a + b} className={hot(c)}>{c && <i />}<span>{a}</span>{b && <em>{b}</em>}{c && <b>{plain(c)}</b>}</li>)}</ul>;
     case "bars": return <ul className="g-bars">{v.r.map(([a, w, n]) => <li key={a}><p><span>{a}</span><b>{n}</b></p><i><u style={{ width: `${w}%` }} /></i></li>)}</ul>;
@@ -48,8 +44,7 @@ const body = (v: Glance) => {
   }
 };
 
-/** Decorative picture of an interface. The text beside it carries the meaning, so screen readers skip it. */
-const Visual = ({ v }: { v: Spec }) =>
-  isGlance(v) ? <InView className={`glance glance--${v.k}`} hidden>{body(v)}</InView> : <InView className={`mk mk-one mk-one--${v.k}`} hidden><MockBody v={v as Mock} /></InView>;
+/** A glance: a small picture inside a card. Decorative, so screen readers skip it. */
+const Glance = ({ v }: { v: Spec }) => <InView className={`glance glance--${v.k}`} hidden>{body(v)}</InView>;
 
-export default Visual;
+export default Glance;

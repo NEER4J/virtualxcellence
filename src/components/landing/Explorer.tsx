@@ -1,15 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/site/Icons";
-import type { Backdrop, ScreenFeature } from "@/content/landing/types";
-import AppWindow from "@/components/mock/AppWindow";
-import type { AppSpec } from "@/components/mock/types";
-import Photo from "@/components/site/Photo";
+import ShotTile from "@/components/mock/ShotTile";
+import type { FeatureSpec } from "@/content/landing/types";
 
 const STEP = 7000;
 
-/** Tabs across the top, one large screen below. Moves on by itself until someone takes over. */
-const Explorer = ({ app, items, back }: { app: AppSpec; items: ScreenFeature[]; back: Backdrop }) => {
+/** Tabs across the top, one mockup with its text below. Moves on by itself until someone takes over. */
+const Explorer = ({ items }: { items: FeatureSpec[] }) => {
   const [on, setOn] = useState(0);
   const [auto, setAuto] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -54,13 +52,12 @@ const Explorer = ({ app, items, back }: { app: AppSpec; items: ScreenFeature[]; 
         <button type="button" className="xp__play" aria-label={auto ? "Stop moving between tabs" : "Move between tabs automatically"} onClick={() => setAuto(!auto)}>{auto ? <PauseIcon /> : <PlayIcon />}</button>
       </div>
       <div className="xp__stage" role="tabpanel" id="xp-panel" aria-labelledby={`tab-${on}`}>
-        <Photo src={back.src} focus={back.focus} />
         <div className="xp__text" key={`t${on}`}>
           <h3>{f.title}</h3>
           <p>{f.text}</p>
           {f.items && <ul>{f.items.map((x) => <li key={x}>{x}</li>)}</ul>}
         </div>
-        <div className="xp__screen" key={`s${on}`}><AppWindow app={app} spec={f.win} main={f.main} /></div>
+        <ShotTile key={`s${on}`} v={f.visual} className="xp__shot" />
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ import { clips, workPhotos } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { CASE_STUDY_EVIDENCE, engagements } from "@/content/work";
 import { pageMeta } from "@/lib/page-meta";
-import { workPictures } from "@/content/landing/pictures-company";
+import { workShots } from "@/content/landing/shots-company";
 import PageSchema from "@/components/SEO/PageSchema";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
@@ -49,7 +49,7 @@ const WorkPage = () => {
             href: e.caseStudy ? `/work/${e.slug}` : `${contactHref("references")}&ref=${e.slug}`,
             button: e.caseStudy ? "Read the case study" : "Ask about this project",
             back: { src: workPhotos[e.slug], focus: "50% 26%" },
-            visual: workPictures[i],
+            visual: workShots[i],
           }))}
         />
         {incomplete.length > 0 && (

@@ -14,9 +14,9 @@ import { contactHref } from "@/content/topics";
 import { engagements } from "@/content/work";
 import { pageMeta } from "@/lib/page-meta";
 import PageSchema from "@/components/SEO/PageSchema";
-import { industryPictures } from "@/content/landing/pictures-industries";
-import Visual from "@/components/landing/Visual";
-import { workPictures } from "@/content/landing/pictures-company";
+import { industryShots } from "@/content/landing/shots-industries";
+import ShotTile from "@/components/mock/ShotTile";
+import { workShots } from "@/content/landing/shots-company";
 import RelatedReading from "@/components/site/RelatedReading";
 import { seo } from "@/content/seo";
 import { service } from "@/lib/schema";
@@ -53,8 +53,8 @@ export default async function IndustryPage({ params }: Props) {
         </LandingHero>
         <Statement text={i.overview[0]} more={i.overview[1]} />
         <Story title={l.story.title} intro={l.story.intro} items={l.story.steps} photos={plan.photos} />
-        <Try id={i.slug} back={plan.stage[plan.stage.length - 1]} />
-        <Showcase id={`industries/${i.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={i.offers.map((o, n) => ({ ...o, visual: industryPictures[i.slug][n] }))} />
+        <Try id={i.slug} />
+        <Showcase title={l.offerTitle} layout={plan.show} items={i.offers.map((o, n) => ({ ...o, visual: industryShots[i.slug][n] }))} />
 
         {proof && (
           <Band tone="ink">
@@ -65,11 +65,11 @@ export default async function IndustryPage({ params }: Props) {
                 <p>{proof.summary}</p>
                 <Button href={`${contactHref("references")}&ref=${proof.slug}`} variant="inverse">Ask about this project</Button>
               </div>
-              <Visual v={workPictures[engagements.indexOf(proof)]} />
+              <ShotTile v={workShots[engagements.indexOf(proof)]} />
             </div>
           </Band>
         )}
-        <Problems title="From tangle to goal" problems={i.challenges} goals={i.aims || goals} back={plan.stage[0]} />
+        <Problems title="From tangle to goal" problems={i.challenges} goals={i.aims || goals} />
         {i.slug === "government" && (
           <Collage photos={plan.pics} note="Start with a pilot that uses non-sensitive data.">
             <h2>Working with sensitive systems</h2>

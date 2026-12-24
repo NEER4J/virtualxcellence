@@ -29,7 +29,7 @@ const Streets = () => (
   </svg>
 );
 
-const screens: Record<PhoneId, () => ReactNode> = {
+export const screens: Record<PhoneId, () => ReactNode> = {
   bank: () => (
     <>
       <Phone tabs={["home", "card", "pie", "user"]}>

@@ -10,7 +10,7 @@ import type { FeatureSpec } from "@/content/landing/types";
 import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
 import PageSchema from "@/components/SEO/PageSchema";
-import { safeguardPictures } from "@/content/landing/pictures-company";
+import { safeguardShots } from "@/content/landing/shots-company";
 import RelatedReading from "@/components/site/RelatedReading";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
@@ -25,12 +25,12 @@ const relationshipTitles: Record<Exclude<Relationship, "unconfirmed">, string> =
 };
 
 const safeguards: FeatureSpec[] = [
-  { title: "Secure development", text: "Code review, dependency and secret scanning, separate environments, and evidence for each release.", visual: safeguardPictures[0] },
-  { title: "Intellectual property", text: "Who owns code, models, prompts and data, and what happens to them when the contract ends.", visual: safeguardPictures[1] },
-  { title: "Subcontractors", text: "No subcontractor without your written approval, and the same obligations passed on to them.", visual: safeguardPictures[2] },
-  { title: "Personnel suitability", text: "Named individuals, the background checks you require, and confidentiality agreements.", visual: safeguardPictures[3] },
-  { title: "Access", text: "Least privilege, time-limited accounts, and logs you can inspect.", visual: safeguardPictures[4] },
-  { title: "Operating location", text: "Where work is done, where data sits, and who can connect from outside.", visual: safeguardPictures[5] },
+  { title: "Secure development", text: "Code review, dependency and secret scanning, separate environments, and evidence for each release.", visual: safeguardShots[0] },
+  { title: "Intellectual property", text: "Who owns code, models, prompts and data, and what happens to them when the contract ends.", visual: safeguardShots[1] },
+  { title: "Subcontractors", text: "No subcontractor without your written approval, and the same obligations passed on to them.", visual: safeguardShots[2] },
+  { title: "Personnel suitability", text: "Named individuals, the background checks you require, and confidentiality agreements.", visual: safeguardShots[3] },
+  { title: "Access", text: "Least privilege, time-limited accounts, and logs you can inspect.", visual: safeguardShots[4] },
+  { title: "Operating location", text: "Where work is done, where data sits, and who can connect from outside.", visual: safeguardShots[5] },
 ];
 
 const CredentialsPage = () => {
@@ -116,7 +116,7 @@ const CredentialsPage = () => {
           />
         </Section>
 
-        <Showcase id="credentials" title="Working in sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access." layout="explorer" photos={[{ src: media.datacentre.src, focus: "70% 50%" }]} items={safeguards} />
+        <Showcase title="Working in sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access." layout="explorer" items={safeguards} />
         <RelatedReading path="/about/credentials" title="Before you share personal data" />
         <Enquire title="Tell us what your process needs" text="Send your supplier questionnaire or RFP requirements and we'll reply with what we can provide and any gaps." topic="due-diligence" back={{ src: media.columns.src, focus: "50% 60%" }} />
       </main>

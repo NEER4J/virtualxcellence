@@ -1,57 +1,55 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Chip, Face, Icon, type IconName } from "@/components/mock/kit";
+import { Icon, type IconName } from "@/components/mock/kit";
+import { Scene } from "@/components/mock/Shots";
 import Photo from "@/components/site/Photo";
 import type { Backdrop } from "@/content/landing/types";
+import type { SceneName } from "@/content/scenes";
 
-const spots = [["4%", "9%", "-3deg"], ["30%", "40%", "2.5deg"], ["5%", "46%", "2deg"], ["31%", "5%", "-2deg"], ["17%", "71%", "-1.5deg"]];
-const sheet = [["Order", "Customer", "Qty", "Total"], ["9118", "Halden Grp", "12", "4,260"], ["9118", "Halden Group", "12", "4,206"], ["9121", "Birch & Co", "8", "#REF!"], ["9124", "?", "15", "2,340"], ["9130", "Orchard", "", "940"], ["9131", "Fenwick", "30", "#REF!"], ["9131", "Fenwick Ltd", "30", "2,790"], ["9140", "Vega Foods", "6", "ask Tom"]];
-const mail = [["Tom Becker", "RE: RE: FW: which version is right?", "08:52"], ["Mia Novak", "Please don't edit the sheet today", "08:47"], ["Accounts", "Still waiting for the May figures", "Mon"], ["Tom Becker", "Ignore my last email", "Mon"]];
-
-/** Drag the handle: a messy desk on the left, the same work in order on the right. */
-export const CompareSlider = ({ rows, app }: { rows: string[][]; app: string }) => {
+/** Drag the handle: loose notes on the left, the same work in order on the right. */
+export const CompareSlider = ({ rows, bg }: { rows: string[][]; bg: SceneName }) => {
   const box = useRef<HTMLDivElement>(null);
-  const [x, setX] = useState(48);
+  const [x, setX] = useState(50);
 
-  // A short nudge when it first appears, so people see that it moves.
+  // Moves once when it first appears, so people see that it can be dragged.
+  // On a phone the halves are too narrow to read, so it starts on "Today" and ends on "With us".
   useEffect(() => {
-    if (!box.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
+    const el = box.current;
+    if (!el) return;
+    const small = el.clientWidth < 720;
+    if (small) setX(94);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0, wait: ReturnType<typeof setTimeout>;
     const seen = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       seen.disconnect();
-      const start = performance.now();
-      const run = (now: number) => {
-        const t = Math.min(1, (now - start) / 2200);
-        setX(48 + Math.sin(t * Math.PI * 2) * 26 * (1 - t * 0.4));
-        if (t < 1) frame = requestAnimationFrame(run);
-      };
-      frame = requestAnimationFrame(run);
+      wait = setTimeout(() => {
+        const start = performance.now();
+        const run = (now: number) => {
+          const t = Math.min(1, (now - start) / 2200);
+          setX(small ? 50 + 44 * Math.cos(t * Math.PI) : 50 + Math.sin(t * Math.PI * 2) * 20 * (1 - t * 0.4));
+          if (t < 1) frame = requestAnimationFrame(run);
+        };
+        frame = requestAnimationFrame(run);
+      }, small ? 1600 : 0);
     }, { threshold: 0.5 });
-    seen.observe(box.current);
-    return () => { seen.disconnect(); cancelAnimationFrame(frame); };
+    seen.observe(el);
+    const stop = () => { seen.disconnect(); clearTimeout(wait); cancelAnimationFrame(frame); };
+    el.addEventListener("pointerdown", stop, { once: true });
+    el.addEventListener("keydown", stop, { once: true });
+    return () => { stop(); el.removeEventListener("pointerdown", stop); el.removeEventListener("keydown", stop); };
   }, []);
 
   return (
     <>
       <div className="cmp" ref={box} style={{ "--x": `${x}%` } as React.CSSProperties}>
-        <div className="cmp__mess mk" aria-hidden="true">
-          <div className="cmp__win is-sheet">
-            <p><Icon n="grid" /><b>orders_FINAL_v7 (2).xlsx</b><span>Read only</span></p>
-            <table><thead><tr><td />{["A", "B", "C", "D"].map((c) => <th key={c}>{c}</th>)}</tr></thead><tbody>{sheet.map((r, i) => <tr key={i}><th>{i + 1}</th>{r.map((c, j) => <td key={j} className={/#REF|\?|ask/.test(c) ? "is-bad" : i === 2 || i === 7 ? "is-odd" : undefined}>{c}</td>)}</tr>)}</tbody></table>
-          </div>
-          <div className="cmp__win is-mail">
-            <p><Icon n="mail" /><b>Inbox</b><span>47 unread</span></p>
-            <ul>{mail.map(([a, b, c]) => <li key={b}><Face name={a} /><span className="mk-two"><b>{a}</b><small>{b}</small></span><em>{c}</em></li>)}</ul>
-          </div>
-          {rows.map(([a], i) => <div key={a} className="cmp__note" style={{ left: spots[i][0], top: spots[i][1], rotate: spots[i][2] }}><i><Icon n="alert" /></i>{a}</div>)}
+        <div className="cmp__side" aria-hidden="true">
+          <Scene bg="stone" />
+          <ul className="cmp__notes">{rows.map(([a]) => <li key={a}>{a}</li>)}</ul>
         </div>
-        <div className="cmp__clean mk" aria-hidden="true">
-          <div className="mk-panel">
-            <div className="mk-head"><i className="mk-tile"><Icon n="check" /></i><span className="mk-two"><b>{app}</b><small>The same work, in one place</small></span><Chip x="+In order" /></div>
-            <ul>{rows.map(([, b]) => <li key={b}><i className="mk-tick"><Icon n="check" /></i><span>{b}</span></li>)}</ul>
-            <div className="mk-foot"><span>One version, updated for everyone</span><Face name="Dana Cole" /><Face name="Leo Park" /><Face name="Mia Novak" /></div>
-          </div>
+        <div className="cmp__side is-after" aria-hidden="true">
+          <Scene bg={bg} />
+          <ul className="cmp__card">{rows.map(([, b]) => <li key={b}><i><Icon n="check" /></i>{b}</li>)}</ul>
         </div>
         <span className="cmp__tag">Today</span>
         <span className="cmp__tag is-right">With us</span>
@@ -104,7 +102,7 @@ export const FlipCards = ({ rows, photos }: { rows: string[][]; photos: Backdrop
 };
 
 /** Notes from a first meeting: what's in the way, and what people want in its place. */
-export const Untangle = ({ problems, goals, back }: { problems: string[]; goals: string[]; back: Backdrop }) => {
+export const Untangle = ({ problems, goals }: { problems: string[]; goals: string[] }) => {
   const box = useRef<HTMLDivElement>(null);
   const [tidy, setTidy] = useState(false);
 
@@ -121,22 +119,10 @@ export const Untangle = ({ problems, goals, back }: { problems: string[]; goals:
   }, []);
 
   return (
-    <div className={`unt mk${tidy ? " is-tidy" : ""}`} ref={box}>
-      <Photo src={back.src} focus={back.focus} />
-      <div className="mk-panel">
-        <div className="mk-head"><i className="mk-tile"><Icon n="users" /></i><span className="mk-two"><b>First meeting</b><small>Notes everyone can see</small></span><span className="unt__faces" aria-hidden="true"><Face name="Priya Nair" /><Face name="Omar Haddad" /><Face name="Dana Cole" /><Face name="Leo Park" /></span></div>
-        <div className="unt__cols">
-          <section>
-            <h3><i><Icon n="alert" /></i>What&apos;s in the way<em>{problems.length}</em></h3>
-            <ul>{problems.map((p, i) => <li key={p} style={{ "--i": i } as React.CSSProperties}><i>{i + 1}</i><span>{p}</span></li>)}</ul>
-          </section>
-          <section className="is-goal">
-            <h3><i><Icon n="target" /></i>What you want instead<em>{goals.length}</em></h3>
-            <ul>{goals.map((g, i) => <li key={g} style={{ "--i": i } as React.CSSProperties}><i className="mk-tick"><Icon n="check" /></i><span>{g}</span></li>)}</ul>
-          </section>
-        </div>
-        <div className="mk-foot"><Icon n="flag" /><span>Next: pick one goal and write down how you&apos;ll measure it</span></div>
-      </div>
+    <div className={`unt${tidy ? " is-tidy" : ""}`} ref={box}>
+      <Scene bg="haze" />
+      <section><h3>What&apos;s in the way</h3><ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul></section>
+      <section className="is-goal"><h3>What you want instead</h3><ul>{goals.map((g, i) => <li key={g} style={{ "--i": i } as React.CSSProperties}><i><Icon n="check" /></i>{g}</li>)}</ul></section>
     </div>
   );
 };

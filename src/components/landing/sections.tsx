@@ -8,7 +8,10 @@ import { logos } from "@/content/logos";
 import type { Topic } from "@/content/topics";
 import type { Backdrop as BackSpec, FeatureSpec, HeroCard, HeroSpec } from "@/content/landing/types";
 import Backdrop from "./Backdrop";
-import Visual, { Logo } from "./Visual";
+import ShotTile from "@/components/mock/ShotTile";
+import { ShotCard } from "@/components/mock/Shots";
+import InView from "./InView";
+import Glance, { Logo } from "./Visual";
 
 const Say = ({ text }: { text: string }) => {
   const [a, b] = text.split("|");
@@ -18,7 +21,7 @@ const Say = ({ text }: { text: string }) => {
 const Card = ({ c }: { c: HeroCard }) => {
   const inner = (
     <>
-      {c.visual && <Visual v={c.visual} />}
+      {c.visual && <Glance v={c.visual} />}
       {c.big && <strong>{c.big}</strong>}
       {c.say && <Say text={c.say} />}
       <b className="label">{c.label}</b>
@@ -75,7 +78,7 @@ export const Big = ({ label, text, more, visual }: { label?: string; text: strin
   <Band tone="ink">
     <div className={`ld-big${visual ? " has-visual" : ""}`}>
       <div className="rise">{label && <h2>{label}</h2>}<p>{text} {more && <em>{more}</em>}</p></div>
-      {visual && <Visual v={visual} />}
+      {visual && <ShotTile v={visual} />}
     </div>
   </Band>
 );
@@ -143,7 +146,7 @@ export const Chapters = ({ items }: { items: Chapter[] }) => (
           {c.links && <ul>{c.links.map((x) => <li key={x.href}><Link href={x.href}>{x.title}</Link></li>)}</ul>}
           <Button href={c.href} variant="inverse">{c.button}</Button>
         </div>
-        <Visual v={c.visual} />
+        <InView className="ld-chapter__card" hidden><ShotCard v={c.visual} /></InView>
       </section>
     ))}
   </div>

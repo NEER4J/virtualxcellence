@@ -8,7 +8,7 @@ import { company, history, locations, yearsInBusiness } from "@/content/company"
 import type { FeatureSpec, HeroSpec } from "@/content/landing/types";
 import { clips, media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
-import { principlePictures } from "@/content/landing/pictures-company";
+import { principleShots } from "@/content/landing/shots-company";
 import PageSchema from "@/components/SEO/PageSchema";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
@@ -17,12 +17,12 @@ export const revalidate = 300;
 export const generateMetadata = (): Promise<Metadata> => pageMeta("/about");
 
 const principles: FeatureSpec[] = [
-  { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover.", visual: principlePictures[0] },
-  { title: "Evidence over claims", text: "We record a baseline first, so results can be checked by someone other than us.", visual: principlePictures[1] },
-  { title: "People approve what matters", text: "Automation handles routine cases. Decisions with consequences go to a person.", visual: principlePictures[2] },
-  { title: "You own the work", text: "Code, documentation and data sit in your accounts, and you can continue without us.", visual: principlePictures[3] },
-  { title: "Security from the start", text: "Access rules, logging and review are part of the first release.", visual: principlePictures[4] },
-  { title: "Straight answers", text: "If we're not the right supplier, we'd rather say so in the first meeting.", visual: principlePictures[5] },
+  { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover.", visual: principleShots[0] },
+  { title: "Evidence over claims", text: "We record a baseline first, so results can be checked by someone other than us.", visual: principleShots[1] },
+  { title: "People approve what matters", text: "Automation handles routine cases. Decisions with consequences go to a person.", visual: principleShots[2] },
+  { title: "You own the work", text: "Code, documentation and data sit in your accounts, and you can continue without us.", visual: principleShots[3] },
+  { title: "Security from the start", text: "Access rules, logging and review are part of the first release.", visual: principleShots[4] },
+  { title: "Straight answers", text: "If we're not the right supplier, we'd rather say so in the first meeting.", visual: principleShots[5] },
 ];
 
 const hero: HeroSpec = {
@@ -52,7 +52,7 @@ const AboutPage = () => (
         items={history.map((h) => ({ title: h.period, text: h.text }))}
         photos={[{ src: clips.code.src, focus: "55% 40%" }, { src: media.toronto.src, focus: "64% 60%" }, { src: media.advisor.src, focus: "22% 30%" }, { src: media.datacentre.src, focus: "70% 50%" }, { src: media.briefing.src, focus: "42% 40%" }]}
       />
-      <Showcase id="about" title="Six rules we hold ourselves to" layout="mosaic" photos={[{ src: media.hero.src, focus: "72% 60%" }, { src: media.tower.src, focus: "60% 50%" }]} items={principles} />
+      <Showcase title="Six rules we hold ourselves to" layout="mosaic" items={principles} />
       <Collage photos={[{ src: media.toronto.src, focus: "64% 60%" }, { src: media.coffee.src, focus: "56% 24%" }, { src: media.pair.src, focus: "58% 46%" }]} note="Four offices, two countries, one team.">
         <h2>Two countries, one team</h2>
         <p>We&apos;re headquartered in Mississauga, with offices in Calgary and Ahmic Harbour and a delivery centre in Delhi NCR.</p>

@@ -6,6 +6,7 @@ import "@/scss/pages.scss";
 import "@/scss/landing-pages.scss";
 import "@/scss/visuals.scss";
 import "@/scss/mock.scss";
+import "@/scss/shots.scss";
 import "@/scss/showcase.scss";
 import "@/scss/articles.scss";
 import type { Metadata, Viewport } from "next";
