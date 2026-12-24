@@ -9,7 +9,7 @@ const regional = clients.filter((c) => c.region === "gcc");
 export const GccPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Technology delivery for Saudi Arabia and the GCC" lead="AI, software and security work planned around local data rules, Arabic users and in-Kingdom operations from the first meeting.">
+      <PageHero image={media.riyadh.src} title="Technology delivery for Saudi Arabia and the GCC" lead="AI, software and security work planned around local data rules, Arabic users and in-Kingdom operations from the first meeting.">
         <Button href={contactHref("gcc")}>Discuss a project in the region</Button>
         <a className="vx-btn vx-btn--secondary" href="/ar/saudi-arabia-gcc" lang="ar" hrefLang="ar">اقرأ بالعربية</a>
       </PageHero>

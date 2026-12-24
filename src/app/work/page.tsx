@@ -17,7 +17,7 @@ const WorkPage = () => {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero image={media.logistics.src} title="Our work" lead="Selected engagements, the organizations we've worked with, and demos you can try yourself." />
+        <PageHero image={media.logisticsHeader.src} title="Our work" lead="Selected engagements, the organizations we've worked with, and demos you can try yourself." />
         <Section id="case-studies" title="Selected engagements" intro="Results marked company-reported come from our own project records and haven't been independently checked.">
           <WorkCards />
         </Section>

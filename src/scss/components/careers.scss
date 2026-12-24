@@ -7,8 +7,8 @@
     margin-bottom: 40px;
 
     .section-title {
-      font-size: 2.5rem;
-      font-weight: 500;
+      font-size: clamp(26px, 2.7vw, 38px);
+      font-weight: var(--vx-mid);
       color: #1a1a1a;
       margin-bottom: 1rem;
     }
@@ -38,7 +38,7 @@
         color: #333;
         border-radius: 25px;
         font-size: 0.9rem;
-        font-weight: 500;
+        font-weight: var(--vx-mid);
         text-transform: uppercase;
         letter-spacing: 0.5px;
         transition: all 0.3s ease;
@@ -164,7 +164,7 @@
           gap: 6px;
           padding: 12px 16px;
           border-radius: 6px;
-          font-weight: 500;
+          font-weight: var(--vx-mid);
           text-decoration: none;
           font-size: 1rem;
           background: transparent;
@@ -198,7 +198,7 @@
 
     h3 {
       font-size: 1.5rem;
-      font-weight: 500;
+      font-weight: var(--vx-mid);
       color: #333;
       margin-bottom: 10px;
     }
@@ -222,7 +222,7 @@
       margin-bottom: 40px;
 
       .section-title {
-        font-size: 2rem;
+        font-size: 1.5rem;
       }
     }
 
@@ -277,8 +277,8 @@
     text-align: center;
 
     .section-title {
-      font-size: 2.5rem;
-      font-weight: 500;
+      font-size: clamp(26px, 2.7vw, 38px);
+      font-weight: var(--vx-mid);
       color: #1a1a1a;
       margin-bottom: 1rem;
     }
@@ -328,7 +328,7 @@
 
       .benefit-title {
         font-size: 1.2rem;
-        font-weight: 500;
+        font-weight: var(--vx-mid);
         color: #1a1a1a;
         margin-bottom: 12px;
       }
@@ -349,8 +349,8 @@
     border: 1px solid #e0e0e0;
 
     .cta-title {
-      font-size: 2rem;
-      font-weight: 500;
+      font-size: 1.5rem;
+      font-weight: var(--vx-mid);
       color: #1a1a1a;
       margin-bottom: 15px;
     }
@@ -376,7 +376,7 @@
         gap: 8px;
         padding: 15px 30px;
         border-radius: 8px;
-        font-weight: 500;
+        font-weight: var(--vx-mid);
         text-decoration: none;
         transition: all 0.3s ease;
         font-size: 1rem;
@@ -413,7 +413,7 @@
       margin-bottom: 40px;
 
       .section-title {
-        font-size: 2rem;
+        font-size: 1.5rem;
       }
     }
 
@@ -473,7 +473,7 @@
           gap: 8px;
           color: #6c757d;
           font-size: 14px;
-          font-weight: 500;
+          font-weight: var(--vx-mid);
           
           svg {
             color: #6c757d;
@@ -482,14 +482,14 @@
       }
       
       .career-title {
-        font-size: 36px;
-        font-weight: 500;
+        font-size: 26px;
+        font-weight: var(--vx-mid);
         color: #2c3e50;
         margin-bottom: 16px;
         line-height: 1.2;
         
         @media (max-width: 768px) {
-          font-size: 28px;
+          font-size: 22px;
         }
       }
       
@@ -506,8 +506,8 @@
         margin-bottom: 40px;
         
         .section-title {
-          font-size: 24px;
-          font-weight: 500;
+          font-size: 19px;
+          font-weight: var(--vx-mid);
           color: #2c3e50;
           margin-bottom: 20px;
           padding-bottom: 8px;
@@ -561,7 +561,7 @@
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: var(--vx-mid);
             border: 1px solid #e9ecef;
           }
         }
@@ -581,8 +581,8 @@
       margin-bottom: 30px;
       
       .form-title {
-        font-size: 24px;
-        font-weight: 500;
+        font-size: 19px;
+        font-weight: var(--vx-mid);
         color: #2c3e50;
         margin-bottom: 12px;
       }
@@ -612,7 +612,7 @@
         
         label {
           display: block;
-          font-weight: 500;
+          font-weight: var(--vx-mid);
           color: #2c3e50;
           margin-bottom: 6px;
           font-size: 14px;
@@ -653,7 +653,7 @@
           width: 100%;
           padding: 14px 24px;
           font-size: 16px;
-          font-weight: 500;
+          font-weight: var(--vx-mid);
           border-radius: 8px;
           border: none;
           cursor: pointer;

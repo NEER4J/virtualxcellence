@@ -178,7 +178,7 @@ const ManufacturingPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb
-          image={media.logistics.src}
+          image={media.logisticsHeader.src}
           title="Industrial & Manufacturing"
           subtext="Predictive maintenance, quality control, connected equipment and supply chain systems."
           trail={[{ label: "Industries", href: "/industries" }]}

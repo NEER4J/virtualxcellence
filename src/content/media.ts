@@ -17,19 +17,24 @@ export const media = {
   lead: { src: img("lead-poster"), stock: "Man_Looking.mp4" },
   retail: { src: img("retail"), stock: "AdobeStock_279763295" },
   logistics: { src: img("logistics"), stock: "AdobeStock_573632748" },
+  /** Mirrored, so the person sits to the right of the page title. */
+  logisticsHeader: { src: img("logistics-header"), stock: "AdobeStock_573632748" },
   finance: { src: img("finance"), stock: "AdobeStock_440423403" },
   // Videos that came with the original website template.
   teamVideo: { src: "/videos/Business_People.mp4", poster: img("team-poster") },
   leadVideo: { src: "/videos/Man_Looking.mp4", poster: img("lead-poster") },
 };
 
-/** Header photo and home-page panel for each solution. */
+/** Home-page panel photo for each solution. */
 export const solutionPhotos: Record<string, string> = {
   "ai-automation": media.thinker.src,
   "digital-engineering-cloud": media.team.src,
   "cybersecurity-resilience": media.server.src,
   "advisory-managed-services": media.meeting.src,
 };
+
+/** Wide page headers need a photo with room for text on the left. */
+export const solutionHeaders: Record<string, string> = { ...solutionPhotos, "ai-automation": media.hero.src };
 
 export const workPhotos: Record<string, string> = {
   "retail-demand-forecasting": media.retail.src,

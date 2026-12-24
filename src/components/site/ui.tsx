@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { media, solutionPhotos } from "@/content/media";
+import { media, solutionHeaders } from "@/content/media";
 import { clients, type ClientOrg } from "@/content/company";
 import { ArrowIcon } from "./Icons";
 
@@ -59,7 +59,7 @@ export const PageHero = ({
   trail?: { label: string; href: string }[];
   children?: ReactNode;
 }) => (
-  <section className="vx vx-pagehero" style={{ backgroundImage: `url(${image || trail.map((t) => solutionPhotos[t.href.replace("/solutions/", "")]).find(Boolean) || media.dusk.src})` }}>
+  <section className="vx vx-pagehero" style={{ backgroundImage: `url(${image || trail.map((t) => solutionHeaders[t.href.replace("/solutions/", "")]).find(Boolean) || media.dusk.src})` }}>
     <div className="container">
       <nav aria-label="Breadcrumb">
         <ol className="vx-trail">
