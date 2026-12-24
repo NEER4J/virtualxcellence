@@ -101,11 +101,11 @@ It doesn't suit every case. Microsoft lists the exceptions: requests to the old 
 
 ## Set stop conditions before approving a rewrite
 
-Large technology projects have a poor record. McKinsey and the University of Oxford studied over 5,400 of them and found that those above US$15 million ran [45 percent over budget and delivered 56 percent less value](https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/delivering-large-scale-it-projects-on-time-on-budget-and-on-value) than predicted. Each extra planned year added 15 percent to the cost overrun. The study dates from 2012 and covers bigger projects than most, but the advice holds: shorter is safer.
+Large technology projects have a poor record. McKinsey and the University of Oxford studied over 5,400 of them and found that those above US$15 million ran [45 percent over budget and delivered 56 percent less value](https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/delivering-large-scale-it-projects-on-time-on-budget-and-on-value) than predicted. Each extra year on a project added 15 percent to the cost overrun. The study dates from 2012 and covers bigger projects than most, but the advice holds: shorter is safer.
 
 Copy these into the approval paper, and adjust the numbers to suit.
 
-- **Six months, no users.** Stop if no real user is working in the new system within six months of the contract. US government guidance goes as far as [ending a project that misses that mark](https://guides.18f.gov/derisking/state-field-guide/questions-to-ask/).
+- **Six months, no users.** Stop if no real user is working in the new system within six months of the contract. US government guidance goes as far as [dismissing a vendor that misses that mark](https://guides.18f.gov/derisking/state-field-guide/questions-to-ask/).
 - **Half the money, under a third of the functions.** Pause and re-estimate.
 - **Scope up 15 percent with nothing removed.** The sponsor chooses what to drop.
 - **Data doesn't match twice running.** Fix the data before writing more code.

@@ -96,7 +96,7 @@ A commitment swaps a lower price for a promise to pay a fixed amount per hour fo
 
 Now apply that to the servers from week 3. They run 30% of the time, so a commitment would need a discount above 70% to beat simply switching them off. Never cover a scheduled server.
 
-AWS suggests waiting until your hourly spend has [held steady for 30 to 60 days](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/savings-plans.html) before buying, and gives covering about 75% of it as an example. Buy in small slices a quarter apart, so they don't all expire on the same day.
+AWS suggests waiting until your hourly spend has [held steady for 30 to 60 days](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/savings-plans.html) before buying, and covering only the steady part of it, with 75% as an example. Buy in small slices a quarter apart, so they don't all expire on the same day.
 
 Check the exit before you sign. As of December 2026:
 

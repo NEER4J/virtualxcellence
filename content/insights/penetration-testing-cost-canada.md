@@ -136,7 +136,7 @@ Plan for more elapsed time than tester days. A six-day test may take several wee
 
 ### Is a retest included?
 
-It varies, so ask. The directory cited above puts a separate retest at [10% to 20% of the original price](https://getpentest.ca/penetration-testing-cost-canada). Check how many rounds you get and how long you have to fix things, because 30 days is tight if a finding needs a redesign.
+It varies, so ask. The directory cited above puts one at [up to C$6,000](https://getpentest.ca/penetration-testing-cost-canada), or free if you fix things within the firm's time limit. Check how many rounds you get and how long you have to fix things, because 30 days is tight if a finding needs a redesign.
 
 ### Will one report satisfy a customer, an insurer and an auditor?
 

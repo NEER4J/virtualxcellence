@@ -42,7 +42,7 @@ A *review* is a quick look at a field the system wasn't sure about. An *exceptio
 | Software and upkeep | The quote, plus support and the cost of changes. |
 | Build | One-time setup and ERP connection, spread over 36 months. |
 
-Prices above are US dollars, as of December 2026.
+Prices above are US dollars, read in December 2026. Confirm both on the live pages before you budget.
 
 ## The same process at three volumes
 

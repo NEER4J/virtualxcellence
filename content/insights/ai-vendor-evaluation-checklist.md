@@ -53,7 +53,7 @@ Question 3 matters because the public will hold you to what your system says. In
 
 "Not by default" can be true and still leave a gap. OpenAI, for example, says data sent to its API [isn't used for training unless you opt in](https://developers.openai.com/api/docs/guides/your-data), but it keeps abuse-monitoring logs for up to 30 days unless it has approved you for stricter controls. A vendor built on that service has to pass those facts on to you. In Canada, the federal private-sector privacy law keeps [you accountable for personal information you send to a processor](https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/).
 
-On question 8, the security body OWASP says of [prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/), where text in a web page, file or email steers the AI, that no reliable way to prevent it exists today. Be wary of a vendor who claims otherwise. Our [AI agent security checklist](/insights/ai-agent-security-checklist) covers the tests.
+On question 8, the risk is [prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/), where text in a web page, file or email steers the AI. The security body OWASP explains that language models don't separate instructions from data, and calls written rules for the model only a partial control. Be wary of a vendor who says it's solved. Our [AI agent security checklist](/insights/ai-agent-security-checklist) covers the tests.
 
 ## What happens after launch?
 
@@ -70,7 +70,7 @@ Many AI products sit on a model from another company, and those models are withd
 
 - **Anthropic** gives [at least 60 days' notice](https://platform.claude.com/docs/en/about-claude/model-deprecations) for publicly released models. One of them, Claude Sonnet 4.5, was given notice on September 30, 2026 and retired on November 30. Requests to a retired model fail. Some cloud platforms set their own dates for the same models.
 - **Microsoft's** main lifecycle page also gives [at least 60 days](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements) for generally available models. Other Microsoft pages show different periods, so ask which one covers your service.
-- **OpenAI's** policy is [at least six months for generally available models](https://developers.openai.com/api/docs/deprecations), and as little as two weeks for previews. Check the date listed for your exact version.
+- **OpenAI's** policy is [at least six months for generally available models](https://developers.openai.com/api/docs/deprecations), three months for specialized versions such as its chat and coding variants, and as little as two weeks for previews. Check the date listed for your exact version.
 
 Plan for two months, and ask whether the vendor uses any preview models.
 

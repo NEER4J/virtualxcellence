@@ -51,7 +51,7 @@ If you're on ECC, keep the mapping in a layer between the two systems instead of
 | General integration platform | Subscription, often by volume, plus build | Needs someone trained on the platform | Your team or a partner |
 | Custom service | Build, hosting and upkeep | Every change needs a developer | Whoever holds the code |
 
-Public prices are scarce. As of December 2026, one Business One connector advertises [US$99 a month, billed annually](https://www.appseconnect.com/sap-business-one-zoho-crm-integration). Another is [free to download but needs a paid subscription](https://marketplace.zoho.com/app/crm/commercientsapb1-for-zoho-crm) behind it, quoted by sales. Both are the vendors' own listings and can change. Assume a low headline price covers standard fields only, and get setup, extra records and support in writing.
+Public prices are scarce. As of December 2026, one Business One connector advertises [US$99 a month, billed annually](https://www.appseconnect.com/sap-business-one-zoho-crm-integration), as a starting price that depends on records, volume and setup. Another is [free to download but needs a paid subscription](https://marketplace.zoho.com/app/crm/commercientsapb1-for-zoho-crm) behind it, quoted by sales. Both are the vendors' own listings and can change. Assume a low headline price covers standard fields only, and get setup, extra records and support in writing.
 
 Zoho Flow lists [Business One triggers and actions](https://www.zohoflow.com/apps/sap-business-one/integrations/), including new sales orders and business partners. That's enough for "create the customer in SAP when a deal is won". It's a poor fit for syncing a price list.
 
@@ -98,9 +98,9 @@ Customer records need finer detail than this. Our guide to [which system should 
 
 ## Two SAP rules to check before you sign
 
-**Licensing.** SAP can charge for documents that [non-SAP software creates](https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f), a model it calls digital access. Its original pricing overview counts the [first creation of a document](https://news.sap.com/wp-content/blogs.dir/1/files/Pricing_for_Digital_Age_Overview-3.pdf) and not what follows from it, and sales orders have been counted by line. That detail comes from documents dated 2018 to 2020, so ask your SAP account manager in writing how orders arriving from Zoho count under your contract.
+**Licensing.** SAP can charge for documents that [non-SAP software creates](https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f), a model it calls digital access. SAP's training course counts each document item created, such as an order line, and not later reads or updates. SAP's 2018 pricing overview adds that only the [first creation of a document](https://news.sap.com/wp-content/blogs.dir/1/files/Pricing_for_Digital_Age_Overview-3.pdf) counts, not what follows from it. The rules vary by product and have changed over time, so ask your SAP account manager in writing how orders arriving from Zoho count under your contract.
 
-**API policy.** In 2026 SAP published a policy that supports [integration through its published APIs](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf). Internal, undocumented interfaces are [used at the customer's own risk](https://assets.dm.ux.sap.com/sap-user-groups/pdfs/260530_sap_api_policy_overview.pdf). Ask the vendor to list every SAP interface it calls.
+**API policy.** In 2026 SAP published a policy that supports [integration through its published APIs](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf). It rules out calls from outside applications to internal, unpublished interfaces, and SAP says any such use is [at the customer's own risk](https://assets.dm.ux.sap.com/sap-user-groups/pdfs/260530_sap_api_policy_overview.pdf). Ask the vendor to list every SAP interface it calls.
 
 ## When not to connect them
 
@@ -120,4 +120,4 @@ Only where an old value would lead to a wrong promise, such as stock or a credit
 
 ### Does Zoho make its own SAP connector?
 
-Partly. Zoho Flow, Zoho's own automation tool, [lists SAP Business One](https://www.zohoflow.com/apps/sap-business-one/integrations/) among its apps, so simple steps can be built without code. On any other SAP product, look for its exact name in Flow's app list first. For large volumes, two-way updates or custom SAP fields, compare Flow with a specialist connector or a custom service.
+Partly. Zoho Flow, Zoho's own automation tool, lists [SAP Business One](https://www.zohoflow.com/apps/sap-business-one/integrations/) and [SAP S/4HANA](https://www.zohoflow.com/apps/zoho-creator/integrations/sap-s-4hana/) among its apps, so simple steps can be built without code. On any other SAP product, look for its exact name in Flow's app list first. For large volumes, two-way updates or custom SAP fields, compare Flow with a specialist connector or a custom service.

@@ -24,7 +24,7 @@ sources:
   - Microsoft, What's new in SQL Server 2025 | https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17
   - Microsoft, products ending support in 2026 | https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026
   - Microsoft, Access 2024 lifecycle | https://learn.microsoft.com/en-us/lifecycle/products/access-2024
-  - Microsoft, Power Apps pricing | https://powerapps.microsoft.com/en-za/pricing/
+  - Microsoft, Power Apps pricing | https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing
   - Microsoft, data types for Access migration to Dataverse | https://learn.microsoft.com/en-us/power-apps/maker/data-platform/migrate-access-datatypes
 ---
 
@@ -64,7 +64,7 @@ Then go through the forms and reports with the people who use them, and mark eac
 | Remote access | Poor without remote desktop | Browser and phone | Browser, usually phone | Browser and phone |
 | Rules hidden in code | Stay as they are | Rewritten | Replaced by the product's rules | Rewritten and tested |
 | Reports | Stay in Access | Rebuilt, simple ones best | Standard set, plus export | Rebuilt as you want them |
-| Licence cost | SQL Server Express is free, up to [50 GB per database](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17) in the 2025 edition | Per user. Power Apps Premium lists at [US$20 a user a month](https://powerapps.microsoft.com/en-za/pricing/) as of December 2026 | Per user, varies widely | None per user. You pay for hosting and upkeep |
+| Licence cost | SQL Server Express is free, up to [50 GB per database](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17) in the 2025 edition | Per user. Power Apps Premium lists at [US$20 a user a month](https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing) as of December 2026, paid yearly | Per user, varies widely | None per user. You pay for hosting and upkeep |
 | Main drawback | You still depend on Access and its one expert | Hard limits when screens get complex | You change your process to fit | Highest first cost |
 
 Consider them in this order: **3, 1, 2, 4**. As a rule of thumb, if a product covers 80% of what you do and the rest can change, buy it. If the only trouble is size or stability in one office, move the data. Build when the rules in the code are the reason customers choose you.

@@ -24,7 +24,7 @@ sources:
   - Microsoft, Idempotent Consumer pattern | https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer
   - Microsoft, Strangler Fig pattern | https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig
   - SAP, guidelines for modifying SAP Business One data | https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/guidelines-for-modifying-sap-business-one-data/ba-p/13205731
-  - SAP, Software Use Rights, July 2024 | https://assets.cdn.sap.com/agreements/product-use-and-support-terms/sur/sap-software-use-rights-english-v7-2024.pdf
+  - SAP, Software Use Rights, January 2025 | https://assets.cdn.sap.com/agreements/product-use-and-support-terms/sur/sap-software-use-rights-english-v1-2025.pdf
   - Apache Camel, FTP component | https://camel.apache.org/ftp.html
 ---
 
@@ -59,7 +59,7 @@ Effort figures are planning estimates for one connection by an experienced team,
 > 4. Can you send a description of the tables?
 > 5. What will change in your next two releases?
 
-Question 3 surprises people. Business software is often sold with a restricted database licence. SAP's July 2024 terms, for example, say that reaching the information in a bundled database [may require a full licence for that database](https://assets.cdn.sap.com/agreements/product-use-and-support-terms/sur/sap-software-use-rights-english-v7-2024.pdf).
+Question 3 surprises people. Business software is often sold with a restricted database licence. SAP's January 2025 terms, for example, say that reaching the information in a bundled database [may require a full licence for that database](https://assets.cdn.sap.com/agreements/product-use-and-support-terms/sur/sap-software-use-rights-english-v1-2025.pdf).
 
 ## 2. Read a copy of the database, not the original
 

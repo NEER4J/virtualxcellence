@@ -25,6 +25,8 @@ sources:
   - ZATCA, Guideline for Tax Invoicing and Records | https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-for-Tax-Invoicing-and-Records-under-VAT-Provisions.pdf
   - EY, alert on the 25th wave | https://globaltaxnews.ey.com/news/2026-1705-saudi-arabia-announces-25th-wave-of-phase-2-e-invoicing-integration
   - Saudi Press Agency, fines initiative extended to 31 December 2026 | https://www.spa.gov.sa/en/N2624426
+  - ZATCA, simplified guideline on the fines initiative (earlier round) | https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Exemption_of_Fines_Initiative_Simplified_EN.pdf
+  - Fatoora Developer Community, replies on the 409 duplicate response | https://zatca1.discourse.group/t/409-status-code-duplicate-invoice-error/3932
 advice: legal
 ---
 
@@ -85,12 +87,13 @@ Record who holds the portal login, where the private keys are stored and when ea
 | Rejected (400) | Correct it and submit it as a new document |
 | [Clearance is switched off (303)](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf) | Send the same document through reporting |
 | Server error or too busy (500, 429) | Send the same document again, with a pause between tries |
+| [Already received (208 or 409)](https://zatca1.discourse.group/t/409-status-code-duplicate-invoice-error/3932) | Treat it as delivered. Don't send it again or credit it |
 
-Preventing duplicates is your system's job. Version 2 of ZATCA's technical guideline says Fatoora [won't refuse a document because it was sent before](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf). A guideline can lag behind the live service, so send the same invoice twice in simulation and see what comes back.
+Preventing duplicates is still your system's job. Version 2 of ZATCA's technical guideline says Fatoora [won't refuse a document because it was sent before](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf). Replies from ZATCA staff on the Fatoora developer forum describe a newer check that answers a repeat with 208 or 409, and it has been switched off in production at least once. Build for both, and send the same invoice twice in simulation to see what comes back.
 
 ### 5. Rejections, corrections and credit notes
 
-A rejected standard invoice doesn't count as a valid tax invoice, so there's nothing to credit. Fix it and send it with [its own new counter value and hash](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf), and leave the rejected record untouched. Two points aren't clear enough in ZATCA's guidance to build on without advice. One is the date. As we read it, a corrected standard invoice takes a new date and a simplified one keeps the original transaction date. The other is whether the visible invoice number can be used again. Get your tax adviser's answer to both in writing, including what happens when a correction crosses a VAT period.
+A rejected standard invoice doesn't count as a valid tax invoice, so there's nothing to credit. Fix it and send it with [its own new counter value and hash](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf), and leave the rejected record untouched. Three points aren't clear enough in ZATCA's guidance to build on without advice. One is the date. As we read it, a corrected standard invoice takes a new date and a simplified one keeps the original transaction date. The second is whether the visible invoice number can be used again. The third is a rejected simplified invoice: one passage of the guideline says to fix and resend it, another says to cancel it with a credit note first. Get your tax adviser's answer to all three in writing, including what happens when a correction crosses a VAT period.
 
 An invoice that was accepted [can't be changed or cancelled](https://zatca.gov.sa/en/E-Invoicing/Introduction/FAQ/Pages/FAQ_032.aspx). Correct it with a credit or debit note that names the original invoice and gives a reason. Make both fields compulsory in the ERP.
 
@@ -139,7 +142,7 @@ Our [integration service](/services/integration-and-professional-services) can b
 
 ### What happens if we miss the date?
 
-You risk a fine, but we found no published amount for late integration itself. ZATCA's 2021 announcement started fines for not issuing e-invoices [at SAR 5,000](https://zatca.gov.sa/en/MediaCenter/News/Pages/News_465.aspx). Ask your tax adviser for the schedule in force now. Don't count on relief: the current fines initiative is [due to end on 31 December 2026](https://www.spa.gov.sa/en/N2624426), and published summaries disagree on whether it covers e-invoicing.
+You risk a fine, but we found no published amount for late integration itself. ZATCA's 2021 announcement started fines for not issuing e-invoices [at SAR 5,000](https://zatca.gov.sa/en/MediaCenter/News/Pages/E-invoicing-Violations-Fines.aspx). Ask your tax adviser for the schedule in force now. Don't count on relief: the current fines initiative [ends on 31 December 2026 and leaves out Article 45 penalties](https://www.spa.gov.sa/en/N2624426), the part of the VAT Law ZATCA has [used for e-invoicing violations](https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Exemption_of_Fines_Initiative_Simplified_EN.pdf).
 
 ### Do we have to stop invoicing if Fatoora is down?
 

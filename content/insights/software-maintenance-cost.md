@@ -30,7 +30,7 @@ For a first guess, set aside 15 to 20 percent of what the software cost to build
 
 ## The 15 to 20 percent rule is a habit, not a finding
 
-The rule is repeated widely, but we couldn't find a primary study behind it. The nearest thing to evidence is thin. One agency published [figures for five of its client projects](https://www.blueacornici.com/blog/how-many-hours-will-you-spend-maintaining-your-site): yearly maintenance came to 6, 12, roughly 15 to 20, 23 and 40 percent of the original build. The average was 19.6 percent, and the same post calls the average "a terrible way to estimate cost". The projects launched in 2014 and 2015, and five is a small sample.
+The rule is repeated widely, but we couldn't find a primary study behind it. The nearest thing to evidence is thin. One agency published [figures for five of its client projects](https://www.blueacornici.com/blog/how-many-hours-will-you-spend-maintaining-your-site): yearly maintenance effort came to 6, 12, roughly 15 to 20, 23 and 40 percent of the original build. The average was 19.6 percent, and the same post calls the average "a terrible way to estimate cost". The projects launched in 2014 and 2015, and five is a small sample.
 
 There is also a flaw in the arithmetic. Suppose a system needs C$54,000 of care a year. If you built it for C$240,000, that is 23 percent. If a cheaper team built the same thing for C$90,000, it is 60 percent. If it cost C$900,000, it is 6 percent. The work is identical in all three cases.
 

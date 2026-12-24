@@ -22,6 +22,7 @@ sources:
   - OntarioMD, Migration FAQ (July 2016) | https://www.ontariomd.ca/documents/news/nightingale%20faq%2014jul2016%20for%20website%20final3.pdf
   - Doctors of BC, EMR Data Conversion Checklist | https://www.doctorsofbc.ca/sites/default/files/dto_emr_data_conversion_checklist.pdf.pdf
   - Doctors of BC, Physicians' guide to EMR FAQ | https://www.doctorsofbc.ca/sites/default/files/dto_physicians_guide_to_emr_frequently_asked_questions_faqs.pdf
+  - Doctors of BC, Physician's guide to electronic medical records | https://www.doctorsofbc.ca/sites/default/files/dto-guide-physicians_guide_to_electronic_medical_records_emr.pdf
   - Alberta Medical Association, Data Migration and Management | https://www.albertadoctors.org/practice/emrs/data-migration-and-management/
   - Alberta Medical Association, Data Management Handbook (2013) | https://www.albertadoctors.org/media/q50gzbdc/data-management-handbook.pdf
   - Alberta Netcare, Data management contracting terms | https://www.albertanetcare.ca/learningcentre/documents/EMR-Data-Mgmt-Contracting-Terms.pdf
@@ -130,7 +131,7 @@ If you'd like help with testing, archiving or a multi-site plan, see how we work
 
 ### How long does an EMR migration take?
 
-Doctors of BC says [three to six months](https://www.doctorsofbc.ca/sites/default/files/dto_physicians_guide_to_emr_frequently_asked_questions_faqs.pdf). OntarioMD reported an average of [160 days](https://www.ontariomd.ca/documents/news/nightingale%20faq%2014jul2016%20for%20website%20final3.pdf) in 2016, which fits. Give most of that time to clean-up and test extracts, not the final load. A group with several sites should add a few weeks for each stage.
+One Doctors of BC document says [three to six months](https://www.doctorsofbc.ca/sites/default/files/dto_physicians_guide_to_emr_frequently_asked_questions_faqs.pdf) and another says [one to six](https://www.doctorsofbc.ca/sites/default/files/dto-guide-physicians_guide_to_electronic_medical_records_emr.pdf), depending on the practice and its data. OntarioMD reported an average of [160 days](https://www.ontariomd.ca/documents/news/nightingale%20faq%2014jul2016%20for%20website%20final3.pdf) in 2016, so plan for the longer end. Give most of that time to clean-up and test extracts, not the final load. A group with several sites should add a few weeks for each stage.
 
 ### Should we move everything, or only recent years?
 

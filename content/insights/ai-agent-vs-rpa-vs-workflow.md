@@ -73,7 +73,7 @@ The invoice line is the easiest one to overbuy. The steps are fixed: read, match
 
 ## What the licences cost
 
-Prices below are in US dollars from Microsoft's US site as of December 2026, used because they are published. The Power Automate prices assume you pay yearly, and Microsoft notes that [the prices it shows may differ from the actual list price](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing). They exclude tax, building work and support.
+Prices below are in US dollars from Microsoft's US site as of December 2026, used because they are published. The Power Automate prices assume you pay yearly, and Microsoft notes that [the prices it shows may differ from the actual list price](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing). They exclude tax, building work, support and licences for the programs a bot opens.
 
 | Type | Published price | 2,000 cases a month | 20,000 cases a month |
 | --- | --- | --- | --- |

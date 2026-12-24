@@ -42,7 +42,7 @@ Suppliers rate each requirement themselves:
 - **Does Not Support:** most functions don't.
 - **Not Applicable:** the requirement doesn't fit this product.
 
-Nobody certifies these ratings. The US government's buying guidance notes that "Partially Supports" technically means the product [doesn't conform](https://www.section508.gov/buy/understand-claims/) on that line. It also says an ACR with "Supports" everywhere and no explanation isn't credible.
+Nobody certifies these ratings. The US government's buying guidance notes that "Partially Supports" technically means the product [doesn't conform](https://www.section508.gov/buy/understand-claims/) on that line. The same site says an ACR with "Supports" everywhere and no explanation isn't credible.
 
 ## Score the report before you score the product
 
@@ -122,7 +122,7 @@ Canada's national standard, [CAN/ASC-EN 301 549:2024](https://accessible.canada.
 
 The federal toolkit already [refers to V4.1.1](https://a11y.canada.ca/en/procurement/), and its guide recommends using the latest version as good practice. Either choice can work, but "the latest version" leaves bidders guessing. Write the number and year into your RFP. A simple approach is to require the 2024 Canadian standard and score WCAG 2.2 results as an extra.
 
-Federally regulated public bodies and large businesses have one more reason to practise now. New rules will require them to do or obtain a conformity assessment, with a gap analysis, when they buy web pages or mobile apps. For large private employers, that starts with purchases made on or after [5 December 2028](https://www.canada.ca/en/employment-social-development/programs/accessible-canada-regulations-guidance/digital-technologies-phase-1.html). Public bodies should confirm their own date in the same guidance, because some public-sector dates come earlier. We list [the website dates by organization type](/insights/canadian-web-accessibility-deadlines) separately.
+Federally regulated public bodies and large businesses have one more reason to practise now. New rules will require them to do or obtain a conformity assessment, with a gap analysis, when they buy web pages or mobile apps. That starts with purchases made on or after [5 December 2028](https://www.canada.ca/en/employment-social-development/programs/accessible-canada-regulations-guidance/digital-technologies-phase-1.html) for both groups. Some of their other duties start a year earlier, so we list [the website dates by organization type](/insights/canadian-web-accessibility-deadlines) separately.
 
 If you need someone to run the tests or review bids, see our work with [government and public bodies](/industries/government).
 

@@ -69,7 +69,7 @@ In the example, 1,260 hours a year land in the third group. At $42 they'd be wor
 
 ## Take your savings figure from a stopwatch
 
-People misjudge how much AI helps them. In [a 2025 trial of 16 experienced software developers](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), tasks took 19% longer with AI tools, yet the developers believed afterwards that they'd been 20% faster. The researchers now say that result is out of date: newer tools [probably do speed developers up, but they can't say reliably by how much](https://metr.org/blog/2026-02-24-uplift-update/). So don't quote the 19%. The gap between feeling and measurement is the part to remember.
+People misjudge how much AI helps them. In [a 2025 trial of 16 experienced software developers](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), tasks took 19% longer with AI tools, yet the developers believed afterwards that they'd been 20% faster. In February 2026 the researchers said that result was out of date: newer tools [probably do speed developers up, but they can't say reliably by how much](https://metr.org/blog/2026-02-24-uplift-update/). So don't quote the 19%. The gap between feeling and measurement is the part to remember.
 
 Averages mislead too. A study of 5,172 customer support agents found AI help raised [issues resolved per hour by 15% on average](https://academic.oup.com/qje/article/140/2/889/7990658). Newer staff gained most and experienced staff gained little. If your team is experienced, a published average is probably too generous.
 

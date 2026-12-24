@@ -34,7 +34,7 @@ Search for this question and you'll find answers from 50 million tokens a month 
 
 | Study | What it counted as the private cost | API it compared with | Result |
 | --- | --- | --- | --- |
-| [Consumer GPU study, January 2026](https://arxiv.org/html/2601.09527v1) | One $2,000 graphics card plus electricity | From GPT-5 nano to Claude Opus 4.5 | At 30 million tokens a day, 4 days against the dearest and 292 against the cheapest. At 1 million a day, 8,772 days against the cheapest |
+| [Consumer GPU study, January 2026](https://arxiv.org/html/2601.09527v1) | One $2,000 graphics card plus electricity | From GPT-5 nano to Claude Opus 4.5 | At 30 million tokens a day, 4 days against the dearest and 292 against the cheapest. At 1 million a day, 8,772 days against the cheapest. The authors call this the best case and say document search takes 5 to 30 times longer |
 | [On-premise analysis, version 3](https://arxiv.org/html/2509.18101v3) | Purchased hardware and [its electricity](https://arxiv.org/html/2509.18101v1) | Several commercial models | Often within 3 months for small models, 3.8 to 34 months for medium ones, up to 5 to 9 years for large ones |
 | [Benchmarking paper, October 2026](https://arxiv.org/html/2610.09778v1) | One rented cloud server at $3.07 an hour, about $2,241 a month | $0.15 to $0.60 per million tokens | 14.9 billion down to 3.7 billion tokens a month |
 

@@ -87,14 +87,14 @@ In this example the audit is 35% of the SOC 2 bill and 19% of the ISO bill. That
 ## How long each takes
 
 - **SOC 2 Type 1:** one US audit firm estimates [two to four months](https://linfordco.com/blog/what-is-soc-2/) from a standing start.
-- **SOC 2 Type 2:** six to 12 months by the same estimate, because the controls have to run first. Federal guidance describes periods of [three to 12 months](https://www.cyber.gc.ca/en/guidance/cyber-security-privacy-risk-management/security-privacy-controls-assessor-body-knowledge-itsp10038). Ask your buyer the shortest one they'll accept.
+- **SOC 2 Type 2:** six to 12 months by the same estimate, because the controls have to run first. One federal guide describes periods of [three to 12 months](https://www.cyber.gc.ca/en/guidance/cyber-security-privacy-risk-management/security-privacy-controls-assessor-body-knowledge-itsp10038), but another, on cloud services, says [at least six](https://www.cyber.gc.ca/en/guidance/guidance-cloud-security-assessment-and-authorization-itsp50105). Ask your buyer the shortest one they'll accept.
 - **ISO 27001:** the Canadian provider above suggests [about six months](https://mile2.ca/blog/cybersecurity-governance/58605-what-is-iso-27001-and-how-does-it-apply-to-canadian-businesses/) for a small, well-scoped business and 12 to 18 for larger ones.
 
-Don't wait for new rules. In November 2026 the American institute proposed updated SOC 2 criteria, with comments open until January 15, 2027. If approved, they'd apply to [engagements beginning on or after December 31, 2027](https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports).
+Don't wait for new rules. In the autumn of 2026 the American institute proposed updated SOC 2 criteria, with comments open until January 15, 2027. If approved, they'd apply to [engagements beginning on or after December 31, 2027](https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports).
 
 ## Set up the first so the second costs less
 
-Claims about overlap run from [43%](https://www.a-lign.com/articles/the-case-for-consolidating-your-soc-2-and-iso-27001-audits) to [more than 90%](https://secureframe.com/newsroom/secureframe-custom-controls-and-frameworks.md), all from firms with something to sell, and they measure different things. Plan with a list instead of a percentage.
+Claims about overlap run from [43%](https://www.a-lign.com/articles/the-case-for-consolidating-your-soc-2-and-iso-27001-audits) to [more than 90%](https://secureframe.com/newsroom/secureframe-custom-controls-and-frameworks), all from firms with something to sell, and they measure different things. Plan with a list instead of a percentage.
 
 - **Carries over:** access reviews, multi-factor authentication, logging, change approval, supplier reviews, staff training, incident response and backup tests.
 - **Only ISO 27001 needs:** a formal risk method, a Statement of Applicability (the list of controls you use and why), an internal audit and a management review.

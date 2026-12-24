@@ -53,7 +53,7 @@ Two rows deserve a comment.
 
 **Billing address.** Salespeople will object, because they hear about moves first. Give them a "request a change" button that sends the new address to finance. Don't give them the field.
 
-**Marketing consent.** Never let an overnight copy bring back a "yes" that someone withdrew. In Canada, an unsubscribe request must be honoured [within 10 business days at the latest](https://crtc.gc.ca/eng/com500/faq500.htm), and the sender has to be able to prove consent.
+**Marketing consent.** Never let an overnight copy bring back a "yes" that someone withdrew. In Canada, an unsubscribe request must be honoured [without delay, and within 10 business days at the latest](https://crtc.gc.ca/eng/com500/faq500.htm), and the sender has to be able to prove consent.
 
 ### When does a prospect enter the ERP?
 

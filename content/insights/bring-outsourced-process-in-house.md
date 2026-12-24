@@ -126,7 +126,7 @@ Often, if the provider agrees. Many contracts forbid it for a period, so ask for
 
 ### How long does insourcing take?
 
-For a small monthly process, four months from first preparation to cut-over is a reasonable plan. It stretches with the notice period, which can run [from 30 days to 12 months or longer](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2023/02/contract-corner-key-terms-when-it-comes-time-to-terminate), with hiring, and with tasks that only happen at quarter or year end.
+For a small monthly process, four months from first preparation to cut-over is a reasonable plan. It stretches with the notice period, which can run [from about 30 days to 12 months](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2023/02/contract-corner-key-terms-when-it-comes-time-to-terminate), with hiring, and with tasks that only happen at quarter or year end.
 
 ### What is a termination assistance clause?
 

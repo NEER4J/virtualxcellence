@@ -21,7 +21,7 @@ sources:
   - Robert Half Canada, IT Director salary (updated for 2027) | https://www.roberthalf.com/ca/en/job-details/it-director
   - Robert Half Canada, Chief Technology Officer salary (updated for 2027) | https://www.roberthalf.com/ca/en/job-details/chief-technology-officer
   - Go Fractional, Fractional CTO rates in Canada (2026) | https://www.gofractional.com/insights/rates/cto/canada
-  - Bank of Canada, Daily Digest exchange rates | https://www.bankofcanada.ca/rates/daily-digest
+  - Bank of Canada, Daily exchange rates lookup | https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/
   - Canada Revenue Agency, RC4110 Employee or Self-employed | https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110/employee-self-employed.html
 ---
 
@@ -66,7 +66,7 @@ Five is a rule of thumb, not a standard. The sorting matters more than the count
 
 *This example is invented.* A 140-person distributor has a capable IT manager and a support provider. Its ERP system loses vendor support in 14 months. Three bids range from CAD 280,000 to CAD 900,000, and each covers a different scope. The list of ten comes out as six direction, two operation, two capacity.
 
-**The answer is a fractional CTO, for about six months.** They set the requirements, run [a scored comparison of the bids](/insights/vendor-scoring-matrix), agree the contract terms and hand a roadmap to the IT manager. At the marketplace's average, roughly USD 10,000 a month, six months comes to USD 60,000. That's about CAD 87,000 at the Bank of Canada's rate of [1.4470 on 16 December 2026](https://www.bankofcanada.ca/rates/daily-digest).
+**The answer is a fractional CTO, for about six months.** They set the requirements, run [a scored comparison of the bids](/insights/vendor-scoring-matrix), agree the contract terms and hand a roadmap to the IT manager. At the marketplace's average, roughly USD 10,000 a month, six months comes to USD 60,000. That's about CAD 87,000 at the Bank of Canada's rate of [1.4470 on 16 December 2026](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/).
 
 An IT director at the recruiter's [CAD 164,000 midpoint](https://www.roberthalf.com/ca/en/job-details/it-director) could also do this work. But the company would still be paying for that decision-maker in year three, long after the decisions were made.
 

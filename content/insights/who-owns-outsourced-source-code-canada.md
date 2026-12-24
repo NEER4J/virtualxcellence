@@ -55,7 +55,7 @@ Treat that as a fallback argument. It concerned plans for one structure, not sof
 
 **1. A signed assignment.** Under section 13 an assignment is valid only if it's in writing and signed by the owner of the right or their authorized agent. [Stikeman Elliott's guidance](https://stikeman.com/-/media/files/kh-general/intellectual-property-clause-employment-qa-canada.ashx), written mainly about employment contracts, notes that Canadian courts separate a present transfer ("hereby assigns") from a promise to transfer later ("will assign").
 
-Assigning code that doesn't exist yet is unsettled. The same guidance says higher courts haven't expressly ruled on it, and that lower courts have enforced such clauses but may treat them as passing less than full legal title. So use present wording in the contract, then have a short confirmation signed at each release, once the code exists.
+Assigning code that doesn't exist yet is unsettled. The same guidance, which states the law as of October 2018, says higher courts hadn't expressly ruled on it, and that lower courts had enforced such clauses but may treat them as passing less than full legal title. Ask your lawyer whether that has changed. Either way, use present wording in the contract, then have a short confirmation signed at each release, once the code exists.
 
 **2. Moral rights waivers.** These are the author's personal rights to be credited and to object to certain changes. They [can't be assigned, only waived](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.1.html), and assigning copyright doesn't waive them. The waiver has to come from the individuals who wrote the code, so an agency can't give it on their behalf unless it has already collected it.
 
@@ -107,7 +107,7 @@ If you're leaving the supplier at the same time, put these papers near the top o
 
 ## When you don't need to own it
 
-Ownership costs money, and a good licence is sometimes enough. The federal government's own policy is that [the contractor owns what it creates by default](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=13697), with listed exceptions. If the software isn't what sets your business apart and you can use it, change it and hand it to another developer forever, a licence may do. Insist on ownership if you plan to sell the software, raise investment on it or keep it from competitors.
+Ownership costs money, and a good licence is sometimes enough. The federal government's own policy, in effect since 2015, is that [the contractor owns what it creates by default](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=13697), with listed exceptions. If the software isn't what sets your business apart and you can use it, change it and hand it to another developer forever, a licence may do. Insist on ownership if you plan to sell the software, raise investment on it or keep it from competitors.
 
 When you compare suppliers for [custom software development](/services/development), ask each one for its standard ownership clause before you ask for a price.
 

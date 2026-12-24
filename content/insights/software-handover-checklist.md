@@ -54,7 +54,7 @@ Copy these tables into a spreadsheet and add a name to every row. "Day" counts f
 A few details save time here:
 
 - **Domains.** For .ca names, CIRA [doesn't make changes itself](https://www.cira.ca/en/support/). The change of registrant goes through the registrar, so you need to know which one it is and who holds the login.
-- **Cloud.** To hand over a standalone AWS account, the current holder [replaces the root email and password with yours](https://repost.aws/knowledge-center/transfer-aws-account) and first removes the two-step login device tied to the root user. Use a shared mailbox, not one person's address.
+- **Cloud.** To hand over a standalone AWS account, the current holder [asks AWS Sales for a transfer through a form](https://repost.aws/knowledge-center/transfer-aws-account), removes the two-step login device tied to the root user, then replaces the root email and password with yours. Send the form on day 1, because AWS has to reply. Use a shared mailbox, not one person's address.
 - **Apps.** Apple only transfers an app that has [had at least one version released](https://developer.apple.com/help/app-store-connect/transfer-an-app/app-transfer-criteria/). Google Play moves [users, ratings and statistics](https://support.google.com/googleplay/android-developer/answer/6230247?hl=en), but not test groups or past earnings reports, so download those first.
 
 ### Second: what can stop you building or selling

@@ -27,6 +27,7 @@ sources:
   - Baker McKenzie, key changes under the new law | https://www.bakermckenzie.com/en/insight/publications/2026/10/saudi-arabia-key-changes-under-new-government-procurement-law
   - CMS, key features of the new law | https://cms.law/en/sau/legal-updates/a-new-chapter-in-saudi-government-procurement-key-features-of-the-new-government-tenders-and-procurement-law
   - Covington, considerations for tech companies | https://www.cov.com/en/news-and-insights/insights/2026/08/recent-saudi-public-procurement-and-market-access-developments-considerations-for-tech-companies
+  - Covington, Middle East mid-year review 2026 | https://www.cov.com/en/news-and-insights/insights/2026/08/middle-east-hot-topics-2026-mid-year-review
   - US International Trade Administration, Selling to the public sector | https://www.trade.gov/country-commercial-guides/saudi-arabia-selling-public-sector
 ---
 
@@ -79,7 +80,7 @@ The regulations also let a contractor subcontract [up to 50% of the contract val
 
 ### Is a regional headquarters realistic for you?
 
-The licence is designed for multinational groups. The investment ministry requires a presence in [at least two countries](https://misa.gov.sa/app/uploads/2025/01/Terms-and-Conditions-V7.2-2024.pdf) besides Saudi Arabia and the home country, and 15 full-time staff within a year. If your company is too small to qualify, ask the buyer in writing how it applies the rule to you. The sources we read don't settle that.
+The licence is designed for multinational groups. The investment ministry requires a presence in [at least two countries](https://misa.gov.sa/app/uploads/2025/01/Terms-and-Conditions-V7.2-2024.pdf) besides Saudi Arabia and the home country, and 15 full-time staff within a year. Covington reports that draft changes, [already applied in practice](https://www.cov.com/en/news-and-insights/insights/2026/08/middle-east-hot-topics-2026-mid-year-review), call for at least three of the region's top executives to live in the Kingdom. If your company is too small to qualify, ask the buyer in writing how it applies the rule to you. The sources we read don't settle that.
 
 ### An example
 
@@ -92,7 +93,7 @@ This company is invented. A Canadian software firm of 60 people, with no Saudi l
 
 From 1 April 2027, [local content will carry weight in the financial evaluation](https://spa.gov.sa/en/N2563894) of IT services tenders of SAR 10 million or more. No company-wide minimum applies to IT. A 30% minimum does apply to management consulting, so check how your tender is classed. The announcement mentions a certificate of local content at company level with the technical proposal. We couldn't confirm whether IT bidders need it too, so ask.
 
-Above SAR 100 million, Covington reports that foreign suppliers must submit a [local investment proposal worth 35%](https://www.cov.com/en/news-and-insights/insights/2026/08/recent-saudi-public-procurement-and-market-access-developments-considerations-for-tech-companies) of the contract, under a program it describes as still in early implementation. Cost that before you commit to a price.
+Above SAR 100 million, Covington reports that foreign suppliers must submit a [local investment proposal worth 35%](https://www.cov.com/en/news-and-insights/insights/2026/08/recent-saudi-public-procurement-and-market-access-developments-considerations-for-tech-companies) of the contract, under a program it describes as still in early implementation. A draft from April 2026 would [cut that to 25%](https://www.cov.com/en/news-and-insights/insights/2026/08/middle-east-hot-topics-2026-mid-year-review), and we couldn't confirm whether it has been adopted. Ask the buyer which figure applies, and cost it before you commit to a price.
 
 ## Papers to gather, and when to start
 

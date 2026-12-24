@@ -47,7 +47,7 @@ Use A always, and add B for sensitive collections. OWASP, the software security 
 
 Two mainstream products show the difference, as of December 2026:
 
-- **Azure AI Search** copies SharePoint permissions into the index and filters at query time. That is check A. Results are only as current as the [last permission sync](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview).
+- **Azure AI Search** copies SharePoint permissions into the index and filters at query time. That is check A. Results are only as current as the [last permission sync](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview). Ask which parts are still in preview before you rely on them.
 - **Amazon Bedrock's managed knowledge base** does A, then [checks the person's current SharePoint access](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-sharepoint-acl.html) on the candidates. AWS still describes this as filtering and "not a security boundary", because your application has to prove who the person is.
 
 That last point applies to every product. If your app passes the wrong user name, perfect filtering returns the wrong person's files.
@@ -91,7 +91,7 @@ Ask about that last line in particular. Where the app and the service both suppo
 
 Three hours and twenty minutes may be fine for a policy library. It isn't fine for a disciplinary file. Set two limits: a normal one, such as four hours, and an emergency one, such as fifteen minutes, met by a manual "cut off this person now" step that someone has practised.
 
-Be wary of the shortest setting on the brochure. Azure lets an indexer run every five minutes, but Microsoft says that interval [isn't a promise about when access is revoked](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists), since runs can be delayed or skipped. AWS says changes typically take effect [within about two minutes](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-sharepoint-acl.html), yet its documentation also mentions sign-in credentials [cached for up to an hour](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-acl.html). Measure your own.
+Be wary of the shortest setting on the brochure. Azure lets an indexer run every five minutes, but Microsoft says that interval [isn't a promise about when access is revoked](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists), since runs can be delayed or skipped. AWS says changes typically take effect [within about two minutes](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-sharepoint-acl.html), yet its documentation also mentions credentials from the sign-in provider [cached for up to an hour](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-acl.html). Measure your own.
 
 ## The ten-step test with two accounts
 

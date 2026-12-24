@@ -87,7 +87,7 @@ With Arc, the [minimums](https://learn.microsoft.com/en-us/azure/azure-arc/serve
 
 **Cost = (licensed cores ÷ 2) x monthly rate per two cores x months since 12 January 2027**
 
-Take the rate from [Microsoft's pricing page](https://azure.microsoft.com/en-us/pricing/details/azure-arc/core-control-plane/) on the day you budget. Standard and Datacenter have separate rates, so don't use one for the other. Your agreement may also change what you pay. The rate below is a round number for the arithmetic, not a quote.
+Take the rate from [Microsoft's pricing page](https://azure.microsoft.com/en-us/pricing/details/azure-arc/core-control-plane/) on the day you budget. Standard and Datacenter have separate rates, and unofficial replies on Microsoft's Q&A forum put Datacenter at several times Standard, so don't use one for the other. Your agreement may also change what you pay. The rate below is a round number for the arithmetic, not a quote.
 
 **Example.** Ten virtual machines with 4 cores each count as 8, so 80 cores. Two physical servers with 16 cores add 32. That's 112 cores, or 56 pairs. At an example rate of US$10 per pair:
 

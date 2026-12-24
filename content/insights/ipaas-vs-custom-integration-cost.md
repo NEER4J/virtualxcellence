@@ -94,7 +94,7 @@ The pricing model isn't good or bad. It fits a volume. Before any demo, list eac
 
 ## Overage is a contract term, so negotiate it
 
-Vendors handle going over in different ways. Zapier's pricing page lists [1.25 times the base task cost](https://zapier.com/pricing), which you should confirm for your own plan, and new runs are held once you reach [three times the plan's limit](https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier). MuleSoft's credit model sends [a monthly overage invoice at the contracted rate](https://docs.mulesoft.com/general/mule-credits-usage-and-rates). Ask four things and get the answers into the order form:
+Vendors handle going over in different ways. Zapier's pricing page lists [1.25 times the base task cost](https://zapier.com/pricing), while its blog says [2.5 times on monthly plans](https://zapier.com/blog/what-is-a-task-in-zapier/), so check the rate in your own billing settings. New runs are held once you reach [three times the plan's limit](https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier). MuleSoft's credit model sends [a monthly overage invoice at the contracted rate](https://docs.mulesoft.com/general/mule-credits-usage-and-rates). Ask four things and get the answers into the order form:
 
 1. What is the rate above the limit?
 2. Is there a cap, and do flows stop when we reach it?

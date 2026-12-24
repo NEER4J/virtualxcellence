@@ -64,7 +64,7 @@ Send notes through your broker and ask for written confirmation that the insurer
 
 ### Why precision matters
 
-In a 2022 US case, a company answered yes to requiring MFA for administrative access. After a ransomware attack, its insurer said servers weren't covered by MFA and asked a court to cancel the US$1 million policy. The two sides [agreed to cancel it](https://www.insurancejournal.com/news/national/2022/08/30/682564.htm), with no cover left for past, present or future claims, according to press reports. No judge ruled on the point.
+In a 2022 US case, a company answered yes to requiring MFA for administrative access. After a ransomware attack, its insurer said servers weren't covered by MFA and asked a court to cancel the policy. The two sides [agreed to cancel it](https://www.insurancejournal.com/news/national/2022/08/30/682564.htm), with no cover left for past, present or future claims, according to press reports. No judge ruled on the point.
 
 Quebec writes the duty into law. The Civil Code requires a client to [disclose known facts](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/CCQ-1991.pdf) that could materially affect the premium, the assessment of the risk or the decision to insure (article 2408). A misstatement can let the insurer seek to void the contract (2410). For property and liability cover, it may pay only part of a claim instead, unless the client acted in bad faith or the insurer proves it would never have taken the risk (2411). Other provinces have their own statutes and case law, so ask your broker or lawyer which rules apply to you.
 

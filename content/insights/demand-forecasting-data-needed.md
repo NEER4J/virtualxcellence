@@ -19,7 +19,7 @@ sources:
   - Oracle, Demand plan options for demand or replenishment plans | https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faurp/demand-plan-options-for-demand-or-replenishment-plans.html
   - SAP, Triple exponential smoothing in Integrated Business Planning | https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/feae3cea3cc549aaa9d9de7d363a83e6/a7ad8c56f225763de10000000a4450e5.html
   - Amazon Web Services, Time-series forecasting with SageMaker AI | https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-timeseries-forecasting.html
-  - Microsoft, Set up AutoML for time-series forecasting, SDK v1 | https://learn.microsoft.com/en-ie/azure/machine-learning/how-to-auto-train-forecast?view=azureml-api-1
+  - Microsoft, Overview of forecasting methods in AutoML | https://learn.microsoft.com/en-us/azure/machine-learning/concept-automl-forecasting-methods?view=azureml-api-2
   - Hyndman and Kostenko, Minimum sample size requirements for seasonal forecasting models | https://robjhyndman.com/papers/shortseasonal.pdf
   - Amazon Web Services, Handling missing values | https://docs.aws.amazon.com/forecast/latest/dg/howitworks-missing-values.html
   - Amazon Web Services, FAQs on forecasting new product demand | https://docs.aws.amazon.com/prescriptive-guidance/latest/forecast-demand-new-product/faq.html
@@ -52,10 +52,10 @@ Vendors publish minimums, but often as formulas. Here they are for monthly sales
 | --- | --- | --- |
 | [Oracle](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faurp/demand-plan-options-for-demand-or-replenishment-plans.html) | At least 12 months, 18 to 36 is best practice | 18 to 36 months |
 | [SAP](https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/feae3cea3cc549aaa9d9de7d363a83e6/a7ad8c56f225763de10000000a4450e5.html) | Two full seasonal cycles for its seasonal smoothing method | 24 months |
-| [Microsoft Azure](https://learn.microsoft.com/en-ie/azure/machine-learning/how-to-auto-train-forecast?view=azureml-api-1) | 2 x forecast length + number of test rounds + longest look-back | 21 months, with 3 rounds and a 12-month look-back |
+| [Microsoft Azure](https://learn.microsoft.com/en-us/azure/machine-learning/concept-automl-forecasting-methods?view=azureml-api-2) | 2 x forecast length + (test rounds - 1) x gap between rounds + longest look-back + 1 | 21 months, with 3 rounds one month apart and a 12-month look-back |
 | [Amazon](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-timeseries-forecasting.html) | 3 to 5 past points for each future point | 9 to 15 months |
 
-Treat Amazon's figure as a bare minimum. Nine months of sales may not include a single December, and the same page tells you to supply enough data to capture seasonal patterns. The Azure formula comes from an older version of its documentation, so confirm it for the version you use.
+Treat Amazon's figure as a bare minimum. Nine months of sales may not include a single December, and the same page tells you to supply enough data to capture seasonal patterns. The Azure formula is the one in Microsoft's current documentation as of December 2026. The older version of the tool uses a slightly simpler formula, which also comes to 21 months here.
 
 There's a mathematical floor too. A standard seasonal model needs [at least 17 monthly figures](https://robjhyndman.com/papers/shortseasonal.pdf) before it can be calculated at all. The authors add that this holds only when sales barely fluctuate, and that many practical problems need far more.
 

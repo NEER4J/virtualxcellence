@@ -72,13 +72,13 @@ A useful neutral source is the US National Institute of Standards and Technology
 
 The same report has a less welcome figure. Direct maintenance costs, relative to sales shipped, were [212.3% higher in that same half](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-34.pdf). The authors say this may be the cost of investing in predictive maintenance. In plain terms, these plants stopped less and spent roughly three times as much on maintenance for each dollar shipped.
 
-Read both figures with care. They come from a survey and show what goes together, not what causes what. Better-run plants may buy more sensors and also have fewer defects.
+Read both figures with care. They come from a survey with a limited number of answers, and the authors say some of the results aren't statistically significant. They also show what goes together, not what causes what. Better-run plants may buy more sensors and also have fewer defects.
 
 As for promised savings, NIST's review of earlier studies found reported cuts in maintenance cost [ranging from 15% to 98%](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-18.pdf). A range that wide can't support a budget. Use your own hours.
 
 ## Predictive or preventive?
 
-Preventive maintenance follows a calendar or an hour meter. Predictive maintenance follows the machine's condition. The step up is modest: the US Department of Energy's guide puts it at [8% to 12% saved compared with a preventive program alone](https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf). That guide is more than ten years old, so treat it as an order of magnitude.
+Preventive maintenance follows a calendar or an hour meter. Predictive maintenance follows the machine's condition. The step up is modest: the US Department of Energy's guide cites past studies that put it at [8% to 12% saved compared with a preventive program alone](https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf). That guide is more than ten years old, so treat it as an order of magnitude.
 
 | Your situation | Do this first |
 | --- | --- |

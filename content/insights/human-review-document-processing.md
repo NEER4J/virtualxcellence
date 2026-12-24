@@ -23,6 +23,7 @@ sources:
   - FBI, 2025 Internet Crime Report | https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
   - Canadian Anti-Fraud Centre, July 2025 notice on payment changes | https://antifraudcentre-centreantifraude.ca/news-nouvelles/2025/2025-07-24-eng.htm
   - European Union, Artificial Intelligence Act, Article 14 | https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
+  - European Commission, AI Act timeline | https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
   - OSFI, Guideline E-23 on model risk, 2027 | https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027
 ---
 A person should check a field whenever the expected cost of a mistake is higher than the cost of looking. That gives each field its own rule. In the example below, a line description hardly ever deserves a look, an invoice number does when the AI is less than 97% sure, and a claim amount almost always does.
@@ -98,7 +99,7 @@ These hours can decide the business case, as the [full cost of an automated invo
 
 ## Keep reviewers awake
 
-People tend to agree with an answer that's already filled in. The EU's AI Act names this [automation bias](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) and says people overseeing high-risk systems must be able to stay aware of it. The Act applies in stages, so check whether and from when that duty covers you. Three habits help in any case:
+People tend to agree with an answer that's already filled in. The EU's AI Act names this [automation bias](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) and says people overseeing high-risk systems must be able to stay aware of it. After a 2026 amendment, the rules for high-risk systems [start to apply on December 2, 2027](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), and later for AI built into products, so check whether they'll cover you. Three habits help in any case:
 
 - Show the reviewer the piece of the page the value came from, next to the value.
 - Slip in a few documents with known mistakes each week and record how many are caught. That replaces our 90% assumption with your number.

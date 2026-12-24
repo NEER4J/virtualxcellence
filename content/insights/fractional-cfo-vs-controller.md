@@ -25,7 +25,7 @@ sources:
   - Robert Half Canada, Bookkeeper salary (updated for 2027) | https://www.roberthalf.com/ca/en/job-details/bookkeeper
   - Go Fractional, Fractional CFO rates in Canada (2026) | https://www.gofractional.com/insights/rates/cfo/canada
   - Go Fractional, Fractional controller rates (2026) | https://www.gofractional.com/insights/rates/controller
-  - Bank of Canada, Daily Digest exchange rates | https://www.bankofcanada.ca/rates/daily-digest
+  - Bank of Canada, Daily exchange rates lookup | https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/
   - Business Council of British Columbia, The changing nature of employees' compensation | https://www.bcbc.com/insight/the-changing-nature-of-employees-compensation-and-employers-labour-costs
 ---
 
@@ -64,20 +64,20 @@ Question three deserves the most weight. Say the books showed CAD 420,000 profit
 
 ## What four set-ups cost in a year
 
-The table uses midpoint salaries that a recruiter projects for 2027: [CAD 71,250 for a bookkeeper](https://www.roberthalf.com/ca/en/job-details/bookkeeper), [CAD 147,250 for a controller](https://www.roberthalf.com/ca/en/job-details/controller) and [CAD 231,750 for a CFO](https://www.roberthalf.com/ca/en/job-details/chief-financial-officer). We added 14% for employer-paid benefits and contributions, the [average a business council reported for 2019](https://www.bcbc.com/insight/the-changing-nature-of-employees-compensation-and-employers-labour-costs).
+The table uses midpoint salaries that a recruiter projects for 2027: [CAD 71,250 for a bookkeeper](https://www.roberthalf.com/ca/en/job-details/bookkeeper), [CAD 147,250 for a controller](https://www.roberthalf.com/ca/en/job-details/controller) and [CAD 231,750 for a CFO](https://www.roberthalf.com/ca/en/job-details/chief-financial-officer). We added 16% for employer-paid benefits and contributions. That's our conversion of a business council's figure: benefits were [around 14% of total pay in 2019](https://www.bcbc.com/insight/the-changing-nature-of-employees-compensation-and-employers-labour-costs), or about 16% on top of wages.
 
-Part-time rates come from one marketplace: an average of [USD 152 an hour for fractional CFOs in Canada](https://www.gofractional.com/insights/rates/cfo/canada) and [USD 135 for controllers](https://www.gofractional.com/insights/rates/controller). At the Bank of Canada's [1.4470 on 16 December 2026](https://www.bankofcanada.ca/rates/daily-digest), that's about CAD 220 and CAD 195. The hours are our assumption. The controller rate is the least certain number here, because the marketplace's own pages give averages from USD 116 to 147.
+Part-time rates come from one marketplace: an average of [USD 152 an hour for fractional CFOs in Canada](https://www.gofractional.com/insights/rates/cfo/canada) and [USD 135 for controllers](https://www.gofractional.com/insights/rates/controller). At the Bank of Canada's [1.4470 on 16 December 2026](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/), that's about CAD 220 and CAD 195. The hours are our assumption. The controller rate is the least certain number here, because the marketplace's own pages give averages from USD 115 to 147.
 
 | Set-up | How it's made up | Yearly cost |
 | --- | --- | --- |
-| 1. Fix the books | Bookkeeper, plus a part-time controller for 20 hours a month | CAD 128,000 |
-| 2. Plan on top of the bookkeeper | Bookkeeper, plus a fractional CFO for 16 hours a month | CAD 123,000 |
-| 3. Both jobs covered | Bookkeeper and full-time controller, plus a fractional CFO for 16 hours a month | CAD 291,000 |
-| 4. Full finance team | Bookkeeper, controller and CFO, all full-time | CAD 513,000 |
+| 1. Fix the books | Bookkeeper, plus a part-time controller for 20 hours a month | CAD 129,000 |
+| 2. Plan on top of the bookkeeper | Bookkeeper, plus a fractional CFO for 16 hours a month | CAD 125,000 |
+| 3. Both jobs covered | Bookkeeper and full-time controller, plus a fractional CFO for 16 hours a month | CAD 296,000 |
+| 4. Full finance team | Bookkeeper, controller and CFO, all full-time | CAD 522,000 |
 
-Set-ups 1 and 2 differ by about CAD 5,000, and by less than CAD 10,000 at either end of those controller rates. Price won't choose between them, so it's easy to pick the more impressive title. If the books can't be trusted, that CFO then spends 16 expensive hours a month doing a controller's job.
+Set-ups 1 and 2 differ by less than CAD 5,000, and by less than CAD 10,000 at either end of those controller rates. Price won't choose between them, so it's easy to pick the more impressive title. If the books can't be trusted, that CFO then spends 16 expensive hours a month doing a controller's job.
 
-To redo this with your numbers: **salaries × 1.14, plus hourly rate × hours a month × 12.**
+To redo this with your numbers: **salaries × 1.16, plus hourly rate × hours a month × 12.**
 
 Pay figures vary by source. Wealthsimple puts full-time controllers at [CAD 90,000 to 140,000](https://www.wealthsimple.com/en-ca/learn/controller-vs-fractional-cfo-canada), which is lower than the recruiter's [CAD 121,750 to 176,000](https://www.roberthalf.com/ca/en/job-details/controller). Use a local quote before you budget. And check the currency on any fractional rate, for the reasons in our [breakdown of fractional executive pricing](/insights/fractional-cto-cost-canada).
 
@@ -89,7 +89,7 @@ Pay figures vary by source. Wealthsimple puts full-time controllers at [CAD 90,0
 
 **Step three, after two clean quarters: decide what becomes permanent.** The controller role usually comes first, since it's daily work. Keep the CFO part-time until you can fill two or more days every week with decisions, lenders or investors.
 
-You may read that a business needs a CFO at a certain revenue. Wealthsimple's guide says many businesses in the [CAD 3 million to 10 million range](https://www.wealthsimple.com/en-ca/learn/controller-vs-fractional-cfo-canada) need both roles. Treat that as a prompt to take the test, not a rule. A CAD 4 million company with stock, loans and three currencies can need more finance help than a CAD 12 million consultancy.
+You may read that a business needs a CFO at a certain revenue. Wealthsimple's guide says most businesses in the [CAD 3 million to 10 million range](https://www.wealthsimple.com/en-ca/learn/controller-vs-fractional-cfo-canada) need both roles. Treat that as a prompt to take the test, not a rule. A CAD 4 million company with stock, loans and three currencies can need more finance help than a CAD 12 million consultancy.
 
 ## What a fractional CFO can't fix
 

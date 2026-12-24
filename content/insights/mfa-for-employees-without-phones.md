@@ -5,6 +5,7 @@ topic: security
 published: 2026-12-24
 query: mfa for employees without phones
 page: /services/cybersecurity
+advice: legal
 image: warehouse-poster
 takeaways:
   - Issue a physical security key to anyone without a phone, and make sure every person has two ways to sign in or a spare held at the help desk.

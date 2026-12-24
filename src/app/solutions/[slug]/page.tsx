@@ -19,6 +19,7 @@ import PageSchema from "@/components/SEO/PageSchema";
 import RelatedReading from "@/components/site/RelatedReading";
 import { seo } from "@/content/seo";
 import { service } from "@/lib/schema";
+import Photo from "@/components/site/Photo";
 
 /** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
 export const revalidate = 300;
@@ -60,7 +61,8 @@ export default async function SolutionPage({ params }: Props) {
 
         {s.slug === "ai-automation" && (
           <div className="vx lp">
-            <section className="lp-frame lp-demo" style={{ backgroundImage: `url(${media.dusk.src})` }}>
+            <section className="lp-frame lp-demo">
+              <Photo className="lp-frame__bg" src={media.dusk.src} />
               <h2>Try it now</h2>
               <p>This knowledge search answers from company policies and respects who is asking. Change the role and watch the answer change.</p>
               <AskDemo />

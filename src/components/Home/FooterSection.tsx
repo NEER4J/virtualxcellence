@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { company } from "@/content/company";
 import { solutions } from "@/content/solutions";
-import { media } from "@/content/media";
 import { Button } from "@/components/site/ui";
 import { contactHref } from "@/content/topics";
 
@@ -22,7 +21,7 @@ const FooterSection: React.FC<FooterProps> = ({
   cta = true,
 }) => (
   <footer className="vx vx-footer">
-    {cta && <div className="vx-footer__cta" style={{ backgroundImage: `url(${media.window.src})` }}>
+    {cta && <div className="vx-footer__cta" style={{ backgroundImage: "url(/assets/imgs/site/sized/window-1080.webp)" }}>
       <div>
         <h2>{ctaHeading}</h2>
         <p>{ctaText}</p>

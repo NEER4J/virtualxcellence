@@ -34,7 +34,7 @@ The **at-risk amount** is the most a provider can lose in service credits in one
 
 | Source | Date | Share of monthly fees at risk |
 | --- | --- | --- |
-| [Deloitte](https://www2.deloitte.com/content/dam/Deloitte/us/Documents/process-and-operations/us-service-level-agreements-BPO-121214.PDF), on finance and accounting outsourcing | 2014 | Usually 12% to 15% |
+| [Deloitte](https://www2.deloitte.com/content/dam/Deloitte/us/Documents/process-and-operations/us-service-level-agreements-BPO-121214.PDF), on business process outsourcing | 2014 | Usually 12% to 15% |
 | [Mayer Brown](https://www.mayerbrown.com/-/media/files/perspectives-events/publications/2015/10/service-levels-for-saas/files/servicelevelssaas_bts_review-i22_fall-2015_v14-3/fileattachment/servicelevelssaas_bts_review-i22_fall-2015_v14-3.pdf), on traditional outsourcing | 2015 | 10% to 15% |
 | [Akin Gump](https://www.lexology.com/library/detail.aspx?g=f80f7bd4-f7bf-4eea-92ce-21b2dfc655f4), on IT deals | 2014 | 10% to 15%, with business process deals "slightly lower" |
 | [Pillsbury](https://www.pillsburylaw.com/a/web/2264/FE092031D7FDDDCDD719D4F173FE39CB.pdf), on outsourcing in general | Undated, older | 5% to 15% |
@@ -66,7 +66,7 @@ The weights add up to 200% on purpose. If they added up to 100%, every credit in
 
 ## The dilution trap
 
-Take a contract with 65 equal targets and 10% at risk, a case CIO magazine has used to make this point. One breach pays 1/65 of 10% of the fee. On the CAD 60,000 invoice above, the pool would be 6,000. Here is what a single miss pays when all targets count equally:
+Take a contract with 65 equal targets and 10% at risk, [a case CIO magazine uses](https://www.cio.com/article/191229/sla-service-level-agreement-mistakes.html) to make this point. One breach pays 1/65 of 10% of the fee. On the CAD 60,000 invoice above, the pool would be 6,000. Here is what a single miss pays when all targets count equally:
 
 | Targets carrying money | One miss pays |
 | --- | --- |

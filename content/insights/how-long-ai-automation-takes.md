@@ -25,7 +25,7 @@ Allow five to eight months to automate one process that reads real documents and
 
 ## What the surveys found
 
-Survey averages run to months, not weeks. A 2024 Gartner survey put generative AI projects at [29.3 weeks from idea to production](https://www.gartner.com/en/documents/6588202), with 7.2 of those weeks spent just vetting the idea. An earlier Gartner survey, covering AI projects in general, found [eight months from prototype to production](https://www.gartner.com/en/newsroom/press-releases/2024-05-07-gartner-survey-finds-generative-ai-is-now-the-most-frequently-deployed-ai-solution-in-organizations), and only 48% of projects got there at all.
+Survey averages run to months, not weeks. A 2024 Gartner survey put generative AI projects at [29.3 weeks from idea to production](https://www.gartner.com/en/documents/6588202), with 7.2 of those weeks spent just vetting the idea. Gartner's May 2024 figures, covering AI projects in general, were [eight months from prototype to production](https://www.gartner.com/en/newsroom/press-releases/2024-05-07-gartner-survey-finds-generative-ai-is-now-the-most-frequently-deployed-ai-solution-in-organizations), with only 48% of projects getting there at all.
 
 The two figures measure different things and both date from 2024 or earlier. They're still a fair test for a proposal: if yours says six weeks, find out what the other 23 were for.
 

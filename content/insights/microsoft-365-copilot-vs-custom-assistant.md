@@ -21,7 +21,7 @@ sources:
   - Microsoft Learn, Copilot Studio billing rates | https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
   - Microsoft Learn, pay-as-you-go overview | https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/overview
   - Microsoft, changes to AI purchasing options | https://microsoftpartners.microsoft.com/abs/Blog/?title=Upcoming+changes+to+Microsoft+AI+purchasing+options
-  - Microsoft Learn, connector prerequisites | https://learn.microsoft.com/en-us/microsoftsearch/licensing
+  - Microsoft Learn, connector prerequisites | https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/prerequisites
   - Microsoft Learn, SharePoint Advanced Management for Copilot | https://learn.microsoft.com/en-us/sharepoint/get-ready-copilot-sharepoint-advanced-management
 ---
 
@@ -40,17 +40,17 @@ Collect 50 questions your staff asked last month. Beside each, write the system 
 | ERP, CRM, line-of-business databases or old file shares | A custom assistant |
 | Half and half | Copilot for general work, one custom assistant for the specific group |
 
-Connectors narrow the gap, so check them before ruling Copilot out. Microsoft offers ones that copy outside content into its search index and others that query the source live. As of December 2026, using either kind [inside Copilot needs a Copilot licence](https://learn.microsoft.com/en-us/microsoftsearch/licensing), or the Microsoft 365 E7 suite, for each user. A connector finds and reads records. It won't apply your pricing rules or explain why an order is on hold unless someone builds that.
+Connectors narrow the gap, so check them before ruling Copilot out. Microsoft offers ones that copy outside content into its search index and others that query the source live. As of December 2026, using either kind [inside Copilot needs a Copilot licence](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/prerequisites), or the Microsoft 365 E7 suite, for each user. Pay-per-use agents can draw on the copied kind, but not the live kind. A connector finds and reads records. It won't apply your pricing rules or explain why an order is on hold unless someone builds that.
 
 ## What each option costs
 
 Prices are Microsoft's US list prices as of December 2026. The Canadian page shows [CA$40.70 per user a month](https://www.microsoft.com/en-ca/microsoft-365-copilot/pricing/enterprise) for the enterprise seat, paid yearly.
 
-- **Seats.** [US$30 per user a month](https://www.microsoft.com/en-us/copilot/pricing/enterprise), paid yearly, on top of a qualifying Microsoft 365 plan. Smaller companies can look at [Copilot Business](https://www.microsoft.com/en-us/copilot/blog/2025/12/02/microsoft-365-copilot-business-the-future-of-work-for-small-businesses/), listed at [US$21](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/act-now-lock-in-current-pricing-on-microsoft-365-copilot-business-bundles/4502628) with promotional prices at times. It has a seat limit, so confirm you qualify.
+- **Seats.** [US$30 per user a month](https://www.microsoft.com/en-us/copilot/pricing/enterprise), paid yearly, on top of a qualifying Microsoft 365 plan. Smaller companies can look at [Copilot Business](https://www.microsoft.com/en-us/copilot/blog/2025/12/02/microsoft-365-copilot-business-the-future-of-work-for-small-businesses/), listed at [US$21, with a promotional US$18](https://www.microsoft.com/en-us/copilot/pricing/business) showing as of December 2026. It is sold for up to 300 users, so confirm you qualify and when the promotion ends.
 - **Pay per use.** Copilot Chat itself comes [at no extra cost](https://www.microsoft.com/en-us/copilot/pricing/enterprise) with an eligible subscription. Agents that read your company content are [metered for people without a seat](https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/overview). Microsoft's own example is [12 Copilot Credits](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management) for one answer drawn from company content: 10 for the search and 2 for the answer. At [US$0.01 a credit](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/ai/MicrosoftCopilotStudioLicensingGuide.pdf), that is 12 cents.
 - **Custom.** A one-time build, then hosting, model use and upkeep. No seats, but someone has to look after it.
 
-One date matters if you're budgeting now. The prepaid pack of 25,000 credits goes [from US$200 to US$250 a month on January 1, 2027](https://microsoftpartners.microsoft.com/abs/Blog/?title=Upcoming+changes+to+Microsoft+AI+purchasing+options). At the new price a pack credit costs the same one cent as pay-as-you-go, so the discount for committing disappears.
+One date matters if you're budgeting now. The prepaid pack of 25,000 credits goes [from US$200 to US$250 a month on January 1, 2027](https://microsoftpartners.microsoft.com/abs/Blog/?title=Upcoming+changes+to+Microsoft+AI+purchasing+options) for new purchases and renewals. At the new price a pack credit costs the same one cent as pay-as-you-go, so the discount for committing disappears.
 
 ## The break-even, worked through
 
@@ -67,7 +67,7 @@ Here is an example for 300 staff. Heavy users ask 400 questions a month and ligh
 
 The custom column is invented to show the method: a US$60,000 build spread over 36 months ($1,667), $600 for hosting and search, three days of upkeep a month ($3,000), and 1.9 cents of model use per question (7,000 tokens in and 500 out, at US$2 and US$10 per million). Put your own quotes in.
 
-If you qualify for the US$21 Business price, seats for all would be $6,300 and the break-even drops to 175 questions a person.
+If you qualify for the US$21 Business price, seats for all would be $6,300 and the break-even drops to 175 questions a person. At the US$18 promotion, it is $5,400 and 150 questions.
 
 The figures show two things. Seats for everyone don't win on questions alone while some staff ask very few. And a custom build rarely wins on price at this size: here it needs about 52,000 questions a month to beat the meter. If a supplier's case for custom rests on saving seat costs, ask to see this table filled in. The rest of our [questions to ask an AI vendor](/insights/ai-vendor-evaluation-checklist) apply too.
 

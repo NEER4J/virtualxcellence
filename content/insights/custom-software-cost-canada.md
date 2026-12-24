@@ -20,7 +20,7 @@ sources:
   - Job Bank, Wages for software developers and programmers | https://www.jobbank.gc.ca/wagereport/occupation/22548
   - 18F, Buying custom software development services | https://guides.18f.gov/derisking-government-tech/buying-development-services/
   - Construx, The Cone of Uncertainty | https://www.construx.com/books/the-cone-of-uncertainty/
-  - Agile Business Consortium, MoSCoW prioritisation | https://www.agilebusiness.org/dsdm-project-framework/moscow-prioritisation.html
+  - Agile Business Consortium, What is MoSCoW prioritization? | https://www.agilebusiness.org/resource/what-is-moscow-prioritization/
 ---
 
 No average price for custom software in Canada will tell you what yours costs. A count will. List the user roles, screens, integrations, reports and data sources, give each a number of days, add 60% for testing and management, and multiply by a daily rate. On the example assumptions here, a small internal tool comes to about $56,000 and a customer portal to $181,000.
@@ -94,7 +94,7 @@ So match the range to what you know:
 
 ## Cut the first release before you cut the rate
 
-A lower rate saves a percentage. A shorter list saves whole weeks. The Agile Business Consortium advises keeping [must-have items to about 60% of the effort](https://www.agilebusiness.org/dsdm-project-framework/moscow-prioritisation.html), with around 20% in things you could drop if time runs short.
+A lower rate saves a percentage. A shorter list saves whole weeks. The Agile Business Consortium advises keeping [must-have items to about 60% of the effort](https://www.agilebusiness.org/resource/what-is-moscow-prioritization/), with around 20% in things you could drop if time runs short.
 
 | Usually needed on day one | Usually can wait |
 | --- | --- |

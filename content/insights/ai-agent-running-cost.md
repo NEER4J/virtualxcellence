@@ -19,6 +19,7 @@ sources:
   - Salesforce, Flex Credits Rate Card, December 15, 2026 | https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-12.15.2026.pdf
   - Salesforce, flexible Agentforce pricing, May 2025 | https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/
   - Microsoft, Copilot Studio billing rates | https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+  - Microsoft, Copilot Studio usage-based billing | https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview
   - Microsoft, Copilot Studio pricing | https://www.microsoft.com/en-us/copilot/pricing/copilot-studio
   - Microsoft, Copilot Studio Licensing Guide, June 2026 | https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/bizapps/Microsoft-Copilot-Studio-Licensing-Guide-June-2026-PUB.pdf
   - Microsoft, manage Copilot Credits and capacity | https://learn.microsoft.com/en-us/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
@@ -86,6 +87,8 @@ If you buy a packaged agent, lines 1 and 2 are bundled into a unit price. These 
 | Per action | [20 credits, or $0.10, on Salesforce](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-12.15.2026.pdf) | $900 | $2,400 |
 | Per feature used | [Microsoft Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management): 12 credits for an answer from company data, 5 per action, [$0.01 a credit](https://www.microsoft.com/en-us/copilot/pricing/copilot-studio) | $810 | $1,560 |
 | Per outcome | [$0.99 on Intercom's Fin](https://fin.ai/help/en/articles/13975800-fin-pricing-outcomes) | $1,782 | $1,782 |
+
+Microsoft's per-feature rates are for its standard type of agent. Agents built on its newer "Microsoft Copilot harness" are [charged for tokens, tools and the harness itself](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview), starting while you build, so ask which type is being quoted.
 
 Two things to take from this:
 

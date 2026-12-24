@@ -20,7 +20,7 @@ sources:
   - Go Fractional, Fractional CTO rates in Canada (2026) | https://www.gofractional.com/insights/rates/cto/canada
   - Reyem Tech, Fractional CTO cost in Canada 2026 | https://www.reyem.tech/article/fractional-cto-cost-in-canada-2026-the-complete-pricing-guide
   - Padiso, Fractional CTO rate cards 2026 | https://www.padiso.co/blog/what-a-fractional-cto-actually-costs-2026-us-canada-australia-rate-cards/
-  - Bank of Canada, Daily Digest exchange rates | https://www.bankofcanada.ca/rates/daily-digest
+  - Bank of Canada, Daily exchange rates lookup | https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/
   - Robert Half Canada, Chief Technology Officer salary (updated for 2027) | https://www.roberthalf.com/ca/en/job-details/chief-technology-officer
   - Business Council of British Columbia, The changing nature of employees' compensation | https://www.bcbc.com/insight/the-changing-nature-of-employees-compensation-and-employers-labour-costs
   - Canada Revenue Agency, CPP contribution rates and maximums | https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html
@@ -46,7 +46,7 @@ We took figures that sellers publish and worked out the hourly rate behind each.
 
 The second provider also quotes CAD 18,000 to 32,000 a month for hands-on leadership. So the cheapest and dearest monthly prices are more than ten times apart, while the hourly rates are less than three times apart. The marketplace's average hides a spread too: the middle half of its rates runs from USD 150 to 216, or about CAD 217 to 313.
 
-Two warnings. None of this is an independent survey: every source sells or lists fractional work. And the marketplace labels its rates in US dollars, on a page about Canada. At the Bank of Canada's [1.4470 on 16 December 2026](https://www.bankofcanada.ca/rates/daily-digest), reading USD as CAD would leave your budget about 30% short.
+Two warnings. None of this is an independent survey: every source sells or lists fractional work. And the marketplace labels its rates in US dollars, on a page about Canada. At the Bank of Canada's [1.4470 on 16 December 2026](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/), reading USD as CAD would leave your budget about 30% short.
 
 ## What each level of commitment costs
 
@@ -81,12 +81,12 @@ One recruiter puts the national midpoint salary for a CTO at [CAD 224,000 for 20
 | Item | Year one | Each later year |
 | --- | --- | --- |
 | Base salary | CAD 224,000 | CAD 224,000 |
-| Employer-paid benefits and contributions at 14% | CAD 31,360 | CAD 31,360 |
+| Employer-paid benefits and contributions at 16% | CAD 35,840 | CAD 35,840 |
 | Recruiter's fee, assumed at 20% of salary | CAD 44,800 | |
 | Laptop, software and setup, assumed | CAD 5,000 | |
-| **Total** | **CAD 305,160** | **CAD 255,360** |
+| **Total** | **CAD 309,640** | **CAD 259,840** |
 
-The 14% is one business council's figure for employer-paid benefits, [drawn from Statistics Canada data for 2019](https://www.bcbc.com/insight/the-changing-nature-of-employees-compensation-and-employers-labour-costs). Replace it with your own, and check that yours includes the contributions set by law. For 2027, outside Quebec, an employer's maximum for one employee is [CAD 4,209 for CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html), [CAD 428 for the second CPP tier](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html) and [CAD 1,625.57 for EI](https://www.canada.ca/en/employment-social-development/news/2026/09/canada-employment-insurance-commission-confirms-2027-employment-insurance-premium-rate.html). That's about CAD 6,263 in total. If your percentage leaves these out, add them. Here, that would move the break-evens below by less than a tenth of a day.
+The 16% is our conversion of one business council's figure. It put employer-paid benefits, with pension and EI contributions, at [around 14% of total pay in 2019](https://www.bcbc.com/insight/the-changing-nature-of-employees-compensation-and-employers-labour-costs), which is about 16% on top of wages. Replace it with your own, and check that yours includes the contributions set by law. For 2027, outside Quebec, an employer's maximum for one employee is [CAD 4,209 for CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html), [CAD 428 for the second CPP tier](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html) and [CAD 1,625.57 for EI](https://www.canada.ca/en/employment-social-development/news/2026/09/canada-employment-insurance-commission-confirms-2027-employment-insurance-premium-rate.html). That's about CAD 6,263 in total. If your percentage leaves these out, add them. That would move the break-evens below by less than a tenth of a day.
 
 Then use this formula, with the later-year total. It assumes you pay for all 52 weeks:
 
@@ -94,8 +94,8 @@ Then use this formula, with the later-year total. It assumes you pay for all 52 
 
 - At CAD 200 an hour: 3.1 days
 - At CAD 260 an hour: 2.4 days
-- At CAD 300 an hour: 2.0 days
-- At CAD 400 an hour: 1.5 days
+- At CAD 300 an hour: 2.1 days
+- At CAD 400 an hour: 1.6 days
 
 Below your number, fractional costs less. Above it for more than a year, start recruiting. A search can take months, so begin before you cross the line.
 

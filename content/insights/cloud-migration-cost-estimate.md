@@ -24,6 +24,7 @@ sources:
   - Microsoft, Azure Hybrid Benefit for Windows Server | https://learn.microsoft.com/en-us/windows-server/get-started/azure-hybrid-benefit
   - AWS, Free data transfer out when moving out of AWS | https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/
   - AWS, Amazon EC2 FAQs | https://aws.amazon.com/ec2/faqs/
+  - AWS, Amazon S3 FAQs | https://aws.amazon.com/s3/faqs/
 ---
 
 A plain move of 50 mixed servers comes to roughly C$690,000 in one-time cost in the worked budget below, or about C$14,000 a server. The same method gives C$397,000 if everything goes well and C$1.37 million if it doesn't. These are illustrations, not quotes. The hours per server come from published AWS guidance, and every other input is an assumption you can replace.
@@ -40,7 +41,7 @@ For the hours, AWS publishes [effort ranges per server](https://docs.aws.amazon.
 | Medium | 16 to 24 h | 4 to 6 h | Application with its own database |
 | Complex | 26 to 38 h | 8 to 12 h | Clustered database, many connections |
 
-Two warnings come with that table. The guide is several years old. It also assumes a trained, experienced team working on a medium to large estate, which a company moving 50 servers for the first time doesn't have. For that reason the high case multiplies the upper figures by one and a half.
+Three warnings come with that table. The guide is several years old. Its hours are per application per server, and the example assumes one application on each. The guide also assumes a trained, experienced team working on a medium to large estate, which a company moving 50 servers for the first time doesn't have. For that reason the high case multiplies the upper figures by one and a half.
 
 ## The budget, line by line
 
@@ -81,7 +82,7 @@ Windows licences can set a limit as well. Under Azure Hybrid Benefit, a Windows 
 
 Bringing data into the cloud over the internet is generally free. Microsoft's [bandwidth page](https://azure.microsoft.com/en-us/pricing/details/bandwidth/) charges for data going out: as of December 2026, the first 100 GB a month is free and the next 10 TB from North America is US$0.087 per GB over Microsoft's own network. Sending out 2 TB in a month would cost about US$165.
 
-The charge matters more if you leave, so check the exit terms before you enter. Both AWS and Microsoft offer credits to departing customers. AWS [requires approval first](https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/) and wants the request [at least two months before the switch](https://aws.amazon.com/ec2/faqs/). Its pages give different time limits for finishing, from 60 to 180 days, so get yours confirmed in writing.
+The charge matters more if you leave, so check the exit terms before you enter. Both AWS and Microsoft offer credits to departing customers. AWS [requires approval first](https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/) and wants the request [at least two months before the switch](https://aws.amazon.com/ec2/faqs/). Its pages give different time limits for finishing, [60 days](https://aws.amazon.com/s3/faqs/) in one and 180 days for customers outside the EU in another, so get yours confirmed in writing.
 
 ## How long 50 servers take
 

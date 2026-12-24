@@ -10,7 +10,7 @@ takeaways:
   - Judge each rule by the fraud that only it catches. A rule whose catches are all found by other rules adds work and no protection.
   - Set different limits for different customers. One limit for business and personal accounts floods the team with normal business payments.
   - Run every new rule silently first, and wait until fraud reports have had time to arrive before you judge it.
-  - Canada's new bank fraud duties were passed in 2026 but were still listed as not in force on 24 December 2026.
+  - Canada's new bank fraud duties were passed in 2026 but were still listed as not in force when we checked on 24 December 2026.
 related:
   - open-banking-canada
   - human-review-document-processing
@@ -122,7 +122,7 @@ It isn't a cure for poor records. If investigators close alerts as "OK" without 
 
 | Measure | Status |
 | --- | --- |
-| Bank Act changes: policies to detect and prevent consumer-targeted fraud, staff training, consent before certain account features are switched on, a yearly report | Passed, [listed as not in force](https://laws-lois.justice.gc.ca/eng/acts/b-1.01/nifnev.html) |
+| Bank Act changes: policies to detect and prevent consumer-targeted fraud, staff training, consent before certain account features are switched on, a yearly report | Passed, [listed as not in force](https://laws-lois.justice.gc.ca/eng/acts/b-1.01/nifnev.html) when we checked. The list can run some weeks behind, so look again before you rely on it |
 | Regulations: [first report due 15 May 2029](https://gazette.gc.ca/rp-pr/p1/2026/2026-06-27/html/reg2-eng.html), covering 2028. When a customer asks for a higher limit, it applies at once if the bank has verified who is asking, otherwise the next business day | Proposed 27 June 2026. We found no final version |
 | [Consumer liability capped at $0](https://budget.canada.ca/2026/report-rapport/chap5-en.html) when someone gains unauthorized access to a bank account, unless the consumer was grossly negligent | Proposed in Budget 2026. We couldn't confirm that it's in [Bill C-43](https://www.parl.ca/legisinfo/en/bill/45-1/c-43), the budget bill at House committee in December 2026 |
 

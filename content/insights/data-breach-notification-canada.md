@@ -114,7 +114,7 @@ Keep a single register that meets the stricter rule, with these columns. They're
 
 > Reference | Date it happened | Date we became aware | What happened and why | Type of information | Number of people, by province | Risk decision and reasons | Regulators told, with dates | People told, with dates | Steps taken | Delete after
 
-Set "delete after" to at least five years from the date you became aware. Give the reasons column the most care. When the federal regulator inspected breach records in 2019, [40% of its sample](https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/privacy-breaches-at-your-business/bir_201920_001/) didn't say enough to show how the organization had judged the risk.
+Set "delete after" to at least five years from the date you became aware. Give the reasons column the most care. When the federal regulator inspected breach records at seven telecom companies in 2019, [40% of its sample](https://www.priv.gc.ca/en/privacy-topics/business-privacy/safeguards-and-breaches/privacy-breaches/respond-to-a-privacy-breach-at-your-business/bir_201920_001/) didn't say enough to show how the organization had judged the risk.
 
 ## What may change
 

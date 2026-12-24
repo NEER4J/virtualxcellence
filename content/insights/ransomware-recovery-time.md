@@ -60,7 +60,7 @@ Restore in order of dependency, not in order of who's shouting. Nothing works un
 
 CISA says to rank systems by [health and safety, revenue and other critical services, including what they depend on](https://www.cisa.gov/stopransomware/ransomware-guide). For Windows networks, Microsoft's guide starts by restoring [one domain controller per domain from a trusted backup](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-perform-initial-recovery), then resetting privileged passwords. NIST says to [check restored systems for signs of compromise and fix the root cause](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r3.pdf) before anyone uses them again.
 
-One trap in the first week: resetting every password at once can lock you out of your own backups. The Canadian Centre for Cyber Security says to [leave alone any credentials the restore depends on](https://www.cyber.gc.ca/en/guidance/ransomware-playbook-itsm00099) until you're finished with them.
+One trap in the first week: resetting every password at once can lock you out of your own backups. The Canadian Centre for Cyber Security says to [leave alone any credentials the restore depends on](https://www.cyber.gc.ca/en/guidance/ransomware-playbook-itsm00099). Change those last.
 
 ## Work out your own number
 
@@ -82,7 +82,7 @@ The table also shows where money helps. A faster network shortens the file share
 
 ## Why it takes longer than the plan says
 
-- **The backups were hit too.** Attackers look for them. Veeam reports that [89% of organizations had their backup storage targeted](https://www.veeam.com/blog/proactive-cybersecurity-posture-cyberattack-defense.html), though its pages differ on the exact share and on who was counted. Rubrik, counting something narrower, saw attempts to log in to the backup console in [at least 7% of its cases](https://zerolabs.rubrik.com/blog/november-threat-rundown-autonomous-incursions-hypervisor-subversion-and-6b-heist). Both sell backup products. Either way, keep one copy that can't be changed or reached from the network.
+- **The backups were hit too.** Attackers look for them. Veeam reports that [89% of the attacked organizations it surveyed had their backup storage targeted](https://www.veeam.com/blog/proactive-cybersecurity-posture-cyberattack-defense.html), though its pages differ on the exact share and on who was counted. Rubrik, counting something narrower, saw attempts to log in to the backup console in [at least 7% of its cases](https://zerolabs.rubrik.com/blog/november-threat-rundown-autonomous-incursions-hypervisor-subversion-and-6b-heist). Both sell backup products. Either way, keep one copy that can't be changed or reached from the network.
 - **There's nowhere safe to restore to.** The British Library had secure copies of its collections. What it [lacked was working infrastructure](https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf/) to put them on.
 - **The machines are evidence.** Your insurer or investigator may need them untouched for days. Check what your policy requires before you wipe anything, and see [what insurers ask for](/insights/cyber-insurance-requirements-canada).
 - **Nobody timed a restore.** People test that a file comes back, not that a whole system does.
