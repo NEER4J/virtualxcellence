@@ -1,38 +1,11 @@
+import type { Metadata } from "next";
 import LegalPage from "@/components/site/LegalPage";
-import { Metadata } from "next";
-import { generateSeoMetadata } from '@/lib/seo'
+import { pageMeta } from "@/lib/page-meta";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const fallbackMetadata: Metadata = {
-    title: "Refund Policy || Virtual Xcellence - AI, Automation & Business Transformation",
-    description:
-      "Read Virtual Xcellence's Refund Policy. Learn about our return and refund terms for products and services, including eligibility, timeframes, and process.",
-    keywords: [
-      "Virtual Xcellence refund policy",
-      "technology consulting refund policy",
-      "AI automation refund policy",
-      "business transformation refund policy",
-      "cybersecurity refund policy",
-      "cloud consulting refund policy",
-      "fractional CTO refund policy",
-      "fractional CFO refund policy",
-      "business process outsourcing refund policy",
-      "digital transformation refund policy",
-      "technology solutions refund policy",
-      "return policy",
-      "refund terms",
-      "money back guarantee",
-      "return process",
-    ],
-    creator: "Virtual Xcellence",
-    other: {
-      developer: "Virtual Xcellence",
-      section: "Refund Policy Page",
-    },
-  };
+export const dynamic = "force-dynamic";
 
-  return generateSeoMetadata('/refund-policy', fallbackMetadata);
-}
+export const generateMetadata = (): Promise<Metadata> =>
+  pageMeta("/refund-policy", "Refund Policy", "How returns and refunds work for products and services bought from Virtual Xcellence.");
 
 const contents = [
   { id: "introduction", label: "Introduction" },

@@ -156,7 +156,7 @@
 /* Contact and applications */
 .vx-contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px 96px; grid-template-rows: auto 1fr; padding: 48px 0 136px;
   h1 { margin-top: 28px; font-size: clamp(33px, 4vw, 58px); font-weight: var(--vx-title); line-height: 1.1; letter-spacing: -.025em; } .vx-lead { margin-top: 22px; }
-  h2 { margin: 56px 0 8px; font-size: 21px; font-weight: var(--vx-title); letter-spacing: -.012em; } dl { margin: 0; > div { display: grid; grid-template-columns: 140px 1fr; padding: 13px 0; border-top: 1px solid var(--vx-line); font-size: 15px; } dt { font-weight: 400; color: var(--vx-muted); } dd { margin: 0; } }
+  h2 { margin: 56px 0 8px; font-size: 21px; font-weight: var(--vx-title); letter-spacing: -.012em; } dl { margin: 0; > div { display: grid; grid-template-columns: 140px 1fr; padding: 13px 0; border-top: 1px solid var(--vx-line); font-size: 15px; } dt { font-weight: 400; color: var(--vx-muted); } dd { min-width: 0; margin: 0; overflow-wrap: anywhere; } @media (max-width: 479px) { > div { grid-template-columns: 112px minmax(0, 1fr); font-size: 14px; } } }
   > .vx-panel { grid-column: 2; grid-row: 1 / span 2; } > .details { h2:first-child { margin-top: 0; } }
   @media (max-width: 991px) { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 32px 0 80px; > .vx-panel { grid-column: auto; grid-row: auto; } }
 }

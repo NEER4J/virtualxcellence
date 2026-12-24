@@ -1,38 +1,11 @@
+import type { Metadata } from "next";
 import LegalPage from "@/components/site/LegalPage";
-import { Metadata } from "next";
-import { generateSeoMetadata } from '@/lib/seo'
+import { pageMeta } from "@/lib/page-meta";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const fallbackMetadata: Metadata = {
-    title: "Privacy Policy || Virtual Xcellence - AI, Automation & Business Transformation",
-    description:
-      "Read Virtual Xcellence's Privacy Policy. Learn how we collect, use, and protect your personal information when you use our digital solutions and services.",
-    keywords: [
-      "Virtual Xcellence privacy policy",
-      "technology consulting privacy policy",
-      "AI automation privacy policy",
-      "business transformation privacy policy",
-      "cybersecurity privacy policy",
-      "cloud consulting privacy policy",
-      "fractional CTO privacy policy",
-      "fractional CFO privacy policy",
-      "business process outsourcing privacy policy",
-      "digital transformation privacy policy",
-      "technology solutions privacy policy",
-      "data protection",
-      "privacy statement",
-      "personal information",
-      "data collection",
-    ],
-    creator: "Virtual Xcellence",
-    other: {
-      developer: "Virtual Xcellence",
-      section: "Privacy Policy Page",
-    },
-  };
+export const dynamic = "force-dynamic";
 
-  return generateSeoMetadata('/privacy-policy', fallbackMetadata);
-}
+export const generateMetadata = (): Promise<Metadata> =>
+  pageMeta("/privacy-policy", "Privacy Policy", "How Virtual Xcellence collects, uses and protects personal information, and the choices you have.");
 
 const contents = [
   { id: "introduction", label: "Introduction" },

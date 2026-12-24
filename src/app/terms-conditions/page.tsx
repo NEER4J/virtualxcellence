@@ -1,34 +1,11 @@
+import type { Metadata } from "next";
 import LegalPage from "@/components/site/LegalPage";
-import { Metadata } from "next";
-import { createRuntimePageMetadata } from '@/lib/runtime-seo'
+import { pageMeta } from "@/lib/page-meta";
 
-// Force dynamic rendering - prevents static generation
-export const dynamic = 'force-dynamic'
+export const dynamic = "force-dynamic";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return createRuntimePageMetadata('/terms-conditions', {
-    title: "Terms & Conditions || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Read Virtual Xcellence's Terms & Conditions. Understand our terms of service, user agreements, and policies for using our digital solutions and services.",
-    keywords: [
-      "Virtual Xcellence terms and conditions",
-      "technology consulting terms",
-      "AI automation terms",
-      "business transformation terms",
-      "cybersecurity terms",
-      "cloud consulting terms",
-      "fractional CTO terms",
-      "fractional CFO terms",
-      "business process outsourcing terms",
-      "digital transformation terms",
-      "technology solutions terms",
-      "terms of service",
-      "user agreement",
-      "legal terms",
-      "service agreement",
-    ],
-    canonicalUrl: "https://virtualxcellence.com/terms-conditions"
-  });
-}
+export const generateMetadata = (): Promise<Metadata> =>
+  pageMeta("/terms-conditions", "Terms & Conditions", "The terms that apply when you use the Virtual Xcellence website and services.");
 
 const contents = [
   { id: "introduction", label: "Introduction" },

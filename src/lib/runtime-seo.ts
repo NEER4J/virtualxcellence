@@ -39,7 +39,8 @@ export async function getRuntimeSeoData(pagePath: string): Promise<RuntimeSeoDat
       return null
     }
 
-    return data
+    // A row without a title would blank the page title, so fall back to the default.
+    return data?.title ? data : null
   } catch (error) {
     console.error('Error fetching runtime SEO data:', error)
     return null

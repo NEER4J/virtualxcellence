@@ -50,6 +50,7 @@ In development, a yellow "Content needed" note marks each missing fact. Visitors
 ## Before launch
 
 - Titles and descriptions saved in the admin SEO panel override the ones in code. Update or delete old rows, especially `/` and `/about`.
+- Set the real date of the last legal review in each policy page (`updated="…"` in `src/app/privacy-policy`, `terms-conditions`, `terms-of-sale` and `refund-policy`). The pages used to show today's date every day.
 - Replace the stock photos and videos. Every file is listed in `src/content/media.ts`, with its Adobe Stock id. The two videos came with the original website template, so check that licence.
 
 ## Review's 90-day plan
