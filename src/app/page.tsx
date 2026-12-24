@@ -76,7 +76,7 @@ const Home = () => (
 
       <section className="lp-wrap lp-say">
         <h2>
-          We help teams get old systems <img src={media.team.src} alt="" /> modernized, put AI <span className="chip"><SparkIcon /></span> to work,{" "}
+          We help teams get old systems <img src={media.developer.src} alt="" /> modernized, put AI <span className="chip"><SparkIcon /></span> to work,{" "}
           <em>and know exactly who</em> <img src={media.lead.src} alt="" /> <em>is accountable for the result.</em>
         </h2>
         <Button href="/about" variant="soft">About Virtual Xcellence</Button>
