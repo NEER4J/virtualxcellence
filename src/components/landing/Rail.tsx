@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FeatureSpec } from "@/content/landing/types";
 import Visual from "./Visual";
+import Photo from "@/components/site/Photo";
 
 const Chevron = ({ back }: { back?: boolean }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={back ? "M19 12H5m6-6-6 6 6 6" : "M5 12h14m-6-6 6 6-6 6"} /></svg>
@@ -49,7 +50,7 @@ const Rail = ({ title, intro, items, photos }: { title: string; intro?: string; 
         {items.map((f, i) => (
           <li key={f.title}>
             <div className={`rl__stage is-${i % 3}`}>
-              {i % 3 === 0 && <img src={photos[(i / 3) % photos.length]} alt="" loading="lazy" />}
+              {i % 3 === 0 && <Photo src={photos[(i / 3) % photos.length]} sizes="(max-width: 640px) 84vw, 500px" />}
               <Visual v={f.visual} />
             </div>
             <h3>{f.title}</h3>

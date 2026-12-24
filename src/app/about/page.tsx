@@ -8,11 +8,12 @@ import { company, history, locations, yearsInBusiness } from "@/content/company"
 import type { FeatureSpec, HeroSpec } from "@/content/landing/types";
 import { clips, media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/about", "About", `Virtual Xcellence was founded in ${company.foundedIn} in ${company.foundedYear} and is headquartered in ${company.headquarters}. Read our history and how we work.`);
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/about");
 
 const principles: FeatureSpec[] = [
   { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover.", visual: { k: "feed", r: [["May", "You meet your lead"], ["Jul", "Same person, first release"], ["Oct", "Same person, handover"]] } },
@@ -68,6 +69,7 @@ const AboutPage = () => (
       <ContentNeeded title="Company facts" items={["Confirm the founding year (LinkedIn: 2005, old site timeline: 2004)", "Employee and technical headcount", "Real photographs of the team and offices"]} />
       <Enquire title="Start with a conversation" topic="project" back={{ src: media.toronto.src, focus: "50% 74%" }} />
     </main>
+    <PageSchema path="/about" type="AboutPage" />
     <FooterSection cta={false} />
   </div>
 );

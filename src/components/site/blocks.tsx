@@ -1,11 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowIcon } from "./Icons";
+import Photo from "@/components/site/Photo";
+import JsonLd from "@/components/SEO/JsonLd";
+import { faqPage } from "@/lib/schema";
 
 export interface Photo { src: string; focus?: string }
 
 const Img = ({ photo, eager }: { photo: Photo; eager?: boolean }) => (
-  <img src={photo.src} alt="" loading={eager ? undefined : "lazy"} style={photo.focus ? { objectPosition: photo.focus } : undefined} />
+  <Photo src={photo.src} focus={photo.focus} eager={eager} sizes="(max-width: 991px) 100vw, 50vw" />
 );
 
 /** Heading on the left, content on the right. The heading stays in view while the content scrolls. */
@@ -63,6 +66,7 @@ export const Pair = ({ left, right }: { left: { title: string; items: string[]; 
 
 export const Faq = ({ items }: { items: { question: string; answer: string }[] }) => (
   <div className="vx-faq">
+    <JsonLd data={faqPage(items)} />
     {items.map((f, i) => (
       <details key={f.question} open={i === 0}>
         <summary>{f.question}</summary>

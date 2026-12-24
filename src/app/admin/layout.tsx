@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import LegacyShell from '@/components/LegacyShell'
 
 export const metadata: Metadata = {
   title: 'Admin Panel - Virtual Xcellence',
@@ -12,7 +13,7 @@ interface AdminLayoutProps {
 
 export default function AdminLayout({ children }: AdminLayoutProps) {
   return (
-    <>
+    <LegacyShell>
       {/* Tailwind CSS CDN for admin pages */}
       <script src="https://cdn.tailwindcss.com" async></script>
       <script dangerouslySetInnerHTML={{
@@ -45,6 +46,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           {children}
         </main>
       </div>
-    </>
+    </LegacyShell>
   )
 }

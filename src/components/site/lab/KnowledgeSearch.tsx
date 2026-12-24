@@ -42,7 +42,7 @@ const KnowledgeSearch = () => {
         </div>
       </div>
       <div className="vx-demo__out" aria-live="polite">
-        <h4>{!query.trim() ? "Type a question to begin" : hits.length ? "Passages found" : "No answer found in documents you can see"}</h4>
+        <h3>{!query.trim() ? "Type a question to begin" : hits.length ? "Passages found" : "No answer found in documents you can see"}</h3>
         {hits.map(({ passage, score }) => (
           <div className="vx-hit" key={passage.id}>
             <div className="src">{passage.source}, {passage.section}<span>Relevance {score.toFixed(1)}</span></div>

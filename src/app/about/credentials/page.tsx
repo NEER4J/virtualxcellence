@@ -9,11 +9,13 @@ import { certifications, clients, company, locations, type Relationship } from "
 import type { FeatureSpec } from "@/content/landing/types";
 import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
+import RelatedReading from "@/components/site/RelatedReading";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/about/credentials", "Credentials & Due Diligence", "Legal entities, client relationships, certifications and what to request from Virtual Xcellence during supplier due diligence.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/about/credentials");
 
 const relationshipTitles: Record<Exclude<Relationship, "unconfirmed">, string> = {
   customer: "Customers",
@@ -114,8 +116,10 @@ const CredentialsPage = () => {
         </Section>
 
         <Showcase id="credentials" title="Working in sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access." layout="explorer" photos={[{ src: media.datacentre.src, focus: "70% 50%" }]} items={safeguards} />
+        <RelatedReading path="/about/credentials" title="Before you share personal data" />
         <Enquire title="Tell us what your process needs" text="Send your supplier questionnaire or RFP requirements and we'll reply with what we can provide and any gaps." topic="due-diligence" back={{ src: media.columns.src, focus: "50% 60%" }} />
       </main>
+      <PageSchema path="/about/credentials" />
       <FooterSection cta={false} />
     </div>
   );

@@ -1,50 +1,29 @@
-"use client";
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/site/Icons";
 import { Section } from "@/components/site/ui";
 import { employmentLabels } from "@/content/careers";
 import { company } from "@/content/company";
-import { createClient } from "@/lib/supabase/client";
-import { CareerPost } from "@/types/database.types";
+import { createClient } from "@/lib/supabase/server";
+import type { CareerPost } from "@/types/database.types";
 
-export default function CareersSection() {
-  const [careers, setCareers] = useState<CareerPost[]>([]);
-  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
-  const supabase = createClient();
+/** Null when the list can't be read, so the page can say so. */
+const openRoles = async (): Promise<CareerPost[] | null> => {
+  try {
+    const { data, error } = await createClient().from("careers_posts").select("*").eq("is_active", true).order("is_featured", { ascending: false }).order("created_at", { ascending: false });
+    if (error) throw error;
+    return data || [];
+  } catch (error) {
+    console.error("Careers: could not read open roles:", error instanceof Error ? error.message : error);
+    return null;
+  }
+};
 
-  const fetchCareers = useCallback(async () => {
-    try {
-      const { data, error } = await supabase
-        .from("careers_posts")
-        .select("*")
-        .eq("is_active", true)
-        .order("is_featured", { ascending: false })
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      setCareers(data || []);
-      setStatus("ready");
-    } catch (error) {
-      console.error("Error fetching careers:", error);
-      setStatus("failed");
-    }
-  }, [supabase]);
-
-  useEffect(() => {
-    fetchCareers();
-  }, [fetchCareers]);
-
+/** Open roles, written into the page on the server so search engines and people without JavaScript see them. */
+export default async function CareersSection() {
+  const careers = await openRoles();
   return (
     <Section id="open-roles" title="Open roles">
-      {status === "loading" && <p role="status">Loading open roles…</p>}
-      {status !== "loading" && careers.length === 0 && (
-        <div className="vx-empty">
-          <h3>{status === "failed" ? "We couldn't load the open roles" : "No open roles right now"}</h3>
-          <p>{status === "failed" ? "Please refresh the page, or email us to ask what's open." : "You can still introduce yourself. Send us your CV and tell us what you'd like to work on."}</p>
-          <a className="vx-btn vx-btn--primary" href={`mailto:${company.email}?subject=Careers`}>Email us</a>
-        </div>
-      )}
-      {careers.length > 0 && (
+      {careers?.length ? (
         <ul className="vx-jobs">
           {careers.map((job) => (
             <li key={job.id}>
@@ -61,6 +40,12 @@ export default function CareersSection() {
             </li>
           ))}
         </ul>
+      ) : (
+        <div className="vx-empty">
+          <h3>{careers ? "No open roles right now" : "We couldn't load the open roles"}</h3>
+          <p>{careers ? "You can still introduce yourself. Send us your CV and tell us what you'd like to work on." : "Please try again in a few minutes, or email us to ask what's open."}</p>
+          <a className="vx-btn vx-btn--primary" href={`mailto:${company.email}?subject=Careers`}>Email us</a>
+        </div>
       )}
     </Section>
   );

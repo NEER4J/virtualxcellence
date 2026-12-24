@@ -8,11 +8,13 @@ import { solutionLandings } from "@/content/landing/solutions";
 import { clips, media } from "@/content/media";
 import { solutions } from "@/content/solutions";
 import { pageMeta } from "@/lib/page-meta";
+import Photo from "@/components/site/Photo";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/solutions", "Solutions", "AI and automation, digital engineering and cloud, cybersecurity, and technology advisory from Virtual Xcellence.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/solutions");
 
 const backs = [
   { src: media.support.src, focus: "50% 40%" },
@@ -33,7 +35,7 @@ const SolutionsPage = () => (
         <Trail items={[{ label: "Solutions", href: "/solutions" }]} />
         <h1>
           <p className="say">
-            We put <Link href={ai}><img src={media.thinker.src} alt="" style={{ objectPosition: "42% 18%" }} /> AI to work</Link>, <Link href={engineering}>modernize <img src={media.developer.src} alt="" style={{ objectPosition: "60% 30%" }} /> systems</Link>, <Link href={security}>secure <img src={media.soc.src} alt="" style={{ objectPosition: "66% 24%" }} /> them</Link> <em>and</em> <Link href={advisory}>advise <img src={media.advisor.src} alt="" style={{ objectPosition: "24% 14%" }} /> the people</Link> <em>who run them.</em>
+            We put <Link href={ai}><Photo src={media.thinker.src} focus="42% 18%" eager sizes="160px" /> AI to work</Link>, <Link href={engineering}>modernize <Photo src={media.developer.src} focus="60% 30%" eager sizes="160px" /> systems</Link>, <Link href={security}>secure <Photo src={media.soc.src} focus="66% 24%" eager sizes="160px" /> them</Link> <em>and</em> <Link href={advisory}>advise <Photo src={media.advisor.src} focus="24% 14%" eager sizes="160px" /> the people</Link> <em>who run them.</em>
           </p>
         </h1>
         <div className="vx-actions"><EnquireButton /></div>
@@ -45,6 +47,7 @@ const SolutionsPage = () => (
       <LogoStrip />
       <Enquire title="Not sure where you fit?" text="Describe the problem in your own words. We'll tell you which team would take it on, or whether you need us at all." topic="project" back={{ src: media.dawn.src, focus: "50% 70%" }} />
     </main>
+    <PageSchema path="/solutions" type="CollectionPage" />
     <FooterSection cta={false} />
   </div>
 );

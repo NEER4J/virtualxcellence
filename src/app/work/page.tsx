@@ -9,11 +9,12 @@ import { clips, workPhotos } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { CASE_STUDY_EVIDENCE, engagements } from "@/content/work";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/work", "Our Work", "Selected engagements, client references and working demos from Virtual Xcellence.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/work");
 
 const [retail, logistics, finance] = engagements;
 
@@ -70,6 +71,7 @@ const WorkPage = () => {
         </Band>
         <Enquire title="Want to speak to a client?" text="Tell us your sector and what you'd like to check." topic="references" back={{ ...clips.boardroom }} />
       </main>
+      <PageSchema path="/work" type="CollectionPage" />
       <FooterSection cta={false} />
     </div>
   );

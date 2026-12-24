@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { CareerPost } from '@/types/database.types'
-import toast from 'react-hot-toast'
+import toast, { Toaster } from 'react-hot-toast'
 
 interface SingleCareerSectionProps {
   career: CareerPost
@@ -107,6 +107,7 @@ export default function SingleCareerSection({ career }: SingleCareerSectionProps
 
   return (
     <div className="vx">
+      <Toaster position="top-center" />
       <div className="container vx-contact">
         <div className="vx-prose vx-prose--legal">
           <h2>About the role</h2>

@@ -9,13 +9,14 @@ import { workPhotos } from "@/content/media";
 import { getCaseStudy } from "@/content/work";
 import { pageMeta } from "@/lib/page-meta";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
 interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = getCaseStudy((await params).slug);
-  return e ? pageMeta(`/work/${e.slug}`, `${e.title}: ${e.client}`, e.summary) : {};
+  return e ? pageMeta(`/work/${e.slug}`, { title: `${e.title}: ${e.client}`, description: e.summary }) : {};
 }
 
 const tones: HeroCard["tone"][] = ["white", "dark", "glass", "soft"];

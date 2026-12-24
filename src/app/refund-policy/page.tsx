@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/site/LegalPage";
 import { pageMeta } from "@/lib/page-meta";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/refund-policy", "Refund Policy", "How returns and refunds work for products and services bought from Virtual Xcellence.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/refund-policy");
 
 const contents = [
   { id: "introduction", label: "Introduction" },
@@ -22,7 +22,7 @@ const contents = [
 ];
 
 const RefundPolicyPage = () => (
-  <LegalPage
+  <LegalPage path="/refund-policy"
     title="Refund policy"
     lead="We want you to be completely satisfied with your purchase. This policy outlines our return and refund terms for products and services."
     contents={contents}

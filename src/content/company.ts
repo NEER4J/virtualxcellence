@@ -13,6 +13,8 @@ export interface Location {
   role: string;
   entity: string;
   address: string[];
+  /** The same address in parts, for search engines. */
+  postal: { street: string; locality: string; region: string; code?: string; country: "CA" | "IN" };
   phone?: { label: string; href: string };
 }
 
@@ -78,6 +80,7 @@ export const locations: Location[] = [
     role: "Headquarters",
     entity: "Virtual Xcellence Inc.",
     address: ["5160 Explorer Dr, Unit 30", "Mississauga, ON L4W 4T7"],
+    postal: { street: "5160 Explorer Dr, Unit 30", locality: "Mississauga", region: "ON", code: "L4W 4T7", country: "CA" },
     phone: company.phones.canada,
   },
   {
@@ -86,6 +89,7 @@ export const locations: Location[] = [
     role: "Office",
     entity: "Virtual Xcellence Canada Inc.",
     address: ["5120 47 St NE, Unit 119", "Calgary, AB T3J 4K3"],
+    postal: { street: "5120 47 St NE, Unit 119", locality: "Calgary", region: "AB", code: "T3J 4K3", country: "CA" },
   },
   {
     country: "Canada",
@@ -93,6 +97,7 @@ export const locations: Location[] = [
     role: "Office",
     entity: "Virtual Xcellence Canada Inc.",
     address: ["81 Ahmic Street", "Ahmic Harbour, ON P0A 1P0"],
+    postal: { street: "81 Ahmic Street", locality: "Ahmic Harbour", region: "ON", code: "P0A 1P0", country: "CA" },
   },
   {
     country: "India",
@@ -100,6 +105,7 @@ export const locations: Location[] = [
     role: "Delivery centre",
     entity: "Virtual Xcellence Innovations Pvt. Ltd.",
     address: ["332, 3rd Floor, Angel Corporate Plaza", "Angel Mega Mall, Kaushambi, Delhi NCR"],
+    postal: { street: "332, 3rd Floor, Angel Corporate Plaza, Angel Mega Mall, Kaushambi", locality: "Delhi NCR", region: "Delhi NCR", country: "IN" },
     phone: company.phones.india,
   },
 ];

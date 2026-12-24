@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import JsonLd from "@/components/SEO/JsonLd";
 import { clients, type ClientOrg } from "@/content/company";
+import { breadcrumbs } from "@/lib/schema";
 import { ArrowIcon } from "./Icons";
+import Photo from "@/components/site/Photo";
 
 export type ButtonVariant = "primary" | "secondary" | "inverse" | "glass" | "soft";
 
@@ -55,6 +58,7 @@ export interface Crumb { label: string; href: string }
 
 export const Trail = ({ items = [], home = "Home" }: { items?: Crumb[]; home?: string }) => (
   <nav aria-label="Breadcrumb">
+    {items.length > 0 && <JsonLd data={breadcrumbs(items, home)} />}
     <ol className="vx-trail">
       <li><Link href="/">{home}</Link></li>
       {items.map((t) => (
@@ -104,7 +108,7 @@ export const PageHero = ({
     </div>
     {image && (
       <div className="vx-hero__photo">
-        <img src={image} alt="" fetchPriority="high" style={focus ? { objectPosition: focus } : undefined} />
+        <Photo src={image} focus={focus} eager />
         {note && <div className="vx-hero__note">{note}</div>}
       </div>
     )}

@@ -1,45 +1,16 @@
-// Globals css
-import "./globals.css";
-
-// Self-hosted typefaces
 import "@fontsource-variable/google-sans-flex";
-
-// Bootstrap css
-import "bootstrap/dist/css/bootstrap.min.css";
-
-// FontAwesome Icons css
-import "@fortawesome/fontawesome-free/css/all.min.css";
-
-// yet-another-react-lightbox css
-import "yet-another-react-lightbox/styles.css";
-
-// swiper slider css
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import "swiper/css/scrollbar";
-import "swiper/css/effect-cards";
-import "swiper/css/thumbs";
-import "swiper/css/free-mode";
-
-// Nice-select2 css
-import "nice-select2/dist/css/nice-select2.css";
-
-// Template SCSS
-import "@/scss/style.scss";
+import "@/scss/base.scss";
 import "@/scss/site.scss";
 import "@/scss/landing.scss";
 import "@/scss/pages.scss";
 import "@/scss/landing-pages.scss";
 import "@/scss/visuals.scss";
 import "@/scss/showcase.scss";
-import AnimationProvider from "@/providers/AnimationProvider";
-import { AuthProvider } from "@/contexts/AuthContext";
-import type { Metadata } from "next";
-import { Toaster } from "react-hot-toast";
+import "@/scss/articles.scss";
+import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import ConditionalHeader from "@/components/ConditionalHeader";
-import { Analytics } from '@vercel/analytics/next';
-import Script from 'next/script';
 import OrganizationSchema from "@/components/SEO/OrganizationSchema";
 import { company } from "@/content/company";
 
@@ -55,6 +26,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Virtual Xcellence", description: company.summary, images: ["/og.png"] },
 };
 
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
+
 interface RootLayoutProps {
   children: React.ReactNode;
 }
@@ -63,14 +36,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning={true}>
       <body suppressHydrationWarning={true}>
-        <AuthProvider>
-          <ConditionalHeader />
-          <AnimationProvider><div id="main" tabIndex={-1}>{children}</div></AnimationProvider>
-          <OrganizationSchema />
-          <Toaster position="top-center" />
-          <Analytics />
-        </AuthProvider>
-        
+        <ConditionalHeader />
+        <div id="main" tabIndex={-1}>{children}</div>
+        <OrganizationSchema />
+        <Analytics />
+
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-RFKV5VTR60"

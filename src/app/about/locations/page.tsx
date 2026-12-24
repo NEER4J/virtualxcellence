@@ -8,11 +8,12 @@ import { locations } from "@/content/company";
 import type { HeroSpec } from "@/content/landing/types";
 import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/about/locations", "Locations", "Virtual Xcellence office addresses and registered entities in Canada and India.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/about/locations");
 
 const hero: HeroSpec = {
   look: "cover", back: { src: media.toronto.src, focus: "50% 78%" },
@@ -42,6 +43,7 @@ const LocationsPage = () => (
       </Band>
       <Enquire title="Drop in, or start by email" text="Tell us which office is closest and when suits you." topic="project" back={{ src: media.window.src, focus: "30% 30%" }} />
     </main>
+    <PageSchema path="/about/locations" />
     <FooterSection cta={false} />
   </div>
 );

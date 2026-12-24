@@ -9,11 +9,12 @@ import type { HeroSpec } from "@/content/landing/types";
 import { clips, media, servicePhotos } from "@/content/media";
 import { getService } from "@/content/services";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/about/leadership", "Leadership", "The people accountable for delivery at Virtual Xcellence, and what to expect from the lead on your engagement.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/about/leadership");
 
 const hero: HeroSpec = {
   look: "cover", back: { ...clips.boardroom, focus: "50% 40%" },
@@ -74,6 +75,7 @@ const LeadershipPage = () => (
       </Band>
       <Enquire title="Meet the people first" text="Tell us what you need led. We'll introduce the person we'd put forward." topic="leadership" back={{ ...clips.boardroom }} />
     </main>
+    <PageSchema path="/about/leadership" />
     <FooterSection cta={false} />
   </div>
 );

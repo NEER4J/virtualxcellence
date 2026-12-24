@@ -13,14 +13,20 @@ import { industryPhotos } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { engagements } from "@/content/work";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
+import RelatedReading from "@/components/site/RelatedReading";
+import { seo } from "@/content/seo";
+import { service } from "@/lib/schema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
+export const generateStaticParams = () => industries.map((x) => ({ slug: x.slug }));
 
 interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i = getIndustry((await params).slug);
-  return i ? pageMeta(`/industries/${i.slug}`, i.title, i.metaDescription, i.keywords) : {};
+  return i ? pageMeta(`/industries/${i.slug}`) : {};
 }
 
 /** Government has no list of aims in industries.ts, so these mirror its four challenges. */
@@ -30,6 +36,7 @@ export default async function IndustryPage({ params }: Props) {
   const i = getIndustry((await params).slug);
   const l = i && industryLandings[i.slug];
   if (!i || !l) notFound();
+  const path = `/industries/${i.slug}`;
   const plan = industryPlans[i.slug];
   const Story = plan.steps === "track" ? TrackSteps : StripSteps;
   const proof = engagements.find((e) => e.industryHref === `/industries/${i.slug}`);
@@ -70,11 +77,13 @@ export default async function IndustryPage({ params }: Props) {
         <LogoStrip />
         {i.tools && <ToolStrip names={i.tools.flatMap((t) => t.items)} />}
         {i.faq && <Band><Aside title="Common questions" action={<EnquireButton variant="soft">Ask something else</EnquireButton>}><Faq items={i.faq} /></Aside></Band>}
+        <RelatedReading path={path} title="Guides for your sector" />
         <Enquire title={l.enquireTitle} topic="project" back={l.enquireBack} />
         <Band title="Other industries">
           <PhotoLinks columns={5} items={industries.filter((x) => x !== i).map((x) => ({ title: x.title, href: `/industries/${x.slug}`, photo: industryPhotos[x.slug].main }))} />
         </Band>
       </main>
+      <PageSchema path={path} extra={[service(path, `Technology for ${i.title.toLowerCase()}`, seo[path].description, i.offers, i.title)]} />
       <FooterSection cta={false} buttonLink={contactHref("project")} />
     </div>
   );

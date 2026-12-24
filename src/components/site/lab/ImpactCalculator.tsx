@@ -30,7 +30,7 @@ const ImpactCalculator = () => {
         ))}
       </div>
       <div className="vx-demo__out" aria-live="polite">
-        <h4>Before and after, per month</h4>
+        <h3>Before and after, per month</h3>
         <dl className="vx-kpis">
           <div><dt>Hours today</dt><dd>{num(r.hoursBefore)}</dd></div>
           <div><dt>Hours after</dt><dd>{num(r.hoursAfter)}</dd></div>

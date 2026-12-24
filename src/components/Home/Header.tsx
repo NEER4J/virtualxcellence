@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowIcon } from "@/components/site/Icons";
 import { nav } from "@/content/nav";
 import { contactHref } from "@/content/topics";
+import Photo from "@/components/site/Photo";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const isDesktop = () => window.matchMedia("(min-width: 1200px)").matches;
@@ -120,7 +121,7 @@ const Header: React.FC = () => {
                         </ul>
                         {item.feature && (
                           <Link href={item.feature.href} className="vx-menu__card" style={order(3)} onClick={close}>
-                            <img src={item.feature.image} alt="" loading="lazy" />
+                            <Photo src={item.feature.image} sizes="400px" />
                             <span>{item.feature.text}</span>
                           </Link>
                         )}

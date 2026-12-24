@@ -10,6 +10,7 @@ import StepStrips from "./StepStrips";
 import Visual from "./Visual";
 import { Band, Shift } from "./sections";
 import type { ScoreSpec } from "@/content/landing/types";
+import Photo from "@/components/site/Photo";
 
 export type ShowLayout = "scrolly" | "explorer" | "mosaic" | "mirror" | "rail";
 
@@ -22,7 +23,7 @@ const Mosaic = ({ items, photos, mirror }: { items: FeatureSpec[]; photos: BackS
       const photo = i === 0 ? photos[0] : i === items.length - 1 ? photos[1 % photos.length] : undefined;
       return (
         <li key={f.title} className={`rise${photo ? " has-photo" : ""}`}>
-          {photo && <img src={photo.src} alt="" loading="lazy" style={{ objectPosition: photo.focus }} />}
+          {photo && <Photo src={photo.src} focus={photo.focus} sizes="(max-width: 991px) 100vw, 60vw" />}
           <div>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
@@ -83,7 +84,7 @@ export const Collage = ({ photos, note, children, flip }: { photos: BackSpec[]; 
     <div className={`col${flip ? " is-flipped" : ""}`}>
       <div className="col__text rise">{children}</div>
       <div className="col__pics">
-        {photos.slice(0, 3).map((p) => <img key={p.src} src={p.src} alt="" loading="lazy" style={{ objectPosition: p.focus }} />)}
+        {photos.slice(0, 3).map((p) => <Photo key={p.src} src={p.src} focus={p.focus} sizes="(max-width: 991px) 60vw, 35vw" />)}
         {note && <p>{note}</p>}
       </div>
     </div>

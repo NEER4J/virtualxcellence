@@ -1,6 +1,7 @@
 import { media } from "@/content/media";
 import type { ScreenSpec } from "@/content/landing/types";
 import Visual from "./Visual";
+import Photo from "@/components/site/Photo";
 
 const faces = [media.advisor.src, media.paperwork.src, media.thinker.src, media.support.src];
 const focus = ["23% 12%", "62% 34%", "42% 18%", "46% 30%"];
@@ -14,13 +15,13 @@ const Screen = ({ app, nav, on, title, spec }: { app: string; nav: string[]; on:
       <div className="scr__main">
         <div className="scr__head">
           <strong>{title}</strong>
-          <span>{faces.slice(0, 3).map((f, i) => <img key={f} src={f} alt="" style={{ objectPosition: focus[i] }} />)}</span>
+          <span>{faces.slice(0, 3).map((f, i) => <Photo key={f} src={f} focus={focus[i]} sizes="120px" />)}</span>
         </div>
         <dl className="scr__stats">{spec.stats.map(([a, b, c]) => <div key={a}><dt>{a}</dt><dd>{b}{c && <em className={c[0] === "!" ? "is-hot" : undefined}>{c.replace(/^!/, "")}</em>}</dd></div>)}</dl>
         <div className="scr__grid"><Visual v={spec.main} /><Visual v={spec.side} /></div>
       </div>
     </div>
-    {spec.toast && <p className="scr__toast"><img src={faces[on % 4]} alt="" style={{ objectPosition: focus[on % 4] }} /><span>{spec.toast}</span></p>}
+    {spec.toast && <p className="scr__toast"><Photo src={faces[on % 4]} focus={focus[on % 4]} sizes="120px" /><span>{spec.toast}</span></p>}
   </div>
 );
 

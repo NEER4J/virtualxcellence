@@ -1,14 +1,17 @@
 import { solutions } from "./solutions";
-import { insights } from "./insights";
+import { articleTopics } from "./article-topics";
+import { articlesInTopic, publishedArticles } from "./articles";
 import { publishedCaseStudies } from "./work";
 
 export interface PageEntry {
   path: string;
   title: string;
+  /** ISO date of the last change, where one is known. */
+  changed?: string;
 }
 
-/** Every public page. Feeds /sitemap and /sitemap.xml. */
-export const pageGroups: { group: string; pages: PageEntry[] }[] = [
+/** Every public page. Feeds /sitemap and /sitemap.xml. A function, so articles dated for later join on their day. */
+export const pageGroups = (): { group: string; pages: PageEntry[] }[] => [
   {
     group: "Solutions",
     pages: [{ path: "/solutions", title: "All solutions" }, ...solutions.map((s) => ({ path: `/solutions/${s.slug}`, title: s.title }))],
@@ -61,8 +64,15 @@ export const pageGroups: { group: string; pages: PageEntry[] }[] = [
   },
   {
     group: "Insights",
-    pages: [{ path: "/insights", title: "All insights" }, ...insights.map((i) => ({ path: `/insights/${i.slug}`, title: i.title }))],
+    pages: [
+      { path: "/insights", title: "All insights", changed: publishedArticles()[0]?.published },
+      ...articleTopics.filter((t) => articlesInTopic(t.key).length).map((t) => ({ path: `/insights/topics/${t.slug}`, title: t.title, changed: articlesInTopic(t.key)[0].published })),
+    ],
   },
+  ...articleTopics.filter((t) => articlesInTopic(t.key).length).map((t) => ({
+    group: `Guides: ${t.title}`,
+    pages: articlesInTopic(t.key).map((a) => ({ path: `/insights/${a.slug}`, title: a.title, changed: a.updated || a.published })),
+  })),
   {
     group: "Saudi Arabia & GCC",
     pages: [
@@ -81,4 +91,4 @@ export const pageGroups: { group: string; pages: PageEntry[] }[] = [
   },
 ];
 
-export const allPaths = () => pageGroups.reduce<string[]>((acc, g) => acc.concat(g.pages.map((p) => p.path)), []);
+export const allPages = () => pageGroups().flatMap((g) => g.pages);

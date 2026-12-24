@@ -11,18 +11,24 @@ import { servicePlans } from "@/content/landing/plans";
 import { serviceLandings } from "@/content/landing/services";
 import type { SectionKey } from "@/content/landing/types";
 import { servicePhotos, solutionHeaders } from "@/content/media";
-import { getService } from "@/content/services";
+import { getService, services } from "@/content/services";
 import { solutionForService, solutions } from "@/content/solutions";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
+import RelatedReading from "@/components/site/RelatedReading";
+import { seo } from "@/content/seo";
+import { service } from "@/lib/schema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
+export const generateStaticParams = () => services.map((x) => ({ slug: x.slug }));
 
 interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService((await params).slug);
-  return s ? pageMeta(`/services/${s.slug}`, s.title, s.metaDescription, s.keywords) : {};
+  return s ? pageMeta(`/services/${s.slug}`) : {};
 }
 
 const aiControls = [
@@ -84,9 +90,11 @@ export default async function ServicePage({ params }: Props) {
           <Button href="/work" variant="glass">Explore our work</Button>
         </LandingHero>
         {l.order.map((k) => <Fragment key={k}>{sections[k]}</Fragment>)}
+        <RelatedReading path={path} />
         <Enquire title={s.cta} topic={s.topic} back={l.enquireBack} />
         <Band title="You may also need"><PhotoLinks items={related(path)} /></Band>
       </main>
+      <PageSchema path={path} extra={[service(path, s.title, seo[path].description, s.offers)]} />
       <FooterSection cta={false} buttonLink={contactHref(s.topic)} />
     </div>
   );

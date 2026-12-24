@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/site/ui";
 import { industries } from "@/content/industries";
 import { industryPhotos } from "@/content/media";
+import Photo from "@/components/site/Photo";
 
 /** Six tall photo strips. The active one widens to show where it leads. */
 const IndustryPanels = () => {
@@ -13,7 +14,7 @@ const IndustryPanels = () => {
         const open = i.slug === active;
         return (
           <article key={i.slug} className={open ? "is-open" : ""} onMouseEnter={() => setActive(i.slug)}>
-            <img src={industryPhotos[i.slug].main.src} alt="" style={{ objectPosition: industryPhotos[i.slug].main.focus }} />
+            <Photo src={industryPhotos[i.slug].main.src} focus={industryPhotos[i.slug].main.focus} eager={i === industries[1]} sizes="(max-width: 991px) 100vw, 45vw" />
             <h2><button type="button" aria-expanded={open} aria-controls={`strip-${i.slug}`} onClick={() => setActive(i.slug)} onFocus={() => setActive(i.slug)}>{i.title}</button></h2>
             <div id={`strip-${i.slug}`} className="lp-panels__more">
               <p>{i.summary}</p>

@@ -3,6 +3,7 @@ import { ArrowIcon } from "./Icons";
 import { workPhotos } from "@/content/media";
 import { engagements } from "@/content/work";
 import { contactHref } from "@/content/topics";
+import Photo from "@/components/site/Photo";
 
 /** Photo cards for selected engagements. Without a published case study, a card links to an enquiry. */
 const WorkCards = ({ overview }: { overview?: boolean }) => (
@@ -12,7 +13,7 @@ const WorkCards = ({ overview }: { overview?: boolean }) => (
       return (
         <li key={e.slug}>
           <Link href={href}>
-            <img src={workPhotos[e.slug]} alt="" loading="lazy" />
+            <Photo src={workPhotos[e.slug]} sizes="(max-width: 991px) 100vw, 50vw" />
             <span className="sector">{e.sector}</span>
             <span className="go"><ArrowIcon /></span>
             <div>

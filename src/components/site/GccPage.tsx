@@ -6,6 +6,8 @@ import type { HeroSpec } from "@/content/landing/types";
 import { clients, gcc } from "@/content/company";
 import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
+import PageSchema from "@/components/SEO/PageSchema";
+import RelatedReading from "@/components/site/RelatedReading";
 
 const heroEn: HeroSpec = {
   look: "cover", back: { src: media.riyadhNight.src, focus: "50% 40%" },
@@ -103,8 +105,10 @@ export const GccPage = () => (
       </Collage>
 
       <ContentNeeded title="Saudi & GCC facts" items={["Riyadh presence shown on LinkedIn: address, registered entity or authorized partner", "Named country manager or regional director", "In-country support hours and SLAs", "At least one named Saudi case study", "Native Arabic review of /ar/saudi-arabia-gcc before launch"]} />
+      <RelatedReading path="/saudi-arabia-gcc" title="Rules to know before you sign" />
       <Enquire title="Planning a project in the region?" topic="gcc" back={{ src: media.riyadhNight.src, focus: "50% 50%" }} />
     </main>
+    <PageSchema path="/saudi-arabia-gcc" />
     <FooterSection cta={false} />
   </div>
 );
@@ -162,6 +166,7 @@ export const GccPageArabic = () => (
         <Button href={contactHref("gcc")}>ناقش مشروعك معنا</Button>
       </Collage>
     </main>
+    <PageSchema path="/ar/saudi-arabia-gcc" language="ar" />
     <div dir="ltr" lang="en"><FooterSection buttonLink={contactHref("gcc")} ctaHeading="Planning a project in the region?" /></div>
   </div>
 );

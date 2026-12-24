@@ -72,7 +72,7 @@ export const solutionPhotos: Record<string, string> = {
   "advisory-managed-services": media.meeting.src,
 };
 
-interface Photo { src: string; focus?: string }
+export interface Photo { src: string; focus?: string }
 
 /** Wide headers of the solution pages. */
 export const solutionHeaders: Record<string, Photo> = {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/site/ui";
 import { solutionPhotos } from "@/content/media";
 import { solutions } from "@/content/solutions";
+import Photo from "@/components/site/Photo";
 
 /** Four photo panels. The active one widens to show its services. */
 const SolutionPanels = () => {
@@ -14,7 +15,7 @@ const SolutionPanels = () => {
         const open = s.slug === active;
         return (
           <article key={s.slug} className={open ? "is-open" : ""} onMouseEnter={() => setActive(s.slug)}>
-            <img src={solutionPhotos[s.slug]} alt="" loading="lazy" />
+            <Photo src={solutionPhotos[s.slug]} sizes="(max-width: 991px) 100vw, 50vw" />
             <h3>
               <button type="button" aria-expanded={open} aria-controls={`panel-${s.slug}`} onClick={() => setActive(s.slug)} onFocus={() => setActive(s.slug)}>
                 {s.short}

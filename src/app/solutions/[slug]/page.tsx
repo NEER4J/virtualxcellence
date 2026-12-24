@@ -12,17 +12,23 @@ import { solutionPlans } from "@/content/landing/plans";
 import { solutionBoards } from "@/content/landing/screens";
 import { solutionLandings } from "@/content/landing/solutions";
 import { media, servicePhotos } from "@/content/media";
-import { getSolution } from "@/content/solutions";
+import { getSolution, solutions } from "@/content/solutions";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
+import RelatedReading from "@/components/site/RelatedReading";
+import { seo } from "@/content/seo";
+import { service } from "@/lib/schema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
+export const generateStaticParams = () => solutions.map((x) => ({ slug: x.slug }));
 
 interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getSolution((await params).slug);
-  return s ? pageMeta(`/solutions/${s.slug}`, s.title, s.summary) : {};
+  return s ? pageMeta(`/solutions/${s.slug}`) : {};
 }
 
 /** Uses the second photo where the main one already heads this page. */
@@ -35,6 +41,7 @@ export default async function SolutionPage({ params }: Props) {
   const s = getSolution((await params).slug);
   const l = s && solutionLandings[s.slug];
   if (!s || !l) notFound();
+  const path = `/solutions/${s.slug}`;
   const count = s.services.length;
   const plan = solutionPlans[s.slug], board = solutionBoards[s.slug];
   const offer = <Showcase id={`solutions/${s.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={s.capabilities.map((c, i) => ({ ...c, visual: l.visuals[i] }))} />;
@@ -80,8 +87,10 @@ export default async function SolutionPage({ params }: Props) {
             <p className="vx-note">Want to know who you&apos;d work with? <TextLink href="/about/leadership">See our leadership page</TextLink>.</p>
           )}
         </Band>
+        <RelatedReading path={path} />
         <Enquire title={l.enquireTitle} text={`${s.firstStep.title}. ${s.firstStep.text}`} topic={s.topic} back={l.enquireBack} />
       </main>
+      <PageSchema path={path} extra={[service(path, s.title, seo[path].description, s.capabilities)]} />
       <FooterSection cta={false} buttonLink={contactHref(s.topic)} />
     </div>
   );

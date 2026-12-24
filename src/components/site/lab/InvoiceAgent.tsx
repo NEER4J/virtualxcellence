@@ -22,7 +22,7 @@ const InvoiceAgent = () => {
         <p style={{ fontSize: 16 }}>Bank detail changes, duplicates and purchase-order mismatches always go to a person, whatever you set here.</p>
       </div>
       <div className="vx-demo__out">
-        <h4 aria-live="polite">{auto} of {invoices.length} posted automatically, {invoices.length - auto} sent for approval</h4>
+        <h3 aria-live="polite">{auto} of {invoices.length} posted automatically, {invoices.length - auto} sent for approval</h3>
         {results.map(({ invoice, reasons }) => (
           <div className="vx-hit" key={invoice.id}>
             <div className="src">

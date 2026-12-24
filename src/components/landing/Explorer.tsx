@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/site/Icons";
 import type { Backdrop, ScreenFeature } from "@/content/landing/types";
 import Screen from "./Screen";
+import Photo from "@/components/site/Photo";
 
 const STEP = 7000;
 
@@ -53,7 +54,7 @@ const Explorer = ({ app, items, back }: { app: string; items: ScreenFeature[]; b
         <button type="button" className="xp__play" aria-label={auto ? "Stop moving between tabs" : "Move between tabs automatically"} onClick={() => setAuto(!auto)}>{auto ? <PauseIcon /> : <PlayIcon />}</button>
       </div>
       <div className="xp__stage" role="tabpanel" id="xp-panel" aria-labelledby={`tab-${on}`}>
-        <img src={back.src} alt="" style={{ objectPosition: back.focus }} />
+        <Photo src={back.src} focus={back.focus} />
         <div className="xp__text" key={`t${on}`}>
           <h3>{f.title}</h3>
           <p>{f.text}</p>

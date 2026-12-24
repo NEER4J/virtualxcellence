@@ -8,11 +8,12 @@ import { Button, PageHero } from "@/components/site/ui";
 import { industries } from "@/content/industries";
 import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/industries", "Industries", "Technology for finance, retail, industrial, government, healthcare and education organizations.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/industries");
 
 const IndustriesPage = () => (
   <div className="body-wrapper">
@@ -37,6 +38,7 @@ const IndustriesPage = () => (
       </Collage>
       <Enquire title="Tell us about your sector" topic="project" back={{ src: media.toronto.src, focus: "50% 74%" }} />
     </main>
+    <PageSchema path="/industries" type="CollectionPage" />
     <FooterSection cta={false} />
   </div>
 );

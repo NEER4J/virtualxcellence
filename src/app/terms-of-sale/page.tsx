@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/site/LegalPage";
 import { pageMeta } from "@/lib/page-meta";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/terms-of-sale", "Terms of Sale", "The terms that apply when you buy products or services from Virtual Xcellence.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/terms-of-sale");
 
 const contents = [
   { id: "virtual-xcellence-terms-of-sale", label: "Virtual Xcellence Terms of Sale" },
@@ -25,7 +25,7 @@ const contents = [
 ];
 
 const TermsOfSalePage = () => (
-  <LegalPage
+  <LegalPage path="/terms-of-sale"
     title="Terms of sale"
     lead="These Terms of Sale govern your use of our online and retail stores, and the purchase of products and services from Virtual Xcellence."
     contents={contents}

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/site/LegalPage";
 import { pageMeta } from "@/lib/page-meta";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/privacy-policy", "Privacy Policy", "How Virtual Xcellence collects, uses and protects personal information, and the choices you have.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/privacy-policy");
 
 const contents = [
   { id: "introduction", label: "Introduction" },
@@ -23,7 +23,7 @@ const contents = [
 ];
 
 const PrivacyPolicyPage = () => (
-  <LegalPage
+  <LegalPage path="/privacy-policy"
     title="Privacy policy"
     lead="We are committed to protecting your privacy and ensuring the security of your personal information. This policy explains how we collect, use, and safeguard your data."
     contents={contents}

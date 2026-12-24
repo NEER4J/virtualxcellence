@@ -12,13 +12,14 @@ import { media } from "@/content/media";
 import { engagements } from "@/content/work";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
+import Photo from "@/components/site/Photo";
+import PageSchema from "@/components/SEO/PageSchema";
+import RelatedReading from "@/components/site/RelatedReading";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/", "Enterprise Technology & Transformation", "We help organizations modernize critical systems, deploy enterprise AI and improve operations, with clear accountability for delivery. Headquartered in Canada.", [
-    "enterprise AI", "AI automation", "software development", "cloud migration", "cybersecurity", "fractional CTO", "technology consulting Canada", "digital transformation Saudi Arabia",
-  ]);
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/");
 
 const skills = ["AI agents", "Cloud", "Integration", "Mobile apps", "Cybersecurity", "Forecasting"];
 const [retail, logistics] = engagements;
@@ -27,7 +28,7 @@ const Home = () => (
   <div className="body-wrapper">
     <main className="vx lp">
       <section className="lp-hero">
-        <img className="lp-hero__photo" src={media.hero.src} alt="" fetchPriority="high" />
+        <Photo className="lp-hero__photo" src={media.hero.src} eager />
         <div className="lp-hero__text">
           <h1>From technology ambition to measurable business impact</h1>
           <p>We modernize critical systems and put AI to work, with one person accountable for the result.</p>
@@ -45,7 +46,7 @@ const Home = () => (
           </li>
           <li className="photo">
             <Link href="/solutions/cybersecurity-resilience">
-              <img src={media.server.src} alt="" />
+              <Photo src={media.server.src} sizes="(max-width: 767px) 80vw, 260px" />
               <b>Systems you can trust</b>
             </Link>
           </li>
@@ -76,8 +77,8 @@ const Home = () => (
 
       <section className="lp-wrap lp-say">
         <h2>
-          We help teams get old systems <img src={media.developer.src} alt="" /> modernized, put AI <span className="chip"><SparkIcon /></span> to work,{" "}
-          <em>and know exactly who</em> <img src={media.lead.src} alt="" /> <em>is accountable for the result.</em>
+          We help teams get old systems <Photo src={media.developer.src} sizes="120px" /> modernized, put AI <span className="chip"><SparkIcon /></span> to work,{" "}
+          <em>and know exactly who</em> <Photo src={media.lead.src} sizes="120px" /> <em>is accountable for the result.</em>
         </h2>
         <Button href="/about" variant="soft">About Virtual Xcellence</Button>
       </section>
@@ -104,7 +105,7 @@ const Home = () => (
         <div className="lp-marquee">
           {[0, 1].map((n) => (
             <ul key={n} aria-hidden={n === 1}>
-              {clients.map((c) => <li key={c.name}><img src={c.logo} alt={n ? "" : c.name} width={180} height={138} /></li>)}
+              {clients.map((c) => <li key={c.name}><img src={c.logo} alt={n ? "" : c.name} width={180} height={138} loading="lazy" /></li>)}
             </ul>
           ))}
         </div>
@@ -118,7 +119,8 @@ const Home = () => (
         <SolutionPanels />
       </section>
 
-      <section className="lp-frame lp-demo" style={{ backgroundImage: `url(${media.dusk.src})` }}>
+      <section className="lp-frame lp-demo">
+        <Photo className="lp-frame__bg" src={media.dusk.src} />
         <h2>Ask a question, see the source</h2>
         <p>This knowledge search answers from company policies and respects who is asking. Change the role and watch the answer change.</p>
         <AskDemo />
@@ -149,7 +151,10 @@ const Home = () => (
         </div>
       </section>
 
-      <section className="lp-frame lp-gcc" style={{ backgroundImage: `url(${media.riyadh.src})` }}>
+      <RelatedReading path="/" title="Before you spend" />
+
+      <section className="lp-frame lp-gcc">
+        <Photo className="lp-frame__bg" src={media.riyadh.src} focus="50% 40%" />
         <div>
           <h2>Working in Saudi Arabia and the Gulf</h2>
           <p>We settle the local questions with you before work starts.</p>
@@ -161,6 +166,7 @@ const Home = () => (
         </div>
       </section>
     </main>
+    <PageSchema path="/" />
     <FooterSection />
   </div>
 );

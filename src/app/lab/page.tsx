@@ -10,11 +10,13 @@ import { Enquire, EnquireButton } from "@/components/landing/sections";
 import { Button, DataTable, Flow, Section, TextLink, Trail } from "@/components/site/ui";
 import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
+import RelatedReading from "@/components/site/RelatedReading";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/lab", "Innovation Lab", "Working AI demos, reference architectures and technical walkthroughs from Virtual Xcellence.", ["RAG demo", "AI agents", "private AI deployment", "AI governance"]);
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/lab");
 
 const LabPage = () => (
   <div className="body-wrapper">
@@ -26,6 +28,7 @@ const LabPage = () => (
           <h1>Don&apos;t take our word for it. Try it</h1>
           <p>Working demos and the designs behind them. Everything here uses sample data, and each demo says what is real and what is simplified.</p>
           <div className="vx-actions">
+        <RelatedReading path="/lab" title="Read before you build" />
             <EnquireButton>Book a live demonstration</EnquireButton>
             <Button href="#architectures" variant="glass">See the architectures</Button>
           </div>
@@ -120,6 +123,7 @@ const LabPage = () => (
       </Section>
       <Enquire title="See it with your own data" text="Send us a few non-sensitive sample documents and we'll show you what works and what doesn't." topic="demo" back={{ src: media.hero.src, focus: "50% 60%" }} />
     </main>
+    <PageSchema path="/lab" />
     <FooterSection cta={false} />
   </div>
 );

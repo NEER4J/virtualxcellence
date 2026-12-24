@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import ContactForm from "@/components/site/ContactForm";
+import ContactFormFromUrl from "@/components/site/ContactFormFromUrl";
 import LocationList from "@/components/site/LocationList";
 import Backdrop from "@/components/landing/Backdrop";
 import { Band, LogoStrip } from "@/components/landing/sections";
@@ -8,19 +8,17 @@ import { Trail } from "@/components/site/ui";
 import { company } from "@/content/company";
 import { media } from "@/content/media";
 import { engagements } from "@/content/work";
-import { isTopic } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/contact", "Contact & Consultation", "Discuss a project, request references or a due diligence pack, or book a live demonstration with Virtual Xcellence.");
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/contact");
 
-interface Props { searchParams: Promise<{ topic?: string; ref?: string }> }
+const projects = Object.fromEntries(engagements.map((e) => [e.slug, e.title]));
 
-export default async function ContactPage({ searchParams }: Props) {
-  const { topic, ref } = await searchParams;
-  const engagement = engagements.find((e) => e.slug === ref);
+export default function ContactPage() {
   return (
     <div className="body-wrapper">
       <main>
@@ -40,7 +38,7 @@ export default async function ContactPage({ searchParams }: Props) {
           </div>
           <div className="form">
             <h2>What can we help with?</h2>
-            <ContactForm key={`${topic}-${ref}`} topic={isTopic(topic) ? topic : undefined} reference={engagement?.title} />
+            <ContactFormFromUrl projects={projects} />
           </div>
         </section>
         <Band title="Prefer to talk directly?">
@@ -54,6 +52,7 @@ export default async function ContactPage({ searchParams }: Props) {
         <LogoStrip />
         <Band title="Our offices"><LocationList /></Band>
       </main>
+      <PageSchema path="/contact" type="ContactPage" />
       <FooterSection ctaHeading="Checking us out first?" ctaText="See what to request from any supplier, including us, before you award work." buttonLabel="Credentials and due diligence" buttonLink="/about/credentials" />
     </div>
   );

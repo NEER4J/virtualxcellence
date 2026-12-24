@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/site/ui";
 import type { Backdrop } from "@/content/landing/types";
 import Try from "./try/Try";
+import Photo from "@/components/site/Photo";
 
 /** Solutions overview: say what's going wrong, see where to start. */
 export interface FinderAnswer { title: string; href: string; step: string; text: string; photo: Backdrop; links: { title: string; href: string }[] }
@@ -16,7 +17,7 @@ export const Finder = ({ asks, answers }: { asks: { text: string; to: number }[]
         {asks.map((q, i) => <li key={q.text}><button type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{q.text}</button></li>)}
       </ul>
       <div className="fnd__out" aria-live="polite">
-        {answers.map((x, i) => <img key={x.title} src={x.photo.src} alt="" className={i === asks[on].to ? "is-on" : undefined} style={{ objectPosition: x.photo.focus }} />)}
+        {answers.map((x, i) => <Photo key={x.title} src={x.photo.src} focus={x.photo.focus} className={i === asks[on].to ? "is-on" : undefined} sizes="(max-width: 991px) 100vw, 50vw" />)}
         <div key={a.title}>
           <span>Start with</span>
           <h3>{a.title}</h3>

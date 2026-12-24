@@ -9,11 +9,12 @@ import type { HeroSpec } from "@/content/landing/types";
 import { media } from "@/content/media";
 import { solutions } from "@/content/solutions";
 import { pageMeta } from "@/lib/page-meta";
+import PageSchema from "@/components/SEO/PageSchema";
 
-export const dynamic = "force-dynamic";
+/** Rebuilt at most every five minutes, so changes in the admin panel appear without a new release. */
+export const revalidate = 300;
 
-export const generateMetadata = (): Promise<Metadata> =>
-  pageMeta("/careers", "Careers", "Open roles for engineers, analysts and consultants at Virtual Xcellence.", ["Virtual Xcellence careers", "technology jobs Canada", "software engineering jobs", "consulting careers"]);
+export const generateMetadata = (): Promise<Metadata> => pageMeta("/careers");
 
 const hero: HeroSpec = {
   look: "cover", back: { src: media.coffee.src, focus: "50% 24%" },
@@ -41,6 +42,7 @@ const CareersPage = () => (
         <Button href="/about" variant="soft">More about us</Button>
       </Collage>
     </main>
+    <PageSchema path="/careers" />
     <FooterSection ctaHeading="Not looking for a job?" ctaText="If you have a project instead, tell us what you're trying to fix and we'll say whether we can help." />
   </div>
 );
