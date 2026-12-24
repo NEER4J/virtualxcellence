@@ -48,7 +48,8 @@ export interface ClientOrg {
 
 export const company = {
   name: "Virtual Xcellence",
-  url: "https://virtualxcellence.com",
+  /** The address visitors end up on. Hosting redirects the version without www here, so search tags must use this one. */
+  url: "https://www.virtualxcellence.com",
   /** LinkedIn says 2005. The old site timeline said 2004. Confirm against registration papers. */
   foundedYear: 2005,
   foundedIn: "India",
