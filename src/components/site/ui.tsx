@@ -53,13 +53,13 @@ export const PageHero = ({
   children,
 }: {
   title: string;
-  /** Defaults to the photo of the solution in the trail, then to the sky. */
+  /** Defaults to the photo of the solution in the trail, then to the skyline. */
   image?: string;
   lead?: string;
   trail?: { label: string; href: string }[];
   children?: ReactNode;
 }) => (
-  <section className="vx vx-pagehero" style={{ backgroundImage: `url(${image || trail.map((t) => solutionPhotos[t.href.replace("/solutions/", "")]).find(Boolean) || media.skyAlt.src})` }}>
+  <section className="vx vx-pagehero" style={{ backgroundImage: `url(${image || trail.map((t) => solutionPhotos[t.href.replace("/solutions/", "")]).find(Boolean) || media.dusk.src})` }}>
     <div className="container">
       <nav aria-label="Breadcrumb">
         <ol className="vx-trail">

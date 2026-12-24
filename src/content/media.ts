@@ -5,9 +5,9 @@
 const img = (name: string) => `/assets/imgs/site/${name}.webp`;
 
 export const media = {
-  heroPerson: { src: img("hero-person"), stock: "AdobeStock_907452491" },
-  sky: { src: img("sky"), stock: "AdobeStock_389491629" },
-  skyAlt: { src: img("sky-2"), stock: "AdobeStock_389491629" },
+  hero: { src: img("hero"), stock: "AdobeStock_392743976" },
+  dusk: { src: img("dusk"), stock: "AdobeStock_594787405" },
+  team: { src: img("hero-team"), stock: "AdobeStock_429669711" },
   server: { src: img("server"), stock: "AdobeStock_1194950774" },
   riyadh: { src: img("riyadh"), stock: "AdobeStock_759315335" },
   tower: { src: img("tower"), stock: "AdobeStock_1202070242" },
@@ -26,7 +26,7 @@ export const media = {
 /** Header photo and home-page panel for each solution. */
 export const solutionPhotos: Record<string, string> = {
   "ai-automation": media.thinker.src,
-  "digital-engineering-cloud": media.tower.src,
+  "digital-engineering-cloud": media.team.src,
   "cybersecurity-resilience": media.server.src,
   "advisory-managed-services": media.meeting.src,
 };

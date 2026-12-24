@@ -26,8 +26,8 @@ const [retail, logistics] = engagements;
 const Home = () => (
   <div className="body-wrapper">
     <main className="vx lp">
-      <section className="lp-hero" style={{ backgroundImage: `url(${media.sky.src})` }}>
-        <img className="lp-hero__person" src={media.heroPerson.src} alt="" fetchPriority="high" />
+      <section className="lp-hero">
+        <img className="lp-hero__photo" src={media.hero.src} alt="" fetchPriority="high" />
         <div className="lp-hero__text">
           <h1>From technology ambition to measurable business impact</h1>
           <p>We modernize critical systems and put AI to work, with one person accountable for the result.</p>
@@ -76,7 +76,7 @@ const Home = () => (
 
       <section className="lp-wrap lp-say">
         <h2>
-          We help teams get old systems <img src={media.tower.src} alt="" /> modernized, put AI <span className="chip"><SparkIcon /></span> to work,{" "}
+          We help teams get old systems <img src={media.team.src} alt="" /> modernized, put AI <span className="chip"><SparkIcon /></span> to work,{" "}
           <em>and know exactly who</em> <img src={media.lead.src} alt="" /> <em>is accountable for the result.</em>
         </h2>
         <Button href="/about" variant="soft">About Virtual Xcellence</Button>
@@ -118,7 +118,7 @@ const Home = () => (
         <SolutionPanels />
       </section>
 
-      <section className="lp-frame lp-demo" style={{ backgroundImage: `url(${media.skyAlt.src})` }}>
+      <section className="lp-frame lp-demo" style={{ backgroundImage: `url(${media.dusk.src})` }}>
         <h2>Ask a question, see the source</h2>
         <p>This knowledge search answers from company policies and respects who is asking. Change the role and watch the answer change.</p>
         <AskDemo />

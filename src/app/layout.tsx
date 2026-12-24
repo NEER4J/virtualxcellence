@@ -2,7 +2,7 @@
 import "./globals.css";
 
 // Self-hosted typefaces
-import "@fontsource-variable/host-grotesk";
+import "@fontsource-variable/google-sans-flex";
 
 // Bootstrap css
 import "bootstrap/dist/css/bootstrap.min.css";
