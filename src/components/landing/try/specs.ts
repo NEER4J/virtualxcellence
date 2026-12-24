@@ -74,7 +74,7 @@ export const trySpecs: Record<string, TrySpec> = {
       const rows: [string, string][] = [["Each month", `${gap > 0 ? "-" : "+"}$${num(Math.abs(gap))}k`], ["In six months", `$${num(Math.max(0, b - gap * 6))}k`], ["In a year", `$${num(Math.max(0, b - gap * 12))}k`]];
       return months === Infinity
         ? { big: "Growing", line: `by $${num(-gap)}k a month`, chart, rows, note: "Income covers costs on these figures. A forecast would test how long that holds." }
-        : { big: `${months > 60 ? "60+" : months.toFixed(1)} months`, line: "of cash at this pace", chart: months <= 12 ? { ...chart, mark: [Math.min(12, Math.ceil(months)), "Runs out"] as [number, string] } : chart, rows, note: "Assumes income and costs stay flat. A real forecast adds seasons, tax and late payers." };
+        : { big: `${months > 60 ? "60+" : months.toFixed(1).replace(/\.0$/, "")} months`, line: "of cash at this pace", chart: months <= 12 ? { ...chart, mark: [Math.min(12, Math.ceil(months)), "Runs out"] as [number, string] } : chart, rows, note: "Assumes income and costs stay flat. A real forecast adds seasons, tax and late payers." };
     },
   },
   "business-transformation": {

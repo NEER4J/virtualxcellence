@@ -18,7 +18,7 @@ export const industryShots: Record<string, Shot[]> = {
   ],
   manufacturing: [
     { k: "sum", bg: "plant", glass: "Line 2", t: "Press 4", s: "Reading every second", v: "78 °C", d: "Rising", hot: true, a: [38, 40, 41, 46, 54, 66], r: [["Robot arm 7", "61 °C"], ["Oven 2", "204 °C"], ["Conveyor", "1.2 m/s"]] },
-    { k: "trend", bg: "sand", dark: true, t: "Bearing, press 4", n: "6 days", d: "until it fails", a: [26, 28, 31, 38, 47], b: [47, 61, 76], x: ["Monday", "Now", "Friday"] },
+    { k: "trend", bg: "sand", dark: true, t: "Bearing, press 4", n: "6 days", d: "until it fails", a: [26, 28, 31, 38, 47], b: [47, 61, 76], x: ["Last week", "Today", "In 6 days"] },
     { k: "ask", bg: "mist", i: "scan", t: "Weld gap: 0.4 mm", s: "Part 119, station 3", yes: "Rework it", no: "Let it pass" },
     { k: "track", bg: "warehouse", t: "Steel coil, order 2207", s: "Due Friday", r: [["Left Rotterdam", "Monday", "done"], ["Port delay", "Two days", "done"], ["Second supplier booked", "Hamilton", "now"], ["On the line", "Friday, as planned", "next"]] },
     { k: "bars", bg: "sage", t: "Capacity this week", n: "91%", d: "no overtime", r: [["Mon", 84], ["Tue", 91], ["Wed", 96], ["Thu", 88], ["Fri", 62]], hi: 2 },

@@ -93,7 +93,7 @@ const Rank = ({ s, bg }: { s: Of<"rank">; bg: SceneName }) => {
       <div className="try__in">
         {s.weights.map((l, i) => (
           <label key={l} className="rng" style={{ "--p": `${w[i] * 10}%` } as React.CSSProperties}>
-            <span>{l}<output>{w[i] < 3 ? "Not much" : w[i] < 7 ? "Quite a bit" : "A lot"}</output></span>
+            <span>{l}<output>{w[i] < 3 ? "A little" : w[i] < 7 ? "Some" : "A lot"}</output></span>
             <input type="range" min={0} max={10} value={w[i]} onChange={(e) => setW(w.map((x, j) => (j === i ? +e.target.value : x)))} />
           </label>
         ))}
