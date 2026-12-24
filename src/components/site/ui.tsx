@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { media, solutionHeaders } from "@/content/media";
 import { clients, type ClientOrg } from "@/content/company";
 import { ArrowIcon } from "./Icons";
 
@@ -23,21 +22,28 @@ export const Section = ({
   id,
   title,
   intro,
+  action,
   tone = "plain",
+  flush,
   children,
 }: {
   id?: string;
   title?: string;
+  /** Sits to the right of the title. */
   intro?: ReactNode;
+  action?: ReactNode;
   tone?: "plain" | "tint" | "dark";
+  /** Follows the section above without the usual gap. */
+  flush?: boolean;
   children?: ReactNode;
 }) => (
-  <section id={id} className={`vx vx-section vx-section--${tone}`}>
+  <section id={id} className={`vx vx-section vx-section--${tone}${flush ? " vx-section--flush" : ""}`}>
     <div className="container">
       {title && (
         <header className="vx-section__head">
           <h2>{title}</h2>
           {intro && <p>{intro}</p>}
+          {action}
         </header>
       )}
       {children}
@@ -45,34 +51,63 @@ export const Section = ({
   </section>
 );
 
+export interface Crumb { label: string; href: string }
+
+export const Trail = ({ items = [] }: { items?: Crumb[] }) => (
+  <nav aria-label="Breadcrumb">
+    <ol className="vx-trail">
+      <li><Link href="/">Home</Link></li>
+      {items.map((t) => (
+        <li key={t.href}><Link href={t.href}>{t.label}</Link></li>
+      ))}
+    </ol>
+  </nav>
+);
+
+/**
+ * Page header.
+ * wide: title and introduction above a full-width photo. split: text beside a photo. plain: text only.
+ */
 export const PageHero = ({
   title,
   lead,
-  trail = [],
+  trail,
   image,
+  focus,
+  layout = image ? "wide" : "plain",
+  note,
   children,
 }: {
   title: string;
-  /** Defaults to the photo of the solution in the trail, then to the skyline. */
-  image?: string;
   lead?: string;
-  trail?: { label: string; href: string }[];
+  trail?: Crumb[];
+  image?: string;
+  /** CSS object-position, so faces stay in frame. */
+  focus?: string;
+  layout?: "wide" | "split" | "plain";
+  /** Small card on top of the photo. */
+  note?: ReactNode;
   children?: ReactNode;
 }) => (
-  <section className="vx vx-pagehero" style={{ backgroundImage: `url(${image || trail.map((t) => solutionHeaders[t.href.replace("/solutions/", "")]).find(Boolean) || media.dusk.src})` }}>
-    <div className="container">
-      <nav aria-label="Breadcrumb">
-        <ol className="vx-trail">
-          <li><Link href="/">Home</Link></li>
-          {trail.map((t) => (
-            <li key={t.href}><Link href={t.href}>{t.label}</Link></li>
-          ))}
-        </ol>
-      </nav>
-      <h1>{title}</h1>
-      {lead && <p className="vx-lead">{lead}</p>}
-      {children && <div className="vx-actions">{children}</div>}
+  <section className={`vx vx-hero vx-hero--${layout}`}>
+    <div className="vx-hero__text">
+      <Trail items={trail} />
+      <div className="vx-hero__row">
+        <h1>{title}</h1>
+        {(lead || children) && (
+          <div>
+            {lead && <p className="vx-lead">{lead}</p>}
+            {children && <div className="vx-actions">{children}</div>}
+          </div>
+        )}
+      </div>
     </div>
+    {image && (
+      <div className="vx-hero__photo">
+        <img src={image} alt="" fetchPriority="high" style={focus ? { objectPosition: focus } : undefined} />
+        {note && <div className="vx-hero__note">{note}</div>}
+      </div>
+    )}
   </section>
 );
 
@@ -85,8 +120,8 @@ export const CheckList = ({ items }: { items: string[] }) => (
 );
 
 /** Title and text pairs, set as a ruled list rather than a wall of cards. */
-export const DefinitionGrid = ({ items }: { items: { title: string; text: string }[] }) => (
-  <dl className="vx-defs">
+export const DefinitionGrid = ({ items, columns = 3 }: { items: { title: string; text: string }[]; columns?: 2 | 3 | 4 }) => (
+  <dl className={`vx-defs vx-defs--${columns}`}>
     {items.map((i) => (
       <div key={i.title}>
         <dt>{i.title}</dt>
@@ -98,7 +133,7 @@ export const DefinitionGrid = ({ items }: { items: { title: string; text: string
 
 export const DataTable = ({ head, rows, caption }: { head: string[]; rows: ReactNode[][]; caption?: string }) => (
   <div className="vx-table" tabIndex={0} role="region" aria-label={caption || head.join(", ")}>
-    <table style={head.length > 2 ? undefined : { minWidth: 0 }}>
+    <table>
       {caption && <caption>{caption}</caption>}
       <thead>
         <tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
@@ -106,7 +141,7 @@ export const DataTable = ({ head, rows, caption }: { head: string[]; rows: React
       <tbody>
         {rows.map((r, i) => (
           <tr key={i}>
-            {r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}
+            {r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} data-label={head[j]}>{c}</td>))}
           </tr>
         ))}
       </tbody>

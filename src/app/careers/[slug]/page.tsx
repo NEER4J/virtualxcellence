@@ -1,7 +1,8 @@
 import { ReactElement } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/AiAgency/common/Breadcrumb";
+import { PageHero } from "@/components/site/ui";
+import { employmentLabels, experienceLabels } from "@/content/careers";
 import FooterSection from "@/components/Home/FooterSection";
 import { createPageMetadata } from "@/lib/page-seo";
 import SingleCareerSection from "@/components/Careers/SingleCareerSection";
@@ -82,15 +83,13 @@ const CareerPage = async ({ params }: CareerPageProps): Promise<ReactElement> =>
   return (
     <div className="body-wrapper body-inner-page">
       <main>
-        <Breadcrumb 
-          title={career.title.toUpperCase()} 
-          subTitle={`${career.employment_type} • ${career.location}`}
-          pageName="CAREER"
-          subtext={career.description || `Join our team as a ${career.title} and help us build the future of technology.`}
-        />
+        <PageHero title={career.title} lead={career.description} trail={[{ label: "Careers", href: "/careers" }]} />
+        <div className="vx"><div className="container"><ul className="vx-chips vx-job-facts">
+          {[career.location, employmentLabels[career.employment_type] || career.employment_type, experienceLabels[career.experience_level] || career.experience_level, career.department, career.salary_range].filter(Boolean).map((x) => <li key={x}>{x}</li>)}
+        </ul></div></div>
         <SingleCareerSection career={career} />
-        <FooterSection />
       </main>
+      <FooterSection />
     </div>
   );
 };

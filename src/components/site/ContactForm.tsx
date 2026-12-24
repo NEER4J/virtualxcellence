@@ -59,7 +59,7 @@ const ContactForm = ({ topic, reference }: { topic?: Topic; reference?: string }
       <div className="wide">
         <button type="submit" className="vx-btn vx-btn--primary" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}</button>
         {status === "failed" && (
-          <p role="alert" style={{ marginTop: 14, color: "#b01620" }}>
+          <p role="alert" className="error">
             Your message wasn&apos;t sent{error ? ` (${error})` : ""}. Please try again, or email info@virtualxcellence.com.
           </p>
         )}

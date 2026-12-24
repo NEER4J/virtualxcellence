@@ -1,6 +1,7 @@
 import { ReactElement } from "react";
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/AiAgency/common/Breadcrumb";
+import { Button, PageHero } from "@/components/site/ui";
+import { media } from "@/content/media";
 import FooterSection from "@/components/Home/FooterSection";
 import { createPageMetadata } from "@/lib/page-seo";
 import CareersSection from "@/components/Careers/CareersSection";
@@ -41,13 +42,12 @@ const CareersPage = (): ReactElement => {
   return (
     <div className="body-wrapper body-inner-page">
       <main>
-        <Breadcrumb 
-          title="Careers"
-          subtext="We hire engineers, analysts and consultants who like solving practical problems. Open roles are listed below."
-        />
+        <PageHero image={media.coffee.src} focus="50% 26%" title="Solve practical problems with good people" lead="We hire engineers, analysts and consultants who like seeing their work used." trail={[{ label: "About", href: "/about" }]}>
+          <Button href="#open-roles">See open roles</Button>
+        </PageHero>
         <CareersSection />
-        <FooterSection />
       </main>
+      <FooterSection ctaHeading="Not looking for a job?" ctaText="If you have a project instead, tell us what you're trying to fix and we'll say whether we can help." />
     </div>
   );
 };

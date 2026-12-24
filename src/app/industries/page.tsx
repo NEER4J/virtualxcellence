@@ -1,7 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { PageHero, Section } from "@/components/site/ui";
+import { PhotoFrame, PhotoLinks } from "@/components/site/blocks";
+import { Button, PageHero, Section } from "@/components/site/ui";
+import { industries } from "@/content/industries";
+import { industryPhotos, media } from "@/content/media";
+import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -9,26 +12,18 @@ export const dynamic = "force-dynamic";
 export const generateMetadata = (): Promise<Metadata> =>
   pageMeta("/industries", "Industries", "Technology for finance, retail, industrial, government, healthcare and education organizations.");
 
-const industries = [
-  { title: "Finance", href: "/industries/finance", text: "Digital banking, payments, fraud control and compliance reporting." },
-  { title: "Retail & E-commerce", href: "/industries/retail", text: "Commerce platforms, inventory, demand forecasting and customer service." },
-  { title: "Industrial & Manufacturing", href: "/industries/manufacturing", text: "Predictive maintenance, quality control and supply chain systems." },
-  { title: "Government", href: "/industries/government", text: "Online services, document handling and secure hosting." },
-  { title: "Healthcare", href: "/industries/healthcare", text: "Patient systems, telemedicine, scheduling and secure data handling." },
-  { title: "Education", href: "/industries/education", text: "Learning platforms, virtual classrooms and administration systems." },
-];
-
 const IndustriesPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Industries" lead="Every sector has its own systems, rules and pressures. These are the ones we work in most." />
+      <PageHero title="Every sector has its own systems, rules and pressures" lead="These are the six we work in most. If yours isn't here, ask us. We'll tell you honestly whether we're a good fit.">
+        <Button href={contactHref("project")}>Discuss your project</Button>
+      </PageHero>
       <Section>
-        <ul className="vx-rows">
-          {industries.map((i) => (
-            <li key={i.href}><h3><Link href={i.href}>{i.title}</Link></h3><p>{i.text}</p></li>
-          ))}
-        </ul>
+        <PhotoLinks items={industries.map((i) => ({ title: i.title, text: i.summary, href: `/industries/${i.slug}`, photo: industryPhotos[i.slug].main }))} />
       </Section>
+      <PhotoFrame photo={{ src: media.riyadh.src, focus: "50% 40%" }} title="Working in Saudi Arabia and the Gulf" text="We settle data location, NCA and PDPL obligations, Arabic and local support with you before work starts.">
+        <Button href="/saudi-arabia-gcc" variant="inverse">Saudi Arabia & GCC</Button>
+      </PhotoFrame>
     </main>
     <FooterSection />
   </div>

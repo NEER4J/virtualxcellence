@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
+import DemoTiles from "@/components/site/lab/DemoTiles";
 import KnowledgeSearch from "@/components/site/lab/KnowledgeSearch";
 import InvoiceAgent from "@/components/site/lab/InvoiceAgent";
 import ImpactCalculator from "@/components/site/lab/ImpactCalculator";
@@ -16,9 +17,9 @@ const LabPage = () => (
   <div className="body-wrapper">
     <main>
       <PageHero title="Innovation Lab" lead="Working demos and the designs behind them. Everything here uses sample data, and each demo says what is real and what is simplified.">
-        <Button href="#knowledge-search">Try the demos</Button>
-        <Button href="#architectures" variant="secondary">See the architectures</Button>
+        <Button href={contactHref("demo")}>Book a live demonstration</Button>
       </PageHero>
+      <div className="vx"><div className="container"><DemoTiles /></div></div>
 
       <Section id="knowledge-search" title="Knowledge search that respects permissions" intro="Ask about salary increases as an employee, then switch to manager. The answer appears only for people allowed to see it.">
         <KnowledgeSearch />
@@ -34,8 +35,7 @@ const LabPage = () => (
 
       <Section id="architectures" tone="tint" title="Reference architectures" intro="Starting points for discussion. Each one is adapted to your systems, data and rules.">
         <div className="vx-block">
-          <h3>Private knowledge assistant</h3>
-          <p>Questions answered from your own documents, on infrastructure you control.</p>
+          <div className="vx-block__head"><h3>Private knowledge assistant</h3><p>Questions answered from your own documents, on infrastructure you control.</p></div>
           <Flow
             boundary="On-premises or private cloud"
             stages={[
@@ -55,8 +55,7 @@ const LabPage = () => (
           </ol>
         </div>
         <div className="vx-block">
-          <h3>Agent working across business systems</h3>
-          <p>An AI agent that handles routine cases in your ERP or CRM and stops at the limits you set.</p>
+          <div className="vx-block__head"><h3>Agent working across business systems</h3><p>An AI agent that handles routine cases in your ERP or CRM and stops at the limits you set.</p></div>
           <Flow
             boundary="Your network and accounts"
             stages={[
@@ -77,8 +76,7 @@ const LabPage = () => (
           </ol>
         </div>
         <div className="vx-block">
-          <h3>AI governance loop</h3>
-          <p>How a model is approved, watched and withdrawn.</p>
+          <div className="vx-block__head"><h3>AI governance loop</h3><p>How a model is approved, watched and withdrawn.</p></div>
           <Flow
             boundary="Owned by a named person in your organization"
             stages={[

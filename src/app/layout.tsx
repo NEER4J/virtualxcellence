@@ -29,6 +29,7 @@ import "nice-select2/dist/css/nice-select2.css";
 import "@/scss/style.scss";
 import "@/scss/site.scss";
 import "@/scss/landing.scss";
+import "@/scss/pages.scss";
 import AnimationProvider from "@/providers/AnimationProvider";
 import { AuthProvider } from "@/contexts/AuthContext";
 import type { Metadata } from "next";

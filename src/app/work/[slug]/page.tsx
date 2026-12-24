@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
-import { Button, CheckList, DataTable, PageHero, Section } from "@/components/site/ui";
+import { Aside, Points } from "@/components/site/blocks";
+import { Button, DataTable, DefinitionGrid, PageHero, Section } from "@/components/site/ui";
+import { workPhotos } from "@/content/media";
 import { getCaseStudy } from "@/content/work";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
@@ -22,20 +24,16 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero title={e.title} lead={e.summary} trail={[{ label: "Our work", href: "/work" }]} />
+        <PageHero image={workPhotos[e.slug]} title={e.title} lead={e.summary} trail={[{ label: "Our work", href: "/work" }]} />
         <Section>
-          <DataTable head={["Project", "Detail"]} rows={[["Client", e.client], ["Sector", e.sector], ["Dates", c.dates], ["Scope", c.scope], ["Reference", c.reference]]} />
+          <DefinitionGrid columns={4} items={[{ title: "Client", text: e.client }, { title: "Dates", text: c.dates }, { title: "Scope", text: c.scope }, { title: "Reference", text: c.reference }]} />
         </Section>
-        <Section tone="tint">
-          <div className="vx-split">
-            <div><h2>Business challenge</h2><p>{c.challenge}</p></div>
-            <div><h2>Solution delivered</h2><p>{c.solution}</p></div>
-          </div>
-        </Section>
-        <Section title="Technical architecture"><CheckList items={c.architecture} /></Section>
-        <Section tone="tint" title="Measured outcomes">
+        <Section flush><Aside title="Business challenge"><p className="vx-lead">{c.challenge}</p></Aside></Section>
+        <Section flush><Aside title="Solution delivered"><p className="vx-lead">{c.solution}</p></Aside></Section>
+        <Section tone="tint"><Aside title="Technical architecture"><Points items={c.architecture} /></Aside></Section>
+        <Section title="Measured outcomes">
           <DataTable head={["Measure", "Before", "After", "How it was measured"]} rows={c.outcomes.map((o) => [o.measure, o.before, o.after, o.method])} />
-          {c.quote && <blockquote className="vx-lead"><p>“{c.quote.text}”</p><footer>{c.quote.name}, {c.quote.title}</footer></blockquote>}
+          {c.quote && <blockquote className="vx-statement" style={{ margin: "72px 0 0" }}><p>“{c.quote.text}”</p><footer className="vx-note">{c.quote.name}, {c.quote.title}</footer></blockquote>}
           <div className="vx-actions"><Button href={`${contactHref("references")}&ref=${e.slug}`}>Ask about this project</Button></div>
         </Section>
       </main>

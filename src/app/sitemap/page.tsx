@@ -12,13 +12,13 @@ export const generateMetadata = (): Promise<Metadata> => pageMeta("/sitemap", "S
 const SitemapPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Sitemap" />
+      <PageHero title="Every page on this site" />
       <Section>
-        <ul className="vx-rows">
+        <ul className="vx-map">
           {pageGroups.map((g) => (
             <li key={g.group}>
-              <h3>{g.group}</h3>
-              <div className="vx-tags">{g.pages.map((p) => <Link key={p.path} href={p.path}>{p.title}</Link>)}</div>
+              <h2>{g.group}</h2>
+              {g.pages.map((p) => <Link key={p.path} href={p.path}>{p.title}</Link>)}
             </li>
           ))}
         </ul>

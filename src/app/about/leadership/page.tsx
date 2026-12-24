@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { Button, CheckList, ContentNeeded, PageHero, Section, TextLink } from "@/components/site/ui";
+import { Aside, PhotoLinks, Points, Statement } from "@/components/site/blocks";
+import { Button, CheckList, ContentNeeded, PageHero, Section } from "@/components/site/ui";
 import { leaders } from "@/content/company";
-import { media } from "@/content/media";
+import { media, servicePhotos } from "@/content/media";
+import { getService } from "@/content/services";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -14,7 +16,9 @@ export const generateMetadata = (): Promise<Metadata> =>
 const LeadershipPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero image={media.meeting.src} title="Leadership" lead="You should know who is accountable before you sign anything." />
+      <PageHero layout="split" image={media.meeting.src} focus="82% 40%" title="Know who is accountable before you sign" lead="Every engagement has one named lead. You can see their background and meet them first." trail={[{ label: "About", href: "/about" }]}>
+        <Button href={contactHref("leadership")}>Request leadership profiles</Button>
+      </PageHero>
       {leaders.length > 0 ? (
         <Section title="Our leadership team">
           <ul className="vx-people">
@@ -31,14 +35,22 @@ const LeadershipPage = () => (
           </ul>
         </Section>
       ) : (
-        <Section title="Ask for our leadership profiles" intro="We're preparing profiles for this page. Until they're published, ask us who runs the company and who would lead your work.">
-          <Button href={contactHref("leadership")}>Request leadership profiles</Button>
-        </Section>
+        <Statement label="Leadership profiles" text="We're preparing profiles for this page." more="Until they're published, ask us who runs the company and who would lead your work." />
       )}
       <ContentNeeded title="Leadership profiles" items={["Founder and each executive: name, title, short biography", "Professional photograph (not stock)", "LinkedIn profile link", "Credentials, especially for the people offered as fractional CTO and CFO"]} />
-      <Section tone="tint" title="Before a fractional CTO or CFO starts" intro="You're hiring a person's judgement, so choose the person and not just the company.">
-        <CheckList items={["See the CV and professional background of the person proposed", "Interview them, and meet an alternative if you want one", "Speak to someone they've worked for", "Agree days per month, decision rights and notice period in writing"]} />
-        <p className="vx-note"><TextLink href="/services/fractional-cto">Fractional CTO</TextLink> · <TextLink href="/services/fractional-cfo">Fractional CFO</TextLink></p>
+      <Section tone="dark">
+        <Aside title="Before a fractional CTO or CFO starts" intro="You're hiring a person's judgement, so choose the person and not just the company.">
+          <Points items={["See the CV and professional background of the person proposed", "Interview them, and meet an alternative if you want one", "Speak to someone they've worked for", "Agree days per month, decision rights and notice period in writing"]} />
+        </Aside>
+      </Section>
+      <Section title="Senior help, part time">
+        <PhotoLinks
+          columns={2}
+          items={["fractional-cto", "fractional-cfo"].map((slug) => {
+            const s = getService(slug)!;
+            return { title: s.title, text: s.lead, href: `/services/${slug}`, photo: servicePhotos[slug].main };
+          })}
+        />
       </Section>
     </main>
     <FooterSection buttonLink={contactHref("leadership")} buttonLabel="Arrange a meeting" ctaHeading="Meet the people first" />

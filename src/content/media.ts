@@ -21,6 +21,20 @@ export const media = {
   /** Mirrored, so the person sits to the right of the page title. */
   logisticsHeader: { src: img("logistics-header"), stock: "AdobeStock_573632748" },
   finance: { src: img("finance"), stock: "AdobeStock_440423403" },
+  advisor: { src: img("advisor"), stock: "AdobeStock_314755092" },
+  briefing: { src: img("briefing"), stock: "AdobeStock_303642323" },
+  coffee: { src: img("coffee"), stock: "AdobeStock_260570211" },
+  columns: { src: img("columns"), stock: "AdobeStock_290607746" },
+  datacentre: { src: img("datacentre"), stock: "AdobeStock_286399132" },
+  education: { src: img("education"), stock: "AdobeStock_275251598" },
+  factory: { src: img("factory"), stock: "AdobeStock_582027890" },
+  healthcare: { src: img("healthcare"), stock: "AdobeStock_321233603" },
+  pair: { src: img("pair"), stock: "AdobeStock_244468497" },
+  paperwork: { src: img("paperwork"), stock: "AdobeStock_946013951" },
+  planning: { src: img("planning"), stock: "AdobeStock_555300648" },
+  support: { src: img("support"), stock: "AdobeStock_336131569" },
+  toronto: { src: img("toronto"), stock: "AdobeStock_537571765" },
+  workshop: { src: img("workshop"), stock: "AdobeStock_652358166" },
   // Videos that came with the original website template.
   teamVideo: { src: "/videos/Business_People.mp4", poster: img("team-poster") },
   leadVideo: { src: "/videos/Man_Looking.mp4", poster: img("lead-poster") },
@@ -34,11 +48,49 @@ export const solutionPhotos: Record<string, string> = {
   "advisory-managed-services": media.meeting.src,
 };
 
-/** Wide page headers need a photo with room for text on the left. */
-export const solutionHeaders: Record<string, string> = { ...solutionPhotos, "ai-automation": media.thinkerHeader.src };
+interface Photo { src: string; focus?: string }
+
+/** Wide headers of the solution pages. */
+export const solutionHeaders: Record<string, Photo> = {
+  "ai-automation": { src: media.thinkerHeader.src, focus: "50% 18%" },
+  "digital-engineering-cloud": { src: media.hero.src, focus: "50% 45%" },
+  "cybersecurity-resilience": { src: media.server.src, focus: "50% 24%" },
+  "advisory-managed-services": { src: media.meeting.src, focus: "50% 42%" },
+};
+
+/** `main` heads the page and its link cards, `second` appears further down. */
+export const servicePhotos: Record<string, { main: Photo; second: Photo; third: Photo }> = {
+  "ai-automation": { main: { src: media.thinker.src, focus: "42% 20%" }, second: { src: media.support.src, focus: "38% 40%" }, third: { src: media.pair.src, focus: "56% 50%" } },
+  "integration-and-professional-services": { main: { src: media.pair.src, focus: "58% 50%" }, second: { src: media.datacentre.src, focus: "70% 50%" }, third: { src: media.workshop.src, focus: "80% 50%" } },
+  development: { main: { src: media.developer.src, focus: "62% 30%" }, second: { src: media.hero.src, focus: "72% 60%" }, third: { src: media.workshop.src, focus: "20% 60%" } },
+  "cloud-infrastructure": { main: { src: media.datacentre.src, focus: "72% 50%" }, second: { src: media.server.src, focus: "78% 30%" }, third: { src: media.developer.src, focus: "62% 30%" } },
+  cybersecurity: { main: { src: media.server.src, focus: "76% 30%" }, second: { src: media.datacentre.src, focus: "72% 50%" }, third: { src: media.hero.src, focus: "60% 60%" } },
+  consultation: { main: { src: media.planning.src, focus: "82% 50%" }, second: { src: media.tower.src }, third: { src: media.briefing.src, focus: "42% 40%" } },
+  "fractional-cto": { main: { src: media.advisor.src, focus: "22% 30%" }, second: { src: media.hero.src, focus: "72% 60%" }, third: { src: media.meeting.src, focus: "82% 40%" } },
+  "fractional-cfo": { main: { src: media.paperwork.src, focus: "66% 40%" }, second: { src: media.tower.src }, third: { src: media.meeting.src, focus: "82% 40%" } },
+  "business-transformation": { main: { src: media.briefing.src, focus: "42% 40%" }, second: { src: media.planning.src, focus: "82% 50%" }, third: { src: media.workshop.src, focus: "80% 50%" } },
+  "business-process-outsourcing": { main: { src: media.support.src, focus: "44% 40%" }, second: { src: media.paperwork.src, focus: "66% 40%" }, third: { src: media.pair.src, focus: "56% 50%" } },
+};
+
+export const industryPhotos: Record<string, { main: Photo; second: Photo }> = {
+  finance: { main: { src: media.finance.src, focus: "50% 40%" }, second: { src: media.paperwork.src, focus: "66% 40%" } },
+  retail: { main: { src: media.retail.src, focus: "50% 24%" }, second: { src: media.logistics.src, focus: "34% 30%" } },
+  manufacturing: { main: { src: media.factory.src, focus: "50% 34%" }, second: { src: media.logistics.src, focus: "34% 30%" } },
+  government: { main: { src: media.columns.src, focus: "50% 60%" }, second: { src: media.support.src, focus: "38% 40%" } },
+  healthcare: { main: { src: media.healthcare.src, focus: "50% 42%" }, second: { src: media.datacentre.src, focus: "72% 50%" } },
+  education: { main: { src: media.education.src, focus: "50% 40%" }, second: { src: media.workshop.src, focus: "80% 50%" } },
+};
 
 export const workPhotos: Record<string, string> = {
   "retail-demand-forecasting": media.retail.src,
   "logistics-conversational-ai": media.logistics.src,
   "finance-omnichannel": media.finance.src,
 };
+
+export const insightPhotos: Record<string, Photo> = {
+  "before-you-start-an-ai-pilot": { src: media.planning.src, focus: "76% 50%" },
+  "how-retrieval-augmented-generation-fails": { src: media.developer.src, focus: "60% 30%" },
+  "saudi-data-questions-for-suppliers": { src: media.riyadh.src, focus: "50% 40%" },
+};
+/** Used when a new article has no photo yet. */
+export const defaultInsightPhoto: Photo = { src: media.tower.src };

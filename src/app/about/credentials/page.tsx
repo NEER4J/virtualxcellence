@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { Button, CheckList, ContentNeeded, DataTable, DefinitionGrid, LogoGrid, PageHero, Section } from "@/components/site/ui";
+import { Aside, Pair } from "@/components/site/blocks";
+import { Button, ContentNeeded, DataTable, DefinitionGrid, LogoGrid, PageHero, Section } from "@/components/site/ui";
 import { certifications, clients, company, locations, type Relationship } from "@/content/company";
 import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
@@ -30,13 +31,15 @@ const CredentialsPage = () => {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero image={media.tower.src} title="Credentials and due diligence" lead="The facts your procurement, legal and security teams will ask for, and how to get the rest.">
+        <PageHero layout="split" image={media.tower.src} title="Credentials and due diligence" lead="The facts your procurement, legal and security teams will ask for, and how to get the rest." trail={[{ label: "About", href: "/about" }]}>
           <Button href={contactHref("due-diligence")}>Request a due diligence pack</Button>
         </PageHero>
 
-        <Section title="Legal entities">
-          <DataTable head={["Entity", "Country", "Location"]} rows={entities} />
-          {size.length > 0 && <DataTable head={["Team", "Number"]} rows={size} />}
+        <Section>
+          <Aside title="Legal entities" intro="The companies you may sign a contract with." action={<Button href="/about/locations" variant="soft">See our offices</Button>}>
+            <DataTable head={["Entity", "Country", "Location"]} rows={entities} />
+            {size.length > 0 && <DataTable head={["Team", "Number"]} rows={size} />}
+          </Aside>
         </Section>
 
         <Section tone="tint" title="How we describe client relationships" intro="Logos can mean different things, so these are the terms we use.">
@@ -51,7 +54,7 @@ const CredentialsPage = () => {
             (Object.keys(relationshipTitles) as Exclude<Relationship, "unconfirmed">[]).map((r) => {
               const items = clients.filter((c) => c.relationship === r);
               return items.length ? (
-                <div className="vx-block" key={r}><h3>{relationshipTitles[r]}</h3><p /><LogoGrid items={items} /></div>
+                <div className="vx-block" key={r}><div className="vx-block__head"><h3>{relationshipTitles[r]}</h3></div><LogoGrid items={items} /></div>
               ) : null;
             })
           ) : (
@@ -75,13 +78,13 @@ const CredentialsPage = () => {
         />
 
         <Section title="What to request before you award work" intro="These are the documents we'd expect a careful buyer to ask any supplier for, including us.">
-          <div className="vx-split">
-            <CheckList items={["Corporate capability presentation", "Three recent client references", "Relevant financial and corporate documents", "Technical team profiles"]} />
-            <CheckList items={["Certifications, with numbers you can verify", "A live technical demonstration", "Sample project plan and status report", "Insurance and contract terms"]} />
-          </div>
+          <Pair
+            left={{ title: "About the company", items: ["Corporate capability presentation", "Three recent client references", "Relevant financial and corporate documents", "Insurance and contract terms"] }}
+            right={{ title: "About the work", items: ["Technical team profiles", "A live technical demonstration", "Sample project plan and status report", "Certifications, with numbers you can verify"] }}
+          />
         </Section>
 
-        <Section tone="tint" title="Sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access.">
+        <Section flush title="Sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access.">
           <DefinitionGrid
             items={[
               { title: "Secure development", text: "Code review, dependency and secret scanning, separate environments, and evidence for each release." },

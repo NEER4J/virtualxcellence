@@ -1,115 +1,67 @@
-'use client'
-
-import { useEffect, useState, useCallback } from 'react'
-import { createClient } from '@/lib/supabase/client'
-import { CareerPost } from '@/types/database.types'
-import Link from 'next/link'
-import { 
-  MapPin, 
-  Clock, 
-  Users, 
-  ArrowRight,
-  Briefcase
-} from 'lucide-react'
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowIcon } from "@/components/site/Icons";
+import { Section } from "@/components/site/ui";
+import { employmentLabels } from "@/content/careers";
+import { company } from "@/content/company";
+import { createClient } from "@/lib/supabase/client";
+import { CareerPost } from "@/types/database.types";
 
 export default function CareersSection() {
-  const [careers, setCareers] = useState<CareerPost[]>([])
-  const [loading, setLoading] = useState(true)
-
-  const supabase = createClient()
+  const [careers, setCareers] = useState<CareerPost[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const supabase = createClient();
 
   const fetchCareers = useCallback(async () => {
     try {
-      setLoading(true)
       const { data, error } = await supabase
-        .from('careers_posts')
-        .select('*')
-        .eq('is_active', true)
-        .order('is_featured', { ascending: false })
-        .order('created_at', { ascending: false })
-
-      if (error) throw error
-      setCareers(data || [])
+        .from("careers_posts")
+        .select("*")
+        .eq("is_active", true)
+        .order("is_featured", { ascending: false })
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      setCareers(data || []);
+      setStatus("ready");
     } catch (error) {
-      console.error('Error fetching careers:', error)
-    } finally {
-      setLoading(false)
+      console.error("Error fetching careers:", error);
+      setStatus("failed");
     }
-  }, [supabase])
+  }, [supabase]);
 
   useEffect(() => {
-    fetchCareers()
-  }, [fetchCareers])
-
-  const getEmploymentTypeLabel = (type: string) => {
-    const labels: { [key: string]: string } = {
-      'full-time': 'Full Time',
-      'part-time': 'Part Time',
-      'contract': 'Contract',
-      'internship': 'Internship'
-    }
-    return labels[type] || type
-  }
-
+    fetchCareers();
+  }, [fetchCareers]);
 
   return (
-    <section className="careers-section">
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Open Positions</h2>
+    <Section id="open-roles" title="Open roles">
+      {status === "loading" && <p role="status">Loading open roles…</p>}
+      {status !== "loading" && careers.length === 0 && (
+        <div className="vx-empty">
+          <h3>{status === "failed" ? "We couldn't load the open roles" : "No open roles right now"}</h3>
+          <p>{status === "failed" ? "Please refresh the page, or email us to ask what's open." : "You can still introduce yourself. Send us your CV and tell us what you'd like to work on."}</p>
+          <a className="vx-btn vx-btn--primary" href={`mailto:${company.email}?subject=Careers`}>Email us</a>
         </div>
-
-
-        {/* Careers List */}
-        <div className="careers-list">
-          {loading ? (
-            <div className="loading-state">
-              <div className="spinner"></div>
-              <p>Loading career opportunities...</p>
-            </div>
-          ) : careers.length === 0 ? (
-            <div className="empty-state">
-              <Briefcase className="w-16 h-16" style={{margin: '0 auto 20px', color: '#999'}} />
-              <h3>No positions found</h3>
-              <p>We don&apos;t have any open positions matching your criteria at the moment.</p>
-            </div>
-          ) : (
-            <div className="careers-grid">
-              {careers.map((career) => (
-                <Link key={career.id} href={`/careers/${career.slug}`} className="career-card">
-                  <div className="career-content">
-                    <h3 className="career-title">{career.title}</h3>
-                    <div className="career-meta">
-                      <div className="meta-item">
-                        <MapPin className="w-4 h-4" />
-                        <span>{career.location}</span>
-                      </div>
-                      <div className="meta-item">
-                        <Clock className="w-4 h-4" />
-                        <span>{getEmploymentTypeLabel(career.employment_type)}</span>
-                      </div>
-                      {career.department && (
-                        <div className="meta-item">
-                          <Users className="w-4 h-4" />
-                          <span>{career.department}</span>
-                        </div>
-                      )}
-                    </div>
-                    <p className="career-description">{career.description}</p>
-                  </div>
-
-                  <div className="career-footer">
-                    <span className="btn">
-                      Apply
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  )
+      )}
+      {careers.length > 0 && (
+        <ul className="vx-jobs">
+          {careers.map((job) => (
+            <li key={job.id}>
+              <Link href={`/careers/${job.slug}`}>
+                <div>
+                  <h3>{job.title}</h3>
+                  {job.description && <p>{job.description}</p>}
+                  <ul className="vx-chips">
+                    {[job.location, employmentLabels[job.employment_type] || job.employment_type, job.department].filter(Boolean).map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </div>
+                <span className="go"><ArrowIcon /></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
 }
