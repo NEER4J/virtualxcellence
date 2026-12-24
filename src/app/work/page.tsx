@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
+import { Anatomy } from "@/components/landing/Play";
 import { Band, Chapters, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
 import DemoTiles from "@/components/site/lab/DemoTiles";
-import { Aside, Points } from "@/components/site/blocks";
 import { Button, ContentNeeded, LogoGrid, TextLink } from "@/components/site/ui";
 import type { HeroSpec, Visual } from "@/content/landing/types";
 import { clips, workPhotos } from "@/content/media";
@@ -62,10 +62,8 @@ const WorkPage = () => {
         <Band id="references" title="Organizations we've worked with" intro={<>A logo means we&apos;ve worked with that organization, directly or through a partner. It isn&apos;t an endorsement. <TextLink href="/about/credentials">How we describe relationships</TextLink></>}>
           <LogoGrid />
         </Band>
-        <Band tone="ink">
-          <Aside title="What a full case study has to show" intro="We publish a detailed case study only when the client agrees and all of this is on record.">
-            <Points items={CASE_STUDY_EVIDENCE} />
-          </Aside>
+        <Band tone="ink" title="What a full case study has to show" intro="We publish a detailed case study only when the client agrees and all of this is on record.">
+          <Anatomy items={CASE_STUDY_EVIDENCE} />
         </Band>
         <Band title="Try it yourself" action={<Button href="/lab" variant="soft">Open the Innovation Lab</Button>}>
           <div className="vx-demos--flush"><DemoTiles base="/lab" /></div>

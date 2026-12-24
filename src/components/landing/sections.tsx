@@ -8,7 +8,6 @@ import { logos } from "@/content/logos";
 import type { Topic } from "@/content/topics";
 import type { Backdrop as BackSpec, FeatureSpec, HeroCard, HeroSpec } from "@/content/landing/types";
 import Backdrop from "./Backdrop";
-import Tabs from "./Tabs";
 import Visual, { Logo } from "./Visual";
 
 const Say = ({ text }: { text: string }) => {
@@ -72,25 +71,6 @@ export const Shift = ({ title, rows }: { title: string; rows: string[][] }) => (
   </Band>
 );
 
-/** wide: one large tile per row edge. stack: panels that slide over each other. tabs: list beside one picture. */
-export const Features = ({ title, intro, items, layout, back }: { title: string; intro?: ReactNode; items: FeatureSpec[]; layout: "wide" | "even" | "stack" | "tabs"; back: BackSpec }) => (
-  <Band title={title} intro={intro}>
-    {layout === "tabs" ? (
-      <Tabs items={items} back={back} />
-    ) : (
-      <ul className={`ld-feats ld-feats--${layout}`}>
-        {items.map((f) => (
-          <li key={f.title} className={layout === "stack" ? undefined : "rise"}>
-            <div><h3>{f.title}</h3><p>{f.text}</p>{f.items && <ul>{f.items.map((x) => <li key={x}>{x}</li>)}</ul>}</div>
-            <Visual v={f.visual} />
-          </li>
-        ))}
-      </ul>
-    )}
-    <p className="ld-sample">Pictures of screens are illustrations with sample data.</p>
-  </Band>
-);
-
 export const Big = ({ label, text, more, visual }: { label?: string; text: string; more?: string; visual?: FeatureSpec["visual"] }) => (
   <Band tone="ink">
     <div className={`ld-big${visual ? " has-visual" : ""}`}>
@@ -108,14 +88,6 @@ export const StepsOn = ({ title, intro, items, back }: { title: string; intro?: 
       <header><h2>{title}</h2>{intro && <p>{intro}</p>}</header>
       <ol>{items.map((s, i) => <li key={s.title} className="rise"><i>{i + 1}</i><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
     </div>
-  </section>
-);
-
-/** Large photo or video with a text card on top of it. */
-export const Scene = ({ back, side = "right", children }: { back: BackSpec; side?: "left" | "right"; children: ReactNode }) => (
-  <section className={`vx ld-scene ld-scene--${side}`}>
-    <Backdrop back={back} />
-    <div className="rise">{children}</div>
   </section>
 );
 
@@ -154,16 +126,6 @@ export const Enquire = ({ title, text, topic, back }: { title: string; text?: st
 );
 
 export const EnquireButton = ({ children = "Discuss your project", variant = "primary" }: { children?: ReactNode; variant?: "primary" | "inverse" | "soft" | "glass" }) => <Button href="#enquire" variant={variant}>{children}</Button>;
-
-/** Two lists on a photo: a light card and a dark one. */
-export const TwoLists = ({ back, left, right }: { back: BackSpec; left: { title: string; items: string[] }; right: { title: string; items: string[]; note?: string } }) => (
-  <section className="vx ld-two">
-    <Backdrop back={back} />
-    {[left, right].map((c, n) => (
-      <div key={c.title} className="rise"><h2>{c.title}</h2><ul>{c.items.map((i) => <li key={i}>{i}</li>)}</ul>{n === 1 && right.note && <p>{right.note}</p>}</div>
-    ))}
-  </section>
-);
 
 export interface Chapter { big?: string; note?: string; title: string; text: string; href: string; button: string; links?: { title: string; href: string }[]; back: BackSpec; visual: FeatureSpec["visual"] }
 

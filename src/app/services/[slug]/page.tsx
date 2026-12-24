@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 import FooterSection from "@/components/Home/FooterSection";
-import { Band, Big, Enquire, EnquireButton, Features, LandingHero, LogoStrip, Scene, Shift, StepsOn, ToolStrip } from "@/components/landing/sections";
+import { Band, Enquire, EnquireButton, LandingHero, LogoStrip, StepsOn, ToolStrip } from "@/components/landing/sections";
+import { Collage, ShiftShow, Showcase, StripSteps, TrackSteps } from "@/components/landing/showcase";
+import Try from "@/components/landing/try/Try";
 import { Aside, Faq, PhotoLinks, type PhotoLink } from "@/components/site/blocks";
 import { Button, DefinitionGrid, TextLink } from "@/components/site/ui";
+import { servicePlans } from "@/content/landing/plans";
 import { serviceLandings } from "@/content/landing/services";
 import type { SectionKey } from "@/content/landing/types";
 import { servicePhotos, solutionHeaders } from "@/content/media";
@@ -43,22 +46,26 @@ export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   const l = s && serviceLandings[s.slug];
   if (!s || !l) notFound();
+  const plan = servicePlans[s.slug];
   const path = `/services/${s.slug}`;
   const parent = solutionForService(path);
   const problems = s.problems?.items || parent?.situations || [];
 
   const sections: Record<SectionKey, ReactNode> = {
     logos: <LogoStrip />,
-    shift: <Shift title={l.shiftTitle} rows={problems.map((p, i) => [p.replace(/\.$/, ""), l.answers[i]])} />,
-    features: <Features title={l.offerTitle} layout={l.layout} back={l.offerBack} items={s.offers.map((o, i) => ({ ...o, visual: l.visuals[i] }))} />,
-    results: <Big label={s.results.title} text={s.results.text} more={s.results.more} visual={l.resultVisual} />,
-    steps: <StepsOn title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} back={l.stepsBack} />,
+    shift: <ShiftShow title={l.shiftTitle} look={plan.shift || "rows"} app={s.title} rows={problems.map((p, i) => [p.replace(/\.$/, ""), l.answers[i]])} />,
+    features: <Showcase id={`services/${s.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={s.offers.map((o, i) => ({ ...o, visual: l.visuals[i] }))} />,
+    results: <Try id={s.slug} />,
+    steps: plan.steps === "strips" ? <StripSteps title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} photos={plan.photos} /> : plan.steps === "track" ? <TrackSteps title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} /> : <StepsOn title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} back={l.stepsBack} />,
     approach: (
-      <Scene back={l.sceneBack} side={l.sceneSide}>
+      <Collage photos={plan.pics} note={plan.note} flip={plan.flip}>
         <h2>How we work with you</h2>
         {s.approach.map((p) => <p key={p}>{p}</p>)}
-        <article style={{ marginTop: 28, paddingTop: 28, borderTop: "1px solid var(--vx-line)" }}><h3>Where it is used</h3><p>{s.usedFor}</p></article>
-      </Scene>
+        <h3>{s.results.title}</h3>
+        <p>{s.results.text} {s.results.more}</p>
+        <h3>Where it is used</h3>
+        <p>{s.usedFor}</p>
+      </Collage>
     ),
     tools: <ToolStrip names={s.tools.flatMap((t) => t.items)} />,
     faq: <Band><Aside title="Common questions" action={<EnquireButton variant="soft">Ask something else</EnquireButton>}><Faq items={s.faq} /></Aside></Band>,

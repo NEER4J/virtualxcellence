@@ -9,15 +9,10 @@ export interface ServiceLanding {
   /** One reply per problem in services.ts, in the same order. */
   answers: string[];
   offerTitle: string;
-  layout: "wide" | "even" | "stack" | "tabs";
   /** One picture per offer in services.ts, in the same order. */
   visuals: Visual[];
-  offerBack: Backdrop;
-  resultVisual?: Visual;
   stepsTitle: string;
   stepsBack: Backdrop;
-  sceneBack: Backdrop;
-  sceneSide?: "left" | "right";
   enquireBack: Backdrop;
 }
 
@@ -38,7 +33,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["logos", "shift", "features", "extra", "steps", "results", "approach", "tools", "faq"],
     shiftTitle: "Where the hours go, and where they could go",
     answers: ["One question, one answer, with the source attached", "Fields are read and checked, and only the odd ones reach a person", "A pilot on your own cases, with a pass mark agreed first", "Models run on your premises or in a private cloud you choose"],
-    offerTitle: "Five ways to put it to work", layout: "stack", offerBack: b(media.support.src),
+    offerTitle: "Five ways to put it to work",
     visuals: [
       { k: "chat", m: ["?Where is my delivery?", "It left Hamilton at 07:40 and should arrive before noon.", "?Can I change the address?", "Yes. I'm passing you to Sam, who can do that now."], s: "Handed over with the full conversation" },
       { k: "flow", r: ["Invoice arrives by email", "Supplier, date and total read", "Matched to the purchase order", "!Bank details changed: ask a person", "Posted and filed"] },
@@ -46,9 +41,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "doc", t: "Draft: monthly service report", f: [["Tickets closed", "1,204"], ["Main cause", "Password resets"], ["Suggested fix", "Self-service reset"]] },
       { k: "compare", c: ["Rule", "Model", "Leave it"], r: [["Invoices", "", "✓", ""], ["Approvals", "✓", "", ""], ["Complaints", "", "", "✓"]], hi: 1 },
     ],
-    resultVisual: { k: "bars", t: "Example baseline", r: [["Minutes per case", 100, "12"], ["Errors per 100", 62, "7"], ["After the pilot", 30, "Measured again"]] },
     stepsTitle: "How a project runs", stepsBack: b(media.hero.src, "50% 60%"),
-    sceneBack: b(media.thinkerHeader.src, "70% 20%"), sceneSide: "left", enquireBack: b(media.dusk.src),
+    enquireBack: b(media.dusk.src),
   },
   "integration-and-professional-services": {
     hero: {
@@ -65,7 +59,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["shift", "features", "tools", "steps", "results", "logos", "approach", "faq"],
     shiftTitle: "From copy and paste to connected",
     answers: ["One shared record that every tool reads and updates", "Data moves by itself and is checked on the way", "A common layer between them, so each can be swapped later", "Specialists for the build, and a guide for the team that runs it", "An interface around the old system, without replacing it"],
-    offerTitle: "Platforms we connect", layout: "even", offerBack: b(media.pair.src),
+    offerTitle: "Platforms we connect",
     visuals: [
       { k: "hub", c: "Zoho", n: ["QuickBooks", "Shopify", "Slack", "Google Analytics", "Stripe"] },
       { k: "code", t: "assistant.config", l: ["model: chosen per task", "+ read: orders, products", "+ write: draft replies", "- write: refunds", "log: every call"] },
@@ -73,9 +67,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "layers", r: ["Your application", "Gemma 2, tuned", "Your own servers"] },
       { k: "rows", t: "One gateway, several models", r: [["Meta AI", "Drafting", "On"], ["Command R+", "Search", "On"], ["BLOOM", "Translation", "Testing"]] },
     ],
-    resultVisual: { k: "bars", t: "Example: manual checks each week", r: [["Before", 100, "140"], ["First connection", 45, "63"], ["All connections", 12, "17"]] },
     stepsTitle: "How we connect them", stepsBack: { ...clips.serverRoom, focus: "50% 40%" },
-    sceneBack: b(media.workshop.src, "30% 60%"), enquireBack: b(media.pair.src, "50% 46%"),
+    enquireBack: b(media.pair.src, "50% 46%"),
   },
   development: {
     hero: {
@@ -92,7 +85,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["shift", "features", "results", "steps", "logos", "approach", "tools", "faq"],
     shiftTitle: "What changes when the software fits",
     answers: ["Replaced in stages, while the business keeps running", "Designed with the people who will use it every day", "One set of data, shared through APIs", "Automated tests and releases that keep upkeep predictable", "A team that builds it, documents it and hands it over"],
-    offerTitle: "Built for the job in front of you", layout: "wide", offerBack: b(media.hero.src),
+    offerTitle: "Built for the job in front of you",
     visuals: [
       { k: "phone", t: "Today's jobs", r: ["09:00 Oakville", "11:30 Milton", "14:00 Burlington"], b: "Start route" },
       { k: "code", t: "release.yml", l: ["$ deploy --region ca-central", "+ 214 tests passed", "+ two servers added", "+ live in 3 min"] },
@@ -100,9 +93,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "board", c: [["Request", ["Leave", "Laptop"]], ["Approve", ["!Travel"]], ["Done", ["Badge", "Desk"]]] },
       { k: "rows", t: "Sensors", r: [["Cold room 2", "3.8 °C", "Normal"], ["Cold room 5", "7.1 °C", "!Check"], ["Loading bay", "14 °C", "Normal"]] },
     ],
-    resultVisual: { k: "cols", t: "Example: support requests after each release", r: [["R1", 92], ["R2", 74], ["R3", 58], ["R4", 39], ["R5", 26]], hi: 4 },
     stepsTitle: "Something to test every few weeks", stepsBack: { ...clips.code },
-    sceneBack: b(media.workshop.src, "30% 60%"), sceneSide: "left", enquireBack: b(media.hero.src, "50% 60%"),
+    enquireBack: b(media.hero.src, "50% 60%"),
   },
   "cloud-infrastructure": {
     hero: {
@@ -119,7 +111,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["logos", "features", "shift", "steps", "results", "tools", "approach", "faq"],
     shiftTitle: "What gets lighter",
     answers: ["Platforms your team can change in days", "Room to grow, and a second site ready if the first fails", "Controls mapped to the rules, with evidence kept up to date", "Clean data and modern services that AI projects can use"],
-    offerTitle: "From first assessment to steady running", layout: "tabs", offerBack: b(media.dawn.src),
+    offerTitle: "From first assessment to steady running",
     visuals: [
       { k: "gantt", t: "Migration plan", c: ["Wave 1", "Wave 2", "Wave 3"], r: [["Web, mail", 0, 1], ["CRM and files", 0, 2], ["Stock", 1, 1], ["ERP", 2, 1]] },
       { k: "compare", c: ["On site", "Private", "Public"], r: [["Payroll", "✓", "", ""], ["Web shop", "", "", "✓"], ["Analytics", "", "✓", ""], ["Archive", "", "", "✓"]], hi: 2 },
@@ -127,9 +119,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "matrix", c: ["Read", "Change", "Delete"], r: [["Support", [1, 0, 0]], ["Engineer", [1, 1, 0]], ["Owner", [1, 1, 1]]] },
       { k: "feed", r: [["02:10", "Nightly backup finished"], ["02:41", "!Disk on db-2 at 85%"], ["02:44", "Space added, no downtime"], ["08:00", "Note sent to your team"]] },
     ],
-    resultVisual: { k: "line", t: "Example: monthly hosting cost", a: [88, 86, 90, 84], b: [84, 62, 51, 48], l: ["Actual", "Plan"] },
     stepsTitle: "How a migration runs", stepsBack: b(media.datacentre.src, "60% 50%"),
-    sceneBack: { ...clips.serverRoom, focus: "50% 40%" }, enquireBack: b(media.dawn.src, "50% 70%"),
+    enquireBack: b(media.dawn.src, "50% 70%"),
   },
   cybersecurity: {
     hero: {
@@ -146,7 +137,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["shift", "steps", "features", "results", "logos", "approach", "tools", "faq"],
     shiftTitle: "The risk, and what we put in its way",
     answers: ["Training, mail filtering and backups you have actually restored", "Settings checked continuously, with an owner for each alert", "Access that matches the job and ends when the job does", "A gap list ranked by business impact, with evidence for your assessor", "One view of open risks, their age and who is fixing them"],
-    offerTitle: "Protection that covers the whole picture", layout: "wide", offerBack: b(media.soc.src),
+    offerTitle: "Protection that covers the whole picture",
     visuals: [
       { k: "feed", r: [["01:58", "412 events collected"], ["02:14", "!Unusual login flagged"], ["02:15", "Session closed by rule"], ["02:20", "Your contact called"], ["09:00", "Report sent"]] },
       { k: "gauge", v: 64, n: "64%", t: "Controls with current evidence" },
@@ -154,9 +145,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "matrix", c: ["CRM", "ERP", "Code"], r: [["Sales", [1, 0, 0]], ["Finance", [1, 1, 0]], ["Engineer", [0, 0, 1]], ["Leaver", [0, 0, 0]]] },
       { k: "flow", r: ["Contain the machine", "Trace the cause", "!Decide who to notify", "Restore and test"] },
     ],
-    resultVisual: { k: "cols", t: "Example: high-risk findings still open", r: [["Jan", 90], ["Feb", 82], ["Mar", 55], ["Apr", 38], ["May", 20]], hi: 4 },
     stepsTitle: "How we close the gaps", stepsBack: b(media.soc.src, "50% 30%"),
-    sceneBack: b(media.server.src, "50% 30%"), enquireBack: b(media.soc.src, "50% 30%"),
+    enquireBack: b(media.soc.src, "50% 30%"),
   },
   consultation: {
     hero: {
@@ -173,7 +163,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["features", "shift", "results", "steps", "approach", "logos", "tools", "faq"],
     shiftTitle: "From open question to clear answer",
     answers: ["One page with priorities, owners and dates", "Why it failed, and a test the next one must pass", "A short list of what is ready to use, and what isn't", "Each project tied to a goal your board already tracks", "An exit plan, with costs, before you sign again"],
-    offerTitle: "Bring us the hard one", layout: "tabs", offerBack: b(media.planning.src, "76% 50%"),
+    offerTitle: "Bring us the hard one",
     visuals: [
       { k: "gantt", t: "Roadmap", c: ["Q1", "Q2", "Q3", "Q4"], r: [["Fix the basics", 0, 1], ["Customer portal", 1, 2], ["Automate billing", 2, 2]] },
       { k: "compare", c: ["Vendor A", "Vendor B", "Build"], r: [["Fit", "80%", "92%", "100%"], ["3-year cost", "$$", "$$", "$$$"], ["Exit", "Hard", "Easy", "Easy"]], hi: 1 },
@@ -181,9 +171,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "hub", c: "Shared API", n: ["SAP", "Salesforce", "Power BI", "Shopify"] },
       { k: "rows", t: "Ready for your business?", r: [["AI document reading", "", "Yes"], ["IoT tracking", "", "Pilot"], ["Blockchain", "", "!No case"]] },
     ],
-    resultVisual: { k: "doc", t: "Recommendation, page 1", f: [["Choose", "Upgrade"], ["Cost", "Within budget"], ["Decide by", "31 March"]] },
     stepsTitle: "How the advice takes shape", stepsBack: { ...clips.boardroom },
-    sceneBack: b(media.planning.src, "50% 50%"), sceneSide: "left", enquireBack: b(media.briefing.src, "50% 40%"),
+    enquireBack: b(media.briefing.src, "50% 40%"),
   },
   "fractional-cto": {
     hero: {
@@ -200,7 +189,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["shift", "approach", "features", "results", "steps", "logos", "tools", "faq"],
     shiftTitle: "What changes with a CTO in the room",
     answers: ["One person at the table who owns technology decisions", "Every project tied to a business goal, or stopped", "Architecture planned for next year's volume", "Contracts and choices reviewed before they lock you in", "A named owner for security, reporting to leadership"],
-    offerTitle: "What your CTO takes on", layout: "even", offerBack: b(media.hero.src),
+    offerTitle: "What your CTO takes on",
     visuals: [
       { k: "gantt", t: "Technology roadmap", c: ["Q1", "Q2", "Q3", "Q4"], r: [["Stabilize the platform", 0, 2], ["Launch mobile", 1, 2], ["Enter a new market", 2, 2]] },
       { k: "board", c: [["Next", ["Search", "Billing"]], ["Now", ["!Sign-up"]], ["Shipped", ["Login", "Alerts"]]] },
@@ -208,9 +197,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "rows", t: "Risk register", r: [["Backups untested", "", "!This month"], ["Shared passwords", "", "Fixed"], ["Data retention", "", "Drafted"]] },
       { k: "feed", r: [["Mon", "One-to-ones with the team"], ["Tue", "Architecture review"], ["Thu", "!Interview: engineering lead"], ["Fri", "Update to the board"]] },
     ],
-    resultVisual: { k: "rows", t: "Example board update", r: [["Roadmap", "", "On track"], ["Platform cost", "", "Down"], ["Hiring", "", "!Needs a decision"]] },
     stepsTitle: "Your first months together", stepsBack: { ...clips.boardroom },
-    sceneBack: b(media.overlook.src, "50% 40%"), sceneSide: "left", enquireBack: b(media.meeting.src, "50% 40%"),
+    enquireBack: b(media.meeting.src, "50% 40%"),
   },
   "fractional-cfo": {
     hero: {
@@ -227,7 +215,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["shift", "features", "extra", "results", "approach", "steps", "logos", "tools", "faq"],
     shiftTitle: "From guessing to planning",
     answers: ["A rolling forecast you update every month", "A weekly cash view, with time to act on it", "A data room and model that stand up to questions", "Local advisers coordinated by one person", "A budget and scenarios behind every growth decision"],
-    offerTitle: "What your CFO takes on", layout: "wide", offerBack: b(media.tower.src),
+    offerTitle: "What your CFO takes on",
     visuals: [
       { k: "cols", t: "Revenue against plan", r: [["Q1", 48], ["Q2", 56], ["Q3", 72], ["Q4", 80], ["Next", 90]], hi: 2, from: 3 },
       { k: "bars", t: "Days to get paid", r: [["In January", 100, "58"], ["In June", 62, "36"]] },
@@ -235,9 +223,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "rows", t: "Filing calendar", r: [["Sales tax", "31 Jan", "Filed"], ["Payroll", "15 Feb", "Ready"], ["Audit file", "1 Mar", "!Two gaps"]] },
       { k: "compare", c: ["Partner", "Open", "Buy"], r: [["Cost", "Low", "Mid", "High"], ["Speed", "Fast", "Slow", "Fast"], ["Control", "Low", "High", "High"]], hi: 0 },
     ],
-    resultVisual: { k: "gauge", v: 72, n: "7.2 mo", t: "Example: cash runway, updated weekly" },
     stepsTitle: "What the first months look like", stepsBack: b(media.tower.src, "50% 40%"),
-    sceneBack: b(media.overlook.src, "50% 40%"), sceneSide: "left", enquireBack: b(media.meeting.src, "50% 40%"),
+    enquireBack: b(media.meeting.src, "50% 40%"),
   },
   "business-transformation": {
     hero: {
@@ -254,7 +241,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["logos", "features", "shift", "results", "steps", "approach", "tools", "faq"],
     shiftTitle: "What moves, and how",
     answers: ["Fewer steps first, then automation", "One set of data that everyone trusts", "Technology projects that start from a daily task", "Each change tied to a figure you already track", "The people affected help design it, and train the rest"],
-    offerTitle: "Five levers, pulled in the right order", layout: "stack", offerBack: b(media.briefing.src),
+    offerTitle: "Five levers, pulled in the right order",
     visuals: [
       { k: "flow", r: ["Request comes in", "Checked against the rules", "!Manager decides the exception", "Customer told the same day"] },
       { k: "cols", t: "Orders by region", r: [["East", 72], ["West", 54], ["North", 38], ["South", 88]], hi: 3 },
@@ -262,9 +249,8 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "rows", t: "Ready for launch?", r: [["Finance team", "42 of 42", "Trained"], ["Stores", "118 of 160", "!This week"], ["Support", "20 of 20", "Trained"]] },
       { k: "bars", t: "Pages printed each month", r: [["Last year", 100, "61,000"], ["Now", 27, "16,500"]] },
     ],
-    resultVisual: { k: "line", t: "Example: days to launch a product", a: [90, 88, 84, 70], b: [70, 58, 46, 38], l: ["So far", "Target"] },
     stepsTitle: "How the change rolls out", stepsBack: b(media.briefing.src, "50% 40%"),
-    sceneBack: b(media.coffee.src, "50% 24%"), enquireBack: b(media.summit.src, "50% 46%"),
+    enquireBack: b(media.summit.src, "50% 46%"),
   },
   "business-process-outsourcing": {
     hero: {
@@ -281,7 +267,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
     order: ["shift", "features", "steps", "results", "logos", "approach", "tools", "faq"],
     shiftTitle: "What you hand over, and what you get back",
     answers: ["A trained team, without a hiring round", "People added for peaks and released afterwards", "Agreed response times, reported every month", "Routine steps automated, people kept for judgement", "Access rules and audit rights agreed before handover"],
-    offerTitle: "Teams for the work behind your business", layout: "even", offerBack: b(media.support.src),
+    offerTitle: "Teams for the work behind your business",
     visuals: [
       { k: "chat", m: ["?My parcel arrived damaged.", "I'm sorry about that. A replacement leaves today.", "?Do I need to send the old one back?", "No, a photo is enough."], s: "Closed in one conversation" },
       { k: "doc", t: "Timesheet, week 22", f: [["Employee", "R. Mehta"], ["Hours", "38.5"], ["Overtime", "None"]] },
@@ -289,8 +275,7 @@ export const serviceLandings: Record<string, ServiceLanding> = {
       { k: "flow", r: ["Password reset: automatic", "Printer: guide sent", "!VPN fault: second line", "Fixed, article updated"] },
       { k: "rows", t: "Sorted by the AI agent", r: [["Order status", "61%", "Answered"], ["Returns", "22%", "Answered"], ["Complaints", "17%", "!To a person"]] },
     ],
-    resultVisual: { k: "cols", t: "Example: average reply time, minutes", r: [["Jan", 88], ["Feb", 71], ["Mar", 49], ["Apr", 32], ["May", 28]], hi: 4 },
     stepsTitle: "How the handover works", stepsBack: b(media.support.src, "50% 40%"),
-    sceneBack: b(media.pair.src, "50% 46%"), enquireBack: b(media.callcentre.src, "50% 24%"),
+    enquireBack: b(media.callcentre.src, "50% 24%"),
   },
 };

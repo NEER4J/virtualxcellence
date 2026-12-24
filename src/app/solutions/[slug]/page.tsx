@@ -3,9 +3,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
 import AskDemo from "@/components/landing/AskDemo";
-import { Band, Enquire, EnquireButton, Features, LandingHero, LogoStrip, Shift, TwoLists } from "@/components/landing/sections";
+import { Band, Enquire, EnquireButton, LandingHero, LogoStrip } from "@/components/landing/sections";
+import { Board, Pack, ShiftShow, Showcase } from "@/components/landing/showcase";
+import Try from "@/components/landing/try/Try";
 import { Duo, PhotoLinks } from "@/components/site/blocks";
 import { Button, TextLink } from "@/components/site/ui";
+import { solutionPlans } from "@/content/landing/plans";
+import { solutionBoards } from "@/content/landing/screens";
 import { solutionLandings } from "@/content/landing/solutions";
 import { media, servicePhotos } from "@/content/media";
 import { getSolution } from "@/content/solutions";
@@ -32,7 +36,8 @@ export default async function SolutionPage({ params }: Props) {
   const l = s && solutionLandings[s.slug];
   if (!s || !l) notFound();
   const count = s.services.length;
-  const offer = <Features title={l.offerTitle} layout={l.layout} back={l.offerBack} items={s.capabilities.map((c, i) => ({ ...c, visual: l.visuals[i] }))} />;
+  const plan = solutionPlans[s.slug], board = solutionBoards[s.slug];
+  const offer = <Showcase id={`solutions/${s.slug}`} title={l.offerTitle} layout={plan.show} photos={plan.stage} items={s.capabilities.map((c, i) => ({ ...c, visual: l.visuals[i] }))} />;
 
   return (
     <div className="body-wrapper">
@@ -43,7 +48,7 @@ export default async function SolutionPage({ params }: Props) {
         </LandingHero>
         <LogoStrip />
         {l.offerFirst && offer}
-        <Shift title={l.shiftTitle} rows={s.situations.map((x, i) => [x.replace(/\.$/, ""), l.answers[i]])} />
+        <ShiftShow title={l.shiftTitle} look={plan.shift || "rows"} app={s.short} rows={s.situations.map((x, i) => [x.replace(/\.$/, ""), l.answers[i]])} />
         {!l.offerFirst && offer}
 
         {s.slug === "ai-automation" && (
@@ -57,7 +62,9 @@ export default async function SolutionPage({ params }: Props) {
           </div>
         )}
 
-        <TwoLists back={l.keepBack} left={{ title: "What you receive", items: s.deliverables }} right={{ title: "How results are measured", items: s.measures, note: "We agree the starting figures with you before work begins." }} />
+        {s.slug !== "ai-automation" && <Try id={s.slug} />}
+        <Pack items={s.deliverables} docs={board.docs} />
+        <Board items={board.scores} />
 
         <Band title={count > 1 ? "Choose a starting point" : undefined}>
           {count > 1 ? (

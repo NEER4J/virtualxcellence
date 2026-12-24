@@ -51,3 +51,9 @@ export interface HeroSpec {
 export interface FeatureSpec { title: string; text: string; visual: Visual; items?: string[] }
 
 export type SectionKey = "logos" | "shift" | "features" | "results" | "steps" | "approach" | "tools" | "faq" | "extra";
+
+/** Extra detail for the large screens. Figures are sample data; "!" marks a highlighted note. */
+export interface ScreenSpec { stats: [string, string, string?][]; main: Visual; side: Visual; toast?: string }
+export interface ScreenFeature { title: string; text: string; items?: string[]; screen: ScreenSpec }
+/** One tile of a results board. */
+export interface ScoreSpec { label: string; before: number; after: number; prefix?: string; suffix?: string }

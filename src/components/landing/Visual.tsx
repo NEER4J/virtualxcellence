@@ -1,4 +1,5 @@
 import { logos } from "@/content/logos";
+import InView from "./InView";
 import type { Visual as Spec } from "@/content/landing/types";
 
 const Pill = ({ s }: { s: string }) => <i className={s[0] === "!" ? "pill is-hot" : "pill"}>{s.replace(/^!/, "")}</i>;
@@ -51,7 +52,7 @@ const body = (v: Spec) => {
     case "flow": return <ol className="v-flow">{v.r.map((x) => <li key={x} className={x[0] === "!" ? "is-hot" : undefined}>{x.replace(/^!/, "")}</li>)}</ol>;
     case "gantt": return <><Head t={v.t} /><div className="v-gantt" style={{ "--n": v.c.length } as React.CSSProperties}><p>{v.c.map((c) => <span key={c}>{c}</span>)}</p><ul>{v.r.map(([a, s, l], i) => <li key={a}><b className={i % 3 === 0 ? "is-ink" : undefined} style={{ gridColumn: `${s + 1} / span ${l}` }}>{a}</b></li>)}</ul></div></>;
     case "board": return <div className="v-board">{v.c.map(([t, items]) => <div key={t}><p>{t}</p>{items.map((x) => <span key={x} className={x[0] === "!" ? "is-hot" : undefined}>{x.replace(/^!/, "")}</span>)}</div>)}</div>;
-    case "code": return <div className="v-code"><p>{v.t}</p><pre>{v.l.map((x) => <span key={x} className={x[0] === "+" ? "is-ok" : x[0] === "-" ? "is-bad" : undefined}>{x}{"\n"}</span>)}</pre></div>;
+    case "code": return <div className="v-code"><p>{v.t}</p><pre>{v.l.map((x) => <span key={x} className={x[0] === "+" ? "is-ok" : x[0] === "-" ? "is-bad" : undefined}>{x}</span>)}</pre></div>;
     case "gauge": return <div className="v-gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62a50 50 0 0 1 100 0" /><path className="is-on" pathLength={100} strokeDasharray={`${v.v} 100`} d="M10 62a50 50 0 0 1 100 0" /></svg><strong>{v.n}</strong><p>{v.t}</p></div>;
     case "layers": return <ol className="v-layers">{v.r.map((x) => <li key={x}>{x}</li>)}</ol>;
     case "compare": return <table className="v-compare"><thead><tr><td />{v.c.map((c, i) => <th key={c} className={i === v.hi ? "is-hi" : undefined}>{c}</th>)}</tr></thead><tbody>{v.r.map(([a, ...rest]) => <tr key={a}><th>{a}</th>{rest.map((x, i) => <td key={i} className={i === v.hi ? "is-hi" : undefined}>{x}</td>)}</tr>)}</tbody></table>;
@@ -65,7 +66,7 @@ const body = (v: Spec) => {
 
 /** Decorative picture of an interface. The text beside it carries the meaning, so screen readers skip it. */
 const Visual = ({ v, bare }: { v: Spec; bare?: boolean }) => (
-  <div className={`viz viz--${v.k}${bare ? " is-bare" : ""}`} aria-hidden="true">{body(v)}</div>
+  <InView className={`viz viz--${v.k}${bare ? " is-bare" : ""}`} hidden>{body(v)}</InView>
 );
 
 export default Visual;

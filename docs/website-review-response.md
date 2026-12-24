@@ -53,6 +53,10 @@ In development, a yellow "Content needed" note marks each missing fact. Visitors
 - Set the real date of the last legal review in each policy page (`updated="…"` in `src/app/privacy-policy`, `terms-conditions`, `terms-of-sale` and `refund-policy`). The pages used to show today's date every day.
 - Replace the stock photos and videos. Every file is listed in `src/content/media.ts`, with its Adobe Stock id. The two videos came with the original website template, so check that licence. Eight more clips and the newer photos are free Adobe Stock licences.
 - Pictures of screens on the landing pages are illustrations with sample data, and the pages say so. Their content is in `src/content/landing`.
+- The results boards on the four solution pages use example figures, labelled as examples. Replace them once real pilots can be quoted (`src/content/landing/screens.ts`).
+- Each service, solution and industry page has a small working tool (`src/components/landing/try/specs.ts`). The calculators use plain arithmetic on the visitor's own numbers; the simulations play a scripted example. Nothing is sent or stored. Check that the assumptions printed under each result match how the company would estimate.
+- The office clock on the Locations page shows nine to five in each city as a guide, not confirmed opening hours.
+- Which layout and photos each page uses is set in `src/content/landing/plans.ts`. Photos behind panels (`stage`) must not contain faces, because the panel would cover them.
 
 ## Review's 90-day plan
 

@@ -1,6 +1,6 @@
 import FooterSection from "@/components/Home/FooterSection";
-import { Enquire, EnquireButton, LandingHero, Scene, TwoLists } from "@/components/landing/sections";
-import { Aside, Points } from "@/components/site/blocks";
+import { Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
+import { Collage, StripSteps, TrackSteps } from "@/components/landing/showcase";
 import { Button, ContentNeeded, DefinitionGrid, Flow, LogoGrid, Section, TextLink } from "@/components/site/ui";
 import type { HeroSpec } from "@/content/landing/types";
 import { clients, gcc } from "@/content/company";
@@ -75,17 +75,32 @@ export const GccPage = () => (
         />
       </Section>
 
-      <TwoLists
-        back={{ src: media.gulfLead.src, focus: "50% 24%" }}
-        left={{ title: "Where this supports Vision 2030 goals", items: ["Digital public services that are available in Arabic and easy to use", "Local teams who can run and extend the system after handover", "Industrial operations with less unplanned downtime", "Paper-based processes moved to auditable digital ones"] }}
-        right={{ title: "How we keep it measurable", items: ["Each project tied to an outcome you already report on", "Starting figures recorded before work begins", "Progress reported in Arabic and English"] }}
+      <StripSteps
+        plain
+        title="Where this supports Vision 2030 goals"
+        items={[
+          { title: "Public services", text: "Digital public services that are available in Arabic and easy to use." },
+          { title: "Local teams", text: "Local teams who can run and extend the system after handover." },
+          { title: "Industry", text: "Industrial operations with less unplanned downtime." },
+          { title: "Paperless records", text: "Paper-based processes moved to auditable digital ones." },
+        ]}
+        photos={[{ src: media.gulfLead.src, focus: "60% 24%" }, { src: media.workshop.src, focus: "78% 50%" }, { src: media.factory.src, focus: "40% 34%" }, { src: media.paperwork.src, focus: "64% 36%" }]}
       />
 
-      <Scene back={{ src: media.server.src, focus: "50% 30%" }} side="left">
+      <TrackSteps
+        title="How we keep it measurable"
+        items={[
+          { title: "Agree the outcome", text: "Each project is tied to an outcome you already report on." },
+          { title: "Record the start", text: "Starting figures are recorded before work begins." },
+          { title: "Report both ways", text: "Progress is reported in Arabic and English." },
+        ]}
+      />
+
+      <Collage flip photos={[{ src: media.server.src, focus: "76% 30%" }, { src: media.riyadh.src, focus: "50% 40%" }, { src: media.datacentre.src, focus: "70% 50%" }]} note="Start with a pilot that uses non-sensitive data.">
         <h2>Government, defence and critical systems</h2>
         <p>We don&apos;t expect to start with a critical system. A contained, non-sensitive pilot lets you check our people, security practice and delivery first.</p>
         <Button href="/about/credentials" variant="soft">What to agree first</Button>
-      </Scene>
+      </Collage>
 
       <ContentNeeded title="Saudi & GCC facts" items={["Riyadh presence shown on LinkedIn: address, registered entity or authorized partner", "Named country manager or regional director", "In-country support hours and SLAs", "At least one named Saudi case study", "Native Arabic review of /ar/saudi-arabia-gcc before launch"]} />
       <Enquire title="Planning a project in the region?" topic="gcc" back={{ src: media.riyadhNight.src, focus: "50% 50%" }} />
@@ -101,9 +116,17 @@ export const GccPageArabic = () => (
         <Button href={contactHref("gcc")}>ناقش مشروعك معنا</Button>
         <a className="vx-btn vx-btn--glass" href="/saudi-arabia-gcc" lang="en" hrefLang="en">Read in English</a>
       </LandingHero>
-      <Section>
-        <Aside title="مجالات عملنا"><Points items={["الذكاء الاصطناعي والأتمتة الذكية", "الهندسة الرقمية والحوسبة السحابية", "الأمن السيبراني واستمرارية الأعمال", "الاستشارات التقنية والخدمات المُدارة"]} /></Aside>
-      </Section>
+      <StripSteps
+        plain
+        title="مجالات عملنا"
+        items={[
+          { title: "الذكاء الاصطناعي والأتمتة الذكية", text: "مساعدون رقميون وتوقعات متصلة ببياناتك، وبموافقة موظفيك." },
+          { title: "الهندسة الرقمية والحوسبة السحابية", text: "تحديث التطبيقات وتطوير البرمجيات والبنية السحابية." },
+          { title: "الأمن السيبراني واستمرارية الأعمال", text: "تقييم المخاطر والضوابط وخطط الاستجابة والتعافي." },
+          { title: "الاستشارات التقنية والخدمات المُدارة", text: "قيادة تقنية ومالية بدوام جزئي، واستشارات، وتشغيل مستمر." },
+        ]}
+        photos={[{ src: media.support.src, focus: "46% 36%" }, { src: media.hero.src, focus: "72% 60%" }, { src: media.server.src, focus: "76% 30%" }, { src: media.meeting.src, focus: "82% 40%" }]}
+      />
       <Section flush title="جهات عملنا معها في المنطقة"><div className="vx-logos--regional"><LogoGrid items={regional} /></div></Section>
       <Section tone="tint" title="ما نتفق عليه معك قبل بدء العمل" intro="تختلف المتطلبات حسب القطاع ونوع البيانات، لذلك نوثق كل بند كتابيًا، بما في ذلك ما لا نستطيع تلبيته.">
         <DefinitionGrid
@@ -133,11 +156,11 @@ export const GccPageArabic = () => (
           caption="مخطط مرجعي. يعتمد التصميم النهائي على تصنيف بياناتك وخيار الاستضافة."
         />
       </Section>
-      <Scene back={{ src: media.gulfLead.src, focus: "50% 24%" }}>
+      <Collage photos={[{ src: media.gulfLead.src, focus: "60% 24%" }, { src: media.riyadh.src, focus: "50% 40%" }, { src: media.datacentre.src, focus: "70% 50%" }]}>
         <h2>ابدأ بمشروع تجريبي صغير</h2>
         <p>مشروع محدود لا يستخدم بيانات حساسة يتيح لك تقييم فريقنا وممارساتنا الأمنية وأسلوب التنفيذ أولًا.</p>
         <Button href={contactHref("gcc")}>ناقش مشروعك معنا</Button>
-      </Scene>
+      </Collage>
     </main>
     <div dir="ltr" lang="en"><FooterSection buttonLink={contactHref("gcc")} ctaHeading="Planning a project in the region?" /></div>
   </div>

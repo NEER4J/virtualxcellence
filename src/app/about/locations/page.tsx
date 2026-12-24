@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { PhotoLinks } from "@/components/site/blocks";
-import { Band, Big, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
+import { OfficeHours } from "@/components/landing/Play";
+import { Band, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
 import LocationList from "@/components/site/LocationList";
 import { locations } from "@/content/company";
 import type { HeroSpec } from "@/content/landing/types";
@@ -27,10 +28,9 @@ const LocationsPage = () => (
         <EnquireButton>Arrange a visit</EnquireButton>
       </LandingHero>
       <Band id="offices" title="Our offices"><LocationList /></Band>
-      <Big
-        text="The company began in India in 2005 and expanded to Canada in 2009."
-        more="Today Mississauga is our headquarters and Delhi NCR is our delivery centre."
-      />
+      <Band tone="ink" title="Our working day, side by side" intro="The company began in India in 2005 and expanded to Canada in 2009, so a question can move between two teams and two time zones.">
+        <OfficeHours offices={[{ city: "Mississauga", zone: "America/Toronto", offset: 0 }, { city: "Calgary", zone: "America/Edmonton", offset: -120 }, { city: "Delhi NCR", zone: "Asia/Kolkata", offset: 630 }]} />
+      </Band>
       <Band>
         <PhotoLinks
           columns={2}

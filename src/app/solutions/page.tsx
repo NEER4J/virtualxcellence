@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { Chapters, Enquire, EnquireButton, LogoStrip } from "@/components/landing/sections";
+import { Finder } from "@/components/landing/Play";
+import { Band, Chapters, Enquire, EnquireButton, LogoStrip } from "@/components/landing/sections";
 import { Trail } from "@/components/site/ui";
 import { solutionLandings } from "@/content/landing/solutions";
 import { clips, media } from "@/content/media";
@@ -19,6 +20,10 @@ const backs = [
   { ...clips.serverRoom, focus: "50% 30%" },
   { ...clips.boardroom },
 ];
+/** Two everyday problems per solution, mixed so the list doesn't read as four groups. */
+const asks = [0, 1].flatMap((n) => solutions.map((s, to) => ({ text: s.situations[n].replace(/\.$/, ""), to })));
+const answers = solutions.map((s, i) => ({ title: s.title, href: `/solutions/${s.slug}`, step: s.firstStep.title, text: s.firstStep.text, photo: { src: [media.support, media.developer, media.server, media.advisor][i].src, focus: ["46% 30%", "62% 30%", "76% 30%", "22% 30%"][i] }, links: s.services.slice(0, 3).map(({ title, href }) => ({ title, href })) }));
+
 const [ai, engineering, security, advisory] = solutions.map((s) => `/solutions/${s.slug}`);
 
 const SolutionsPage = () => (
@@ -36,6 +41,7 @@ const SolutionsPage = () => (
       <Chapters
         items={solutions.map((s, i) => ({ title: s.title, text: s.summary, href: `/solutions/${s.slug}`, button: "See how it works", links: s.services.map(({ title, href }) => ({ title, href })), back: backs[i], visual: solutionLandings[s.slug].visuals[[1, 4, 4, 0][i]] }))}
       />
+      <Band title="Which of these sounds like you?" intro="Pick one. We'll show you where to start."><Finder asks={asks} answers={answers} /></Band>
       <LogoStrip />
       <Enquire title="Not sure where you fit?" text="Describe the problem in your own words. We'll tell you which team would take it on, or whether you need us at all." topic="project" back={{ src: media.dawn.src, focus: "50% 70%" }} />
     </main>

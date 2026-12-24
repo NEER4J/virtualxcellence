@@ -32,6 +32,7 @@ import "@/scss/landing.scss";
 import "@/scss/pages.scss";
 import "@/scss/landing-pages.scss";
 import "@/scss/visuals.scss";
+import "@/scss/showcase.scss";
 import AnimationProvider from "@/providers/AnimationProvider";
 import { AuthProvider } from "@/contexts/AuthContext";
 import type { Metadata } from "next";

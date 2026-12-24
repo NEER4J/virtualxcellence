@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { Band, Enquire, EnquireButton, LandingHero, StepsOn } from "@/components/landing/sections";
+import { Band, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
+import { StripSteps } from "@/components/landing/showcase";
 import { PhotoLinks, Statement } from "@/components/site/blocks";
 import { CheckList, ContentNeeded, Section } from "@/components/site/ui";
 import { leaders } from "@/content/company";
@@ -51,10 +52,10 @@ const LeadershipPage = () => (
         <Statement label="Leadership profiles" text="We're preparing profiles for this page." more="Until they're published, ask us who runs the company and who would lead your work." />
       )}
       <ContentNeeded title="Leadership profiles" items={["Founder and each executive: name, title, short biography", "Professional photograph (not stock)", "LinkedIn profile link", "Credentials, especially for the people offered as fractional CTO and CFO"]} />
-      <StepsOn
+      <StripSteps
         title="Before a fractional CTO or CFO starts"
         intro="You're hiring a person's judgement, so choose the person and not just the company."
-        back={{ src: media.overlook.src, focus: "50% 40%" }}
+        photos={[{ src: media.paperwork.src, focus: "64% 36%" }, { src: media.meeting.src, focus: "82% 40%" }, { src: media.support.src, focus: "46% 36%" }, { src: media.briefing.src, focus: "42% 40%" }]}
         items={[
           { title: "Read the CV", text: "See the professional background of the person proposed." },
           { title: "Interview them", text: "Meet an alternative too, if you want one." },

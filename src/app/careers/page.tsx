@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import CareersSection from "@/components/Careers/CareersSection";
 import FooterSection from "@/components/Home/FooterSection";
-import { Features, LandingHero, Scene } from "@/components/landing/sections";
+import { LandingHero } from "@/components/landing/sections";
+import { Collage, Showcase } from "@/components/landing/showcase";
 import { Button } from "@/components/site/ui";
 import { solutionLandings } from "@/content/landing/solutions";
 import type { HeroSpec } from "@/content/landing/types";
@@ -33,12 +34,12 @@ const CareersPage = () => (
         <Button href="#open-roles">See open roles</Button>
       </LandingHero>
       <div className="ld-openroles"><CareersSection /></div>
-      <Features title="What you could be working on" layout="even" back={{ src: media.hero.src }} items={solutions.map((s, i) => ({ title: s.title, text: s.summary, visual: solutionLandings[s.slug].visuals[[1, 4, 4, 0][i]] }))} />
-      <Scene back={{ src: media.workshop.src, focus: "30% 60%" }}>
+      <Showcase id="careers" title="What you could be working on" layout="rail" photos={[{ src: media.dusk.src }, { src: media.toronto.src, focus: "60% 60%" }]} items={solutions.map((s, i) => ({ title: s.title, text: s.summary, visual: solutionLandings[s.slug].visuals[[1, 4, 4, 0][i]] }))} />
+      <Collage photos={[{ src: media.workshop.src, focus: "78% 50%" }, { src: media.developer.src, focus: "62% 30%" }, { src: media.pair.src, focus: "58% 46%" }]} note="You always know who decides.">
         <h2>How we work</h2>
         <p>One accountable lead on every engagement. A baseline before we start. Security from the first release. Straight answers, including to each other.</p>
         <Button href="/about" variant="soft">More about us</Button>
-      </Scene>
+      </Collage>
     </main>
     <FooterSection ctaHeading="Not looking for a job?" ctaText="If you have a project instead, tell us what you're trying to fix and we'll say whether we can help." />
   </div>

@@ -4,13 +4,10 @@ import type { Backdrop, HeroSpec, Visual } from "./types";
 export interface IndustryLanding {
   hero: HeroSpec;
   /** An example of one ordinary case, told in four steps. */
-  story: { title: string; intro: string; steps: { title: string; text: string }[]; back: Backdrop };
+  story: { title: string; intro: string; steps: { title: string; text: string }[] };
   offerTitle: string;
-  layout: "wide" | "even" | "stack" | "tabs";
   /** One picture per offer in industries.ts, in the same order. */
   visuals: Visual[];
-  offerBack: Backdrop;
-  aimsBack: Backdrop;
   enquireTitle: string;
   enquireBack: Backdrop;
 }
@@ -30,13 +27,13 @@ export const industryLandings: Record<string, IndustryLanding> = {
         { tone: "soft", label: "One part at a time", say: "The core keeps running| while we modernize." },
       ],
     },
-    story: { title: "One suspicious payment, start to finish", intro: "An example of how the parts work together.", back: b(media.payment.src, "50% 50%"), steps: [
+    story: { title: "One suspicious payment, start to finish", intro: "An example of how the parts work together.", steps: [
       { title: "The card is tapped", text: "Amount, place and device are compared with the customer's usual pattern." },
       { title: "The model scores it", text: "A low score clears at once. This one is unusual." },
       { title: "The customer confirms", text: "The app asks a simple yes or no before any money moves." },
       { title: "The record is kept", text: "The reason, the answer and the time are stored for audit." },
     ] },
-    offerTitle: "Built for regulated work", layout: "wide", offerBack: b(media.payment.src),
+    offerTitle: "Built for regulated work",
     visuals: [
       { k: "phone", t: "Accounts", r: ["Everyday  $3,204", "Savings  $18,900", "Card  -$412"], b: "Send money" },
       { k: "flow", r: ["Card checked", "Payment routed", "Settled", "Receipt sent"] },
@@ -44,7 +41,7 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { k: "cols", t: "Products by age group", r: [["18", 34], ["30", 62], ["45", 80], ["60", 48]], hi: 2 },
       { k: "layers", r: ["Mobile and web", "Open APIs", "Core banking"] },
     ],
-    aimsBack: b(media.tower.src), enquireTitle: "Which service would you improve first?", enquireBack: b(media.finance.src, "50% 46%"),
+    enquireTitle: "Which service would you improve first?", enquireBack: b(media.finance.src, "50% 46%"),
   },
   retail: {
     hero: {
@@ -58,13 +55,13 @@ export const industryLandings: Record<string, IndustryLanding> = {
         { tone: "soft", label: "Cost savings, company-reported", big: "35%", href: "/work#case-studies" },
       ],
     },
-    story: { title: "One coat, from forecast to front door", intro: "An example of how the parts work together.", back: { ...clips.warehouse, focus: "50% 30%" }, steps: [
+    story: { title: "One coat, from forecast to front door", intro: "An example of how the parts work together.", steps: [
       { title: "Demand is forecast", text: "Last year's sales, the weather and the promotion plan point to a busy weekend." },
       { title: "Stock moves early", text: "Calgary is short, so forty coats leave the warehouse on Tuesday." },
       { title: "A customer orders online", text: "The site shows the nearest store with her size in stock." },
       { title: "She returns it in store", text: "The stock count, refund and history update together." },
     ] },
-    offerTitle: "What we build for retailers", layout: "even", offerBack: b(media.retail.src),
+    offerTitle: "What we build for retailers",
     visuals: [
       { k: "phone", t: "Autumn coats", r: ["Wool coat  $189", "Rain shell  $120", "Parka  $240"], b: "Add to bag" },
       { k: "hub", c: "One stock count", n: ["Shopify", "WooCommerce", "SAP", "Stripe"] },
@@ -72,7 +69,7 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { k: "line", t: "Page load, seconds", a: [82, 70, 52, 40, 28, 22], l: ["Mobile shop"] },
       { k: "gauge", v: 12, n: "12", t: "Fraud risk out of 100: approved" },
     ],
-    aimsBack: b(media.payment.src, "50% 50%"), enquireTitle: "Where does stock let you down?", enquireBack: b(media.retail.src, "50% 22%"),
+    enquireTitle: "Where does stock let you down?", enquireBack: b(media.retail.src, "50% 22%"),
   },
   manufacturing: {
     hero: {
@@ -86,13 +83,13 @@ export const industryLandings: Record<string, IndustryLanding> = {
         { tone: "soft", label: "First, we check", say: "Is there enough| failure history?" },
       ],
     },
-    story: { title: "One bearing, caught a week early", intro: "An example of how the parts work together.", back: b(media.factory.src, "50% 34%"), steps: [
+    story: { title: "One bearing, caught a week early", intro: "An example of how the parts work together.", steps: [
       { title: "The sensor notices", text: "Temperature on press 4 rises a little each shift." },
       { title: "The model compares", text: "The pattern matches earlier bearing failures." },
       { title: "The planner decides", text: "Friday has a two-hour gap, so the repair goes there." },
       { title: "The part is waiting", text: "Stock is checked and the bearing is ordered the same day." },
     ] },
-    offerTitle: "From the machine to the plan", layout: "tabs", offerBack: { ...clips.robots, focus: "50% 40%" },
+    offerTitle: "From the machine to the plan",
     visuals: [
       { k: "rows", t: "Line 2", r: [["Robot arm", "61 °C", "Normal"], ["Press 4", "78 °C", "!Rising"], ["Oven", "204 °C", "Normal"]] },
       { k: "line", t: "Press 4, vibration", a: [30, 32, 31, 38, 47], b: [47, 60, 78], l: ["Measured", "Expected"] },
@@ -100,7 +97,7 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { k: "feed", r: [["Mon", "Steel leaves the supplier"], ["Wed", "!Port delay, two days"], ["Wed", "Second supplier booked"], ["Fri", "Line stays on plan"]] },
       { k: "gantt", t: "This week", c: ["Mon", "Tue", "Wed", "Thu", "Fri"], r: [["Order 88", 0, 2], ["Order 91", 1, 3], ["Service", 4, 1]] },
     ],
-    aimsBack: b(media.factory.src, "50% 34%"), enquireTitle: "Which machine worries you most?", enquireBack: b(media.factory.src, "50% 34%"),
+    enquireTitle: "Which machine worries you most?", enquireBack: b(media.factory.src, "50% 34%"),
   },
   government: {
     hero: {
@@ -114,13 +111,13 @@ export const industryLandings: Record<string, IndustryLanding> = {
         { tone: "white", label: "First step", say: "A small pilot| with non-sensitive data." },
       ],
     },
-    story: { title: "One permit, without the queue", intro: "An example of how the parts work together.", back: b(media.support.src, "50% 40%"), steps: [
+    story: { title: "One permit, without the queue", intro: "An example of how the parts work together.", steps: [
       { title: "Applied for on a phone", text: "Details the department already holds are filled in." },
       { title: "Documents are read", text: "Names and dates are checked. One scan is unclear." },
       { title: "An officer looks", text: "Only the unclear case reaches a desk." },
       { title: "The answer arrives", text: "The applicant sees the decision and the reason for it." },
     ] },
-    offerTitle: "Where we can help", layout: "wide", offerBack: b(media.columns.src),
+    offerTitle: "Where we can help",
     visuals: [
       { k: "phone", t: "My services", r: ["Renew a permit", "Book an appointment", "Check a status"], b: "Continue" },
       { k: "doc", t: "Application 3307", f: [["Name", "A. Rahman"], ["Date", "12 May"], ["Signature", "Unclear"]] },
@@ -129,7 +126,7 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { k: "layers", r: ["Public website", "Protected services", "In-country hosting"] },
       { k: "rows", t: "Handover", r: [["Run the service", "", "Trained"], ["Fix a fault", "", "Trained"], ["Add a form", "", "!Next week"]] },
     ],
-    aimsBack: b(media.columns.src, "50% 60%"), enquireTitle: "Which service gets the most complaints?", enquireBack: b(media.columns.src, "50% 60%"),
+    enquireTitle: "Which service gets the most complaints?", enquireBack: b(media.columns.src, "50% 60%"),
   },
   healthcare: {
     hero: {
@@ -143,13 +140,13 @@ export const industryLandings: Record<string, IndustryLanding> = {
         { tone: "dark", label: "Connected to your EHR", say: "Through interfaces| your vendor supports." },
       ],
     },
-    story: { title: "One follow-up visit, without the waiting room", intro: "An example of how the parts work together.", back: { ...clips.clinic, focus: "50% 30%" }, steps: [
+    story: { title: "One follow-up visit, without the waiting room", intro: "An example of how the parts work together.", steps: [
       { title: "The patient books", text: "They choose a time on their phone and pick a video visit." },
       { title: "The record is ready", text: "Notes and lab results open together for the clinician." },
       { title: "They talk", text: "The visit is secure, and the clinician writes the plan." },
       { title: "The plan is followed", text: "The prescription, reminder and bill go out without re-typing." },
     ] },
-    offerTitle: "Systems that support care", layout: "stack", offerBack: { ...clips.clinic },
+    offerTitle: "Systems that support care",
     visuals: [
       { k: "rows", t: "For review by a clinician", r: [["Scan 2204", "", "!Look first"], ["Scan 2205", "", "Routine"], ["Scan 2206", "", "Routine"]] },
       { k: "phone", t: "My care", r: ["Tuesday, 10:20", "Repeat prescription", "Lab results"], b: "Join video visit" },
@@ -157,7 +154,7 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { k: "chat", m: ["Good morning. How is the knee?", "?Better. I can use the stairs.", "Good. Let's lower the dose."], s: "Video visit, 10:20" },
       { k: "feed", r: [["10:18", "Dr. Osei opened the record"], ["10:41", "Prescription added"], ["11:02", "!Access from billing refused"]] },
     ],
-    aimsBack: { ...clips.clinic, focus: "50% 30%" }, enquireTitle: "Where does paperwork slow care down?", enquireBack: b(media.healthcare.src, "50% 44%"),
+    enquireTitle: "Where does paperwork slow care down?", enquireBack: b(media.healthcare.src, "50% 44%"),
   },
   education: {
     hero: {
@@ -171,13 +168,13 @@ export const industryLandings: Record<string, IndustryLanding> = {
         { tone: "soft", label: "Student data", say: "Seen only| by those who teach them." },
       ],
     },
-    story: { title: "One missed lesson, caught up by Friday", intro: "An example of how the parts work together.", back: b(media.education.src, "50% 40%"), steps: [
+    story: { title: "One missed lesson, caught up by Friday", intro: "An example of how the parts work together.", steps: [
       { title: "A student is absent", text: "The lesson, slides and recording are in their course page." },
       { title: "The teacher sees it", text: "A short list shows who missed what." },
       { title: "Help is offered", text: "The student gets a five-minute recap and a practice quiz." },
       { title: "Records stay right", text: "Attendance and marks update once, everywhere." },
     ] },
-    offerTitle: "For the classroom and the office", layout: "even", offerBack: b(media.education.src),
+    offerTitle: "For the classroom and the office",
     visuals: [
       { k: "phone", t: "My courses", r: ["Biology, 82%", "Algebra, 64%", "History, new"], b: "Continue lesson" },
       { k: "rows", t: "Enrolment", r: [["Forms", "412", "Read"], ["Fees", "398", "Matched"], ["Missing", "14", "!Contact"]] },
@@ -185,6 +182,6 @@ export const industryLandings: Record<string, IndustryLanding> = {
       { k: "cols", t: "Class results", r: [["D", 18], ["C", 46], ["B", 82], ["A", 54]], hi: 2 },
       { k: "board", c: [["Draft", ["Unit 7"]], ["Review", ["!Unit 6"]], ["Live", ["Unit 4", "Unit 5"]]] },
     ],
-    aimsBack: b(media.education.src, "50% 40%"), enquireTitle: "What would help your teachers most?", enquireBack: { ...clips.classroom, focus: "50% 30%" },
+    enquireTitle: "What would help your teachers most?", enquireBack: { ...clips.classroom, focus: "50% 30%" },
   },
 };

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { Enquire, EnquireButton, Features, LandingHero } from "@/components/landing/sections";
-import { Aside, Pair } from "@/components/site/blocks";
+import { Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
+import { RequestPack } from "@/components/landing/Play";
+import { Showcase } from "@/components/landing/showcase";
+import { Aside } from "@/components/site/blocks";
 import { Button, ContentNeeded, DataTable, DefinitionGrid, LogoGrid, Section } from "@/components/site/ui";
 import { certifications, clients, company, locations, type Relationship } from "@/content/company";
 import type { FeatureSpec } from "@/content/landing/types";
@@ -101,14 +103,17 @@ const CredentialsPage = () => {
           ]}
         />
 
-        <Section title="What to request before you award work" intro="These are the documents we'd expect a careful buyer to ask any supplier for, including us.">
-          <Pair
-            left={{ title: "About the company", items: ["Corporate capability presentation", "Three recent client references", "Relevant financial and corporate documents", "Insurance and contract terms"] }}
-            right={{ title: "About the work", items: ["Technical team profiles", "A live technical demonstration", "Sample project plan and status report", "Certifications, with numbers you can verify"] }}
+        <Section title="What to request before you award work" intro="These are the documents we'd expect a careful buyer to ask any supplier for, including us. Tick what you need and send it.">
+          <RequestPack
+            email={company.email}
+            groups={[
+              { title: "About the company", items: ["Corporate capability presentation", "Three recent client references", "Relevant financial and corporate documents", "Insurance and contract terms"] },
+              { title: "About the work", items: ["Technical team profiles", "A live technical demonstration", "Sample project plan and status report", "Certifications, with numbers you can verify"] },
+            ]}
           />
         </Section>
 
-        <Features title="Working in sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access." layout="tabs" back={{ src: media.server.src, focus: "76% 30%" }} items={safeguards} />
+        <Showcase id="credentials" title="Working in sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access." layout="explorer" photos={[{ src: media.datacentre.src, focus: "70% 50%" }]} items={safeguards} />
         <Enquire title="Tell us what your process needs" text="Send your supplier questionnaire or RFP requirements and we'll reply with what we can provide and any gaps." topic="due-diligence" back={{ src: media.columns.src, focus: "50% 60%" }} />
       </main>
       <FooterSection cta={false} />

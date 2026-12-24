@@ -42,3 +42,35 @@
 .is-dark .v-feed, .is-glass .v-feed { time { color: inherit; opacity: .7; } li::after { background: rgba(255, 255, 255, .25) !important; } }
 .viz--phone { display: grid; place-items: center; padding: 0; background: none; box-shadow: none; } .v-phone { display: grid; align-content: start; gap: .6em; width: 15em; min-height: 22em; padding: 1.8em 1.1em 1.2em; border: .45em solid var(--vx-ink); border-radius: 2.4em; background: #fff; box-shadow: 0 1.8em 3.4em -1.4em rgba(16, 16, 17, .45); p { padding-bottom: .5em; font-size: 1.2em; } span { padding: .85em 1em; border-radius: .8em; background: #f1f1ef; } b { margin-top: auto; padding: .85em; border-radius: 99px; background: var(--vx-ink); color: #fff; text-align: center; } }
 .is-bare .v-phone { min-height: 0; }
+
+/* Movement: every picture draws itself once when it comes into view (see InView.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  .viz {
+    --e: cubic-bezier(.2, .8, .2, 1);
+    :is(.v-rows, .v-feed, .v-flow, .v-layers, .v-bars, .v-cols, .v-chat, .v-gantt ul, .v-doc dl, .v-board > div) > * { animation: vz-in .55s var(--e) both; }
+    @for $i from 1 through 9 { :is(.v-rows, .v-feed, .v-flow, .v-layers, .v-bars, .v-cols, .v-gantt ul, .v-doc dl) > :nth-child(#{$i}) { animation-delay: #{$i * .11}s; } .v-chat > :nth-child(#{$i}) { animation-delay: #{$i * .5 - .35}s; } .v-hub > span:nth-of-type(#{$i}) { animation-delay: #{$i * .1 + .2}s; } .v-code pre span:nth-child(#{$i}) { animation-delay: #{$i * .28}s; } }
+    .v-rows .pill, .v-flow .is-hot, .v-feed .is-hot { animation: vz-pop .5s .8s var(--e) both; } .v-flow .is-hot { animation-delay: .7s; }
+    .v-bars b { transform-origin: left; animation: vz-wide 1.1s .25s var(--e) both; } .v-bars li:last-child b { animation-delay: .6s; }
+    .v-cols b { transform-origin: bottom; animation: vz-tall .9s var(--e) both; } @for $i from 1 through 8 { .v-cols li:nth-child(#{$i}) b { animation-delay: #{$i * .09 + .1}s; } }
+    .v-gantt b { animation: vz-reveal .9s var(--e) both; } @for $i from 1 through 5 { .v-gantt li:nth-child(#{$i}) b { animation-delay: #{$i * .22}s; } }
+    &.viz--line svg { animation: vz-reveal 1.7s .15s cubic-bezier(.5, 0, .2, 1) both; }
+    .v-hub { > span { animation: vz-spot .5s var(--e) both; } line { animation: vz-dash 1.6s linear 3; } strong { animation: vz-spot .6s var(--e) both; } }
+    .v-gauge path.is-on, .viz--gauge path.is-on, &.viz--gauge path.is-on { animation: vz-sweep 1.3s .1s var(--e) both; }
+    .v-code pre span { display: block; animation: vz-in .3s both; }
+    .v-doc dl > div { background: linear-gradient(#fde8e9, #fde8e9) left / 100% 100% no-repeat; animation: vz-mark .7s var(--e) both !important; }
+    .v-matrix .is-on, .v-week .is-on { animation: vz-pop .45s var(--e) both; } @for $i from 1 through 5 { .v-matrix tr:nth-child(#{$i}) .is-on, .v-week p:nth-child(#{$i}) .is-on { animation-delay: #{$i * .14}s; } }
+    .v-compare .is-hi { animation: vz-fade .7s .35s both; } .v-phone > * { animation: vz-in .5s var(--e) both; } @for $i from 1 through 5 { .v-phone > :nth-child(#{$i}) { animation-delay: #{$i * .1}s; } }
+  }
+  [data-wait] .viz *, .viz[data-wait] * { animation: none !important; }
+}
+.v-layers li { translate: 0 0; }
+@keyframes vz-in { from { opacity: 0; translate: 0 12px; } }
+@keyframes vz-fade { from { opacity: 0; } }
+@keyframes vz-pop { 0% { scale: .5; opacity: 0; } 70% { scale: 1.12; } }
+@keyframes vz-spot { from { opacity: 0; scale: .4; } }
+@keyframes vz-wide { from { scale: 0 1; } }
+@keyframes vz-tall { from { scale: 1 0; } }
+@keyframes vz-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes vz-dash { to { stroke-dashoffset: -36; } }
+@keyframes vz-sweep { from { stroke-dasharray: 0 100; } }
+@keyframes vz-mark { from { background-size: 0 100%; opacity: .3; } }

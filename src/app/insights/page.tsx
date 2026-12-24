@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { PhotoLinks } from "@/components/site/blocks";
 import Backdrop from "@/components/landing/Backdrop";
-import { Band, Big, Enquire, Scene } from "@/components/landing/sections";
+import { Band, Big, Enquire } from "@/components/landing/sections";
+import { Collage } from "@/components/landing/showcase";
 import { Button, Trail } from "@/components/site/ui";
 import { insights, kindLabels, type Insight } from "@/content/insights";
 import { defaultInsightPhoto, insightPhotos, media } from "@/content/media";
@@ -39,11 +40,11 @@ const InsightsPage = () => {
         <Band title="Everything we've written">
           <PhotoLinks items={insights.map((x) => ({ title: x.title, text: x.summary, tag: kindLabels[x.kind], href: `/insights/${x.slug}`, photo: photoOf(x) }))} />
         </Band>
-        <Scene back={{ src: media.support.src, focus: "50% 40%" }} side="left">
+        <Collage flip photos={[{ src: media.support.src, focus: "46% 36%" }, { src: media.developer.src, focus: "62% 30%" }, { src: media.pair.src, focus: "58% 46%" }]} note="Three demos that run in your browser.">
           <h2>Rather see it than read it?</h2>
           <p>The Innovation Lab has a knowledge search, an invoice agent and a before-and-after calculator you can use now.</p>
           <Button href="/lab" variant="soft">Open the Innovation Lab</Button>
-        </Scene>
+        </Collage>
         <Enquire title="Have a question we should answer?" text="Tell us what you're trying to decide." topic="project" back={{ src: media.dawn.src, focus: "50% 70%" }} />
       </main>
       <FooterSection cta={false} />

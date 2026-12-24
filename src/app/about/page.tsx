@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { PhotoLinks } from "@/components/site/blocks";
-import { Band, Enquire, Features, LandingHero, LogoStrip, Scene } from "@/components/landing/sections";
+import { Band, Enquire, LandingHero, LogoStrip } from "@/components/landing/sections";
+import { Collage, Showcase, StripSteps } from "@/components/landing/showcase";
 import { Button, ContentNeeded } from "@/components/site/ui";
 import { company, history, locations, yearsInBusiness } from "@/content/company";
 import type { FeatureSpec, HeroSpec } from "@/content/landing/types";
-import { media } from "@/content/media";
+import { clips, media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -42,17 +43,19 @@ const AboutPage = () => (
         <Button href="/about/credentials" variant="glass">Check our credentials</Button>
       </LandingHero>
       <LogoStrip />
-      <Band tone="ink" title="Our history" intro={`Founded in ${company.foundedIn}, headquartered in Canada, and in business for ${yearsInBusiness()} years.`}>
-        <ol className="vx-history">
-          {history.map((h) => <li key={h.period} className="rise"><strong>{h.period}</strong><p>{h.text}</p></li>)}
-        </ol>
-      </Band>
-      <Features title="Six rules we hold ourselves to" layout="wide" back={{ src: media.workshop.src }} items={principles} />
-      <Scene back={{ video: media.teamVideo.src, src: media.teamVideo.poster, focus: "50% 30%" }} side="left">
+      <StripSteps
+        plain
+        title="Our history"
+        intro={`Founded in ${company.foundedIn}, headquartered in Canada, and in business for ${yearsInBusiness()} years.`}
+        items={history.map((h) => ({ title: h.period, text: h.text }))}
+        photos={[{ src: clips.code.src, focus: "55% 40%" }, { src: media.toronto.src, focus: "64% 60%" }, { src: media.advisor.src, focus: "22% 30%" }, { src: media.datacentre.src, focus: "70% 50%" }, { src: media.briefing.src, focus: "42% 40%" }]}
+      />
+      <Showcase id="about" title="Six rules we hold ourselves to" layout="mosaic" photos={[{ src: media.hero.src, focus: "72% 60%" }, { src: media.tower.src, focus: "60% 50%" }]} items={principles} />
+      <Collage photos={[{ src: media.toronto.src, focus: "64% 60%" }, { src: media.coffee.src, focus: "56% 24%" }, { src: media.pair.src, focus: "58% 46%" }]} note="Four offices, two countries, one team.">
         <h2>Two countries, one team</h2>
         <p>We&apos;re headquartered in Mississauga, with offices in Calgary and Ahmic Harbour and a delivery centre in Delhi NCR.</p>
         <Button href="/about/locations" variant="soft">See our offices</Button>
-      </Scene>
+      </Collage>
       <Band>
         <PhotoLinks
           columns={2}
