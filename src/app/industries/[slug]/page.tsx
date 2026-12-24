@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
-import { Aside, Bento, Duo, Faq, Pair, PhotoLinks, Points, Statement, Tools } from "@/components/site/blocks";
-import { Button, PageHero, Section, TextLink } from "@/components/site/ui";
+import { Band, Enquire, EnquireButton, Features, LandingHero, LogoStrip, Scene, StepsOn, ToolStrip, TwoLists } from "@/components/landing/sections";
+import { Aside, Faq, PhotoLinks, Points, Statement } from "@/components/site/blocks";
+import { Button, TextLink } from "@/components/site/ui";
 import { getIndustry, industries } from "@/content/industries";
+import { industryLandings } from "@/content/landing/industries";
 import { industryPhotos, media } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { engagements } from "@/content/work";
@@ -20,31 +22,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function IndustryPage({ params }: Props) {
   const i = getIndustry((await params).slug);
-  if (!i) notFound();
-  const photos = industryPhotos[i.slug];
+  const l = i && industryLandings[i.slug];
+  if (!i || !l) notFound();
   const proof = engagements.find((e) => e.industryHref === `/industries/${i.slug}`);
 
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero image={photos.main.src} focus={photos.main.focus} title={i.title} lead={i.lead} trail={[{ label: "Industries", href: "/industries" }]}>
-          <Button href={contactHref("project")}>Discuss your project</Button>
-        </PageHero>
-
+        <LandingHero hero={l.hero} trail={[{ label: "Industries", href: "/industries" }, { label: i.title, href: `/industries/${i.slug}` }]}>
+          <EnquireButton />
+          <Button href="/work" variant="glass">Explore our work</Button>
+        </LandingHero>
         <Statement text={i.overview[0]} more={i.overview[1]} />
-
-        <Section flush>
-          {i.aims ? (
-            <Pair left={{ title: "Common challenges", items: i.challenges }} right={{ title: "What clients aim for", items: i.aims }} />
-          ) : (
-            <Aside title="Common challenges"><Points items={i.challenges} /></Aside>
-          )}
-        </Section>
-
-        <Section flush title="Where we can help"><Bento items={i.offers} photo={i.offers.length === 5 ? photos.second : undefined} /></Section>
+        <StepsOn title={l.story.title} intro={l.story.intro} items={l.story.steps} back={l.story.back} />
+        <Features title={l.offerTitle} layout={l.layout} back={l.offerBack} items={i.offers.map((o, n) => ({ ...o, visual: l.visuals[n] }))} />
 
         {proof && (
-          <Section tone="dark">
+          <Band tone="ink">
             <div className="vx-proof">
               <div>{proof.reported ? <><strong>{proof.reported.value}</strong><p>{proof.reported.label}</p></> : <p>From our work</p>}</div>
               <div>
@@ -53,32 +47,30 @@ export default async function IndustryPage({ params }: Props) {
                 <Button href={`${contactHref("references")}&ref=${proof.slug}`} variant="inverse">Ask about this project</Button>
               </div>
             </div>
-          </Section>
+          </Band>
         )}
-
-        {i.slug === "government" && (
-          <Section flush>
-            <Duo photo={{ src: media.server.src, focus: "76% 30%" }}>
+        {i.aims ? (
+          <TwoLists back={l.aimsBack} left={{ title: "Common challenges", items: i.challenges }} right={{ title: "What clients aim for", items: i.aims }} />
+        ) : (
+          <>
+            <Band tone="ink"><Aside title="What makes it hard"><Points items={i.challenges} /></Aside></Band>
+            <Scene back={{ src: media.server.src, focus: "50% 30%" }} side="left">
               <h2>Working with sensitive systems</h2>
               <p>Start with a contained pilot that uses non-sensitive data. It lets you check our people and security practice before anything critical is involved.</p>
               <p><TextLink href="/about/credentials">What to agree for sensitive environments</TextLink></p>
               <p><TextLink href="/saudi-arabia-gcc">Government work in Saudi Arabia and the GCC</TextLink></p>
-            </Duo>
-          </Section>
+            </Scene>
+          </>
         )}
-
-        {i.tools && <Section flush={!proof} title="Tools and frameworks"><Tools items={i.tools} /></Section>}
-        {i.faq && (
-          <Section flush>
-            <Aside title="Common questions" action={<Button href={contactHref("project")} variant="soft">Ask something else</Button>}><Faq items={i.faq} /></Aside>
-          </Section>
-        )}
-
-        <Section flush title="Other industries">
+        <LogoStrip />
+        {i.tools && <ToolStrip names={i.tools.flatMap((t) => t.items)} />}
+        {i.faq && <Band><Aside title="Common questions" action={<EnquireButton variant="soft">Ask something else</EnquireButton>}><Faq items={i.faq} /></Aside></Band>}
+        <Enquire title={l.enquireTitle} topic="project" back={l.enquireBack} />
+        <Band title="Other industries">
           <PhotoLinks columns={5} items={industries.filter((x) => x !== i).map((x) => ({ title: x.title, href: `/industries/${x.slug}`, photo: industryPhotos[x.slug].main }))} />
-        </Section>
+        </Band>
       </main>
-      <FooterSection buttonLink={contactHref("project")} />
+      <FooterSection cta={false} buttonLink={contactHref("project")} />
     </div>
   );
 }

@@ -51,7 +51,8 @@ In development, a yellow "Content needed" note marks each missing fact. Visitors
 
 - Titles and descriptions saved in the admin SEO panel override the ones in code. Update or delete old rows, especially `/` and `/about`.
 - Set the real date of the last legal review in each policy page (`updated="…"` in `src/app/privacy-policy`, `terms-conditions`, `terms-of-sale` and `refund-policy`). The pages used to show today's date every day.
-- Replace the stock photos and videos. Every file is listed in `src/content/media.ts`, with its Adobe Stock id. The two videos came with the original website template, so check that licence.
+- Replace the stock photos and videos. Every file is listed in `src/content/media.ts`, with its Adobe Stock id. The two videos came with the original website template, so check that licence. Eight more clips and the newer photos are free Adobe Stock licences.
+- Pictures of screens on the landing pages are illustrations with sample data, and the pages say so. Their content is in `src/content/landing`.
 
 ## Review's 90-day plan
 

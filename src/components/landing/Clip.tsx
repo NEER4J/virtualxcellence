@@ -34,7 +34,7 @@ const Clip = ({ src, poster, label }: { src: string; poster: string; label: stri
 
   return (
     <>
-      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button type="button" className="lp-clip-btn" onClick={toggle} aria-label={playing ? "Pause video" : "Play video"}>
         {playing ? <PauseIcon /> : <PlayIcon />}
       </button>

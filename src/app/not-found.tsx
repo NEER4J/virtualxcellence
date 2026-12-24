@@ -1,27 +1,31 @@
 import FooterSection from "@/components/Home/FooterSection";
-import { PhotoLinks } from "@/components/site/blocks";
-import { Button, PageHero, Section } from "@/components/site/ui";
-import { media } from "@/content/media";
+import { LandingHero } from "@/components/landing/sections";
+import { Button } from "@/components/site/ui";
+import type { HeroSpec } from "@/content/landing/types";
+import { clips } from "@/content/media";
+
+const hero: HeroSpec = {
+  look: "sky", back: { ...clips.clouds },
+  title: "We couldn't find that page",
+  lead: "It may have moved when we reorganized the site. One of these might be what you were looking for.",
+  cards: [
+    { tone: "white", label: "Solutions", say: "Four areas of work,| each with a clear first step.", href: "/solutions" },
+    { tone: "dark", label: "Our work", say: "Engagements, references| and demos.", href: "/work" },
+    { tone: "white", label: "Innovation Lab", say: "Working demos| you can try now.", href: "/lab" },
+    { tone: "dark", label: "Contact", say: "Tell us| what you were looking for.", href: "/contact" },
+  ],
+};
 
 export default function NotFound() {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero title="We couldn't find that page" lead="It may have moved when we reorganized the site. One of these might be what you were looking for.">
+        <LandingHero hero={hero}>
           <Button href="/">Go to the home page</Button>
-          <Button href="/sitemap" variant="soft">See every page</Button>
-        </PageHero>
-        <Section>
-          <PhotoLinks
-            items={[
-              { title: "Solutions", text: "Four areas of work, each with a clear first step.", href: "/solutions", photo: { src: media.hero.src, focus: "72% 60%" } },
-              { title: "Our work", text: "Selected engagements, references and demos.", href: "/work", photo: { src: media.logistics.src, focus: "34% 30%" } },
-              { title: "Contact", text: "Tell us what you were looking for.", href: "/contact", photo: { src: media.support.src, focus: "44% 40%" } },
-            ]}
-          />
-        </Section>
+          <Button href="/sitemap" variant="glass">See every page</Button>
+        </LandingHero>
       </main>
-      <FooterSection />
+      <FooterSection cta={false} />
     </div>
   );
 }

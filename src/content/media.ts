@@ -35,9 +35,33 @@ export const media = {
   support: { src: img("support"), stock: "AdobeStock_336131569" },
   toronto: { src: img("toronto"), stock: "AdobeStock_537571765" },
   workshop: { src: img("workshop"), stock: "AdobeStock_652358166" },
+  soc: { src: img("soc"), stock: "AdobeStock_1901396904" },
+  dawn: { src: img("dawn"), stock: "AdobeStock_467841655" },
+  bridge: { src: img("bridge-wide"), stock: "AdobeStock_528169628" },
+  summit: { src: img("summit"), stock: "AdobeStock_278619382" },
+  callcentre: { src: img("callcentre-r"), stock: "AdobeStock_197151796" },
+  riyadhNight: { src: img("riyadh-night"), stock: "AdobeStock_614277482" },
+  gulfLead: { src: img("gulf-lead"), stock: "AdobeStock_536785123" },
+  overlook: { src: img("overlook-r"), stock: "AdobeStock_220692551" },
+  payment: { src: img("payment"), stock: "AdobeStock_733465413" },
+  advisorHeader: { src: img("advisor-r"), stock: "AdobeStock_314755092" },
   // Videos that came with the original website template.
   teamVideo: { src: "/videos/Business_People.mp4", poster: img("team-poster") },
   leadVideo: { src: "/videos/Man_Looking.mp4", poster: img("lead-poster") },
+};
+
+const clip = (name: string, stock: string) => ({ video: `/videos/${name}.mp4`, src: img(`${name}-poster`), stock });
+
+/** Silent background clips. `src` is the still shown before and instead of the video. */
+export const clips = {
+  serverRoom: clip("server-room", "AdobeStock_426611563"),
+  robots: clip("robots", "AdobeStock_489712712"),
+  warehouse: clip("warehouse", "AdobeStock_1096077764"),
+  code: clip("code", "AdobeStock_567164293"),
+  clinic: clip("clinic", "AdobeStock_464370592"),
+  classroom: clip("classroom", "AdobeStock_453846945"),
+  boardroom: clip("boardroom", "AdobeStock_492388600"),
+  clouds: clip("clouds", "AdobeStock_221881890"),
 };
 
 /** Home-page panel photo for each solution. */

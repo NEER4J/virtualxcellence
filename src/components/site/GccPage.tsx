@@ -1,19 +1,45 @@
 import FooterSection from "@/components/Home/FooterSection";
-import { Aside, Duo, Points } from "@/components/site/blocks";
-import { Button, ContentNeeded, DefinitionGrid, Flow, LogoGrid, PageHero, Section, TextLink } from "@/components/site/ui";
+import { Enquire, EnquireButton, LandingHero, Scene, TwoLists } from "@/components/landing/sections";
+import { Aside, Points } from "@/components/site/blocks";
+import { Button, ContentNeeded, DefinitionGrid, Flow, LogoGrid, Section, TextLink } from "@/components/site/ui";
+import type { HeroSpec } from "@/content/landing/types";
 import { clients, gcc } from "@/content/company";
 import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
+
+const heroEn: HeroSpec = {
+  look: "cover", back: { src: media.riyadhNight.src, focus: "50% 40%" },
+  title: "Technology delivery for Saudi Arabia and the GCC",
+  lead: "AI, software and security work planned around local data rules, Arabic users and in-Kingdom operations from the first meeting.",
+  cards: [
+    { tone: "white", label: "Arabic and English, one assistant", visual: { k: "chat", m: ["?متى ينتهي تصريحي؟", "ينتهي في 14 مارس. هل أبدأ التجديد؟"] } },
+    { tone: "dark", label: "Data sovereignty", say: "Hosted in the Kingdom| or on your own premises." },
+    { tone: "glass", label: "NCA and PDPL", visual: { k: "rows", r: [["Control owner", "", "Named"], ["Evidence", "", "Agreed"], ["Outside access", "", "!Your approval"]] } },
+    { tone: "soft", label: "Accountability", say: "One named lead| for your account." },
+  ],
+};
+
+const heroAr: HeroSpec = {
+  look: "cover", back: { src: media.riyadhNight.src, focus: "50% 40%" },
+  title: "حلول تقنية للمملكة العربية السعودية ودول الخليج",
+  lead: "نخطط لأعمال الذكاء الاصطناعي والبرمجيات والأمن السيبراني منذ الاجتماع الأول وفق أنظمة البيانات المحلية واحتياجات المستخدم العربي ومتطلبات التشغيل داخل المملكة.",
+  cards: [
+    { tone: "white", label: "مساعد واحد بالعربية والإنجليزية", visual: { k: "chat", m: ["?متى ينتهي تصريحي؟", "ينتهي في 14 مارس. هل أبدأ التجديد؟"] } },
+    { tone: "dark", label: "سيادة البيانات", say: "استضافة داخل المملكة| أو في مقرك." },
+    { tone: "glass", label: "الضوابط الوطنية", say: "نوثق كل التزام،| والمسؤول عنه." },
+    { tone: "soft", label: "المسؤولية", say: "مسؤول واحد محدد بالاسم| عن حسابك." },
+  ],
+};
 
 const regional = clients.filter((c) => c.region === "gcc");
 
 export const GccPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero image={media.riyadh.src} focus="50% 42%" title="Technology delivery for Saudi Arabia and the GCC" lead="AI, software and security work planned around local data rules, Arabic users and in-Kingdom operations from the first meeting.">
-        <Button href={contactHref("gcc")}>Discuss a project in the region</Button>
-        <a className="vx-btn vx-btn--soft" href="/ar/saudi-arabia-gcc" lang="ar" hrefLang="ar">اقرأ بالعربية</a>
-      </PageHero>
+      <LandingHero hero={heroEn} trail={[{ label: "Saudi Arabia & GCC", href: "/saudi-arabia-gcc" }]}>
+        <EnquireButton>Discuss a project in the region</EnquireButton>
+        <a className="vx-btn vx-btn--glass" href="/ar/saudi-arabia-gcc" lang="ar" hrefLang="ar">اقرأ بالعربية</a>
+      </LandingHero>
 
       <Section title="Regional organizations we've worked with" intro={<><TextLink href={contactHref("references")}>Ask for a regional reference</TextLink>, including what we did, when, and whether it was direct or through a partner.</>}>
         <div className="vx-logos--regional"><LogoGrid items={regional} /></div>
@@ -49,44 +75,32 @@ export const GccPage = () => (
         />
       </Section>
 
-      <Section tone="dark">
-        <Aside title="Where this supports Vision 2030 goals" intro="We tie each project to an outcome your organization already reports on.">
-          <Points items={["Digital public services that are available in Arabic and easy to use", "Local teams who can run and extend the system after handover", "Industrial operations with less unplanned downtime", "Paper-based processes moved to auditable digital ones"]} />
-        </Aside>
-      </Section>
+      <TwoLists
+        back={{ src: media.gulfLead.src, focus: "50% 24%" }}
+        left={{ title: "Where this supports Vision 2030 goals", items: ["Digital public services that are available in Arabic and easy to use", "Local teams who can run and extend the system after handover", "Industrial operations with less unplanned downtime", "Paper-based processes moved to auditable digital ones"] }}
+        right={{ title: "How we keep it measurable", items: ["Each project tied to an outcome you already report on", "Starting figures recorded before work begins", "Progress reported in Arabic and English"] }}
+      />
 
-      <Section>
-        <Duo photo={{ src: media.server.src, focus: "76% 30%" }}>
-          <h2>Government, defence and critical systems</h2>
-          <p>We don&apos;t expect to start with a critical system. A contained, non-sensitive pilot lets you check our people, security practice and delivery first.</p>
-          <Button href="/about/credentials" variant="soft">What to agree first</Button>
-        </Duo>
-      </Section>
+      <Scene back={{ src: media.server.src, focus: "50% 30%" }} side="left">
+        <h2>Government, defence and critical systems</h2>
+        <p>We don&apos;t expect to start with a critical system. A contained, non-sensitive pilot lets you check our people, security practice and delivery first.</p>
+        <Button href="/about/credentials" variant="soft">What to agree first</Button>
+      </Scene>
 
       <ContentNeeded title="Saudi & GCC facts" items={["Riyadh presence shown on LinkedIn: address, registered entity or authorized partner", "Named country manager or regional director", "In-country support hours and SLAs", "At least one named Saudi case study", "Native Arabic review of /ar/saudi-arabia-gcc before launch"]} />
+      <Enquire title="Planning a project in the region?" topic="gcc" back={{ src: media.riyadhNight.src, focus: "50% 50%" }} />
     </main>
-    <FooterSection buttonLink={contactHref("gcc")} ctaHeading="Planning a project in the region?" />
+    <FooterSection cta={false} />
   </div>
 );
 
 export const GccPageArabic = () => (
   <div className="body-wrapper" lang="ar" dir="rtl">
     <main>
-      <section className="vx vx-hero vx-hero--wide">
-        <div className="vx-hero__text">
-          <div className="vx-hero__row">
-            <h1>حلول تقنية للمملكة العربية السعودية ودول الخليج</h1>
-            <div>
-              <p className="vx-lead">نخطط لأعمال الذكاء الاصطناعي والبرمجيات والأمن السيبراني منذ الاجتماع الأول وفق أنظمة البيانات المحلية واحتياجات المستخدم العربي ومتطلبات التشغيل داخل المملكة.</p>
-              <div className="vx-actions">
-                <Button href={contactHref("gcc")}>ناقش مشروعك معنا</Button>
-                <a className="vx-btn vx-btn--soft" href="/saudi-arabia-gcc" lang="en" hrefLang="en">Read in English</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="vx-hero__photo"><img src={media.riyadh.src} alt="" style={{ objectPosition: "50% 42%" }} /></div>
-      </section>
+      <LandingHero hero={heroAr} note="الشاشات تعرض بيانات توضيحية" trail={[{ label: "السعودية والخليج", href: "/ar/saudi-arabia-gcc" }]} home="الرئيسية">
+        <Button href={contactHref("gcc")}>ناقش مشروعك معنا</Button>
+        <a className="vx-btn vx-btn--glass" href="/saudi-arabia-gcc" lang="en" hrefLang="en">Read in English</a>
+      </LandingHero>
       <Section>
         <Aside title="مجالات عملنا"><Points items={["الذكاء الاصطناعي والأتمتة الذكية", "الهندسة الرقمية والحوسبة السحابية", "الأمن السيبراني واستمرارية الأعمال", "الاستشارات التقنية والخدمات المُدارة"]} /></Aside>
       </Section>
@@ -119,6 +133,11 @@ export const GccPageArabic = () => (
           caption="مخطط مرجعي. يعتمد التصميم النهائي على تصنيف بياناتك وخيار الاستضافة."
         />
       </Section>
+      <Scene back={{ src: media.gulfLead.src, focus: "50% 24%" }}>
+        <h2>ابدأ بمشروع تجريبي صغير</h2>
+        <p>مشروع محدود لا يستخدم بيانات حساسة يتيح لك تقييم فريقنا وممارساتنا الأمنية وأسلوب التنفيذ أولًا.</p>
+        <Button href={contactHref("gcc")}>ناقش مشروعك معنا</Button>
+      </Scene>
     </main>
     <div dir="ltr" lang="en"><FooterSection buttonLink={contactHref("gcc")} ctaHeading="Planning a project in the region?" /></div>
   </div>

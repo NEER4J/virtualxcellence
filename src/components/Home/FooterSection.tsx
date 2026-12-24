@@ -10,6 +10,8 @@ interface FooterProps {
   ctaText?: string;
   buttonLabel?: string;
   buttonLink?: string;
+  /** Set to false on pages that end with their own enquiry form. */
+  cta?: boolean;
 }
 
 const FooterSection: React.FC<FooterProps> = ({
@@ -17,15 +19,16 @@ const FooterSection: React.FC<FooterProps> = ({
   ctaText = "Tell us what you're trying to fix. We'll say whether we can help, who would lead it and what a sensible first step looks like.",
   buttonLabel = "Discuss your project",
   buttonLink = contactHref("project"),
+  cta = true,
 }) => (
   <footer className="vx vx-footer">
-    <div className="vx-footer__cta" style={{ backgroundImage: `url(${media.window.src})` }}>
+    {cta && <div className="vx-footer__cta" style={{ backgroundImage: `url(${media.window.src})` }}>
       <div>
         <h2>{ctaHeading}</h2>
         <p>{ctaText}</p>
         <Button href={buttonLink}>{buttonLabel}</Button>
       </div>
-    </div>
+    </div>}
 
     <div className="container">
       <div className="vx-footer__cols">

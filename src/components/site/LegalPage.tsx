@@ -2,18 +2,18 @@ import type { ReactNode } from "react";
 import FooterSection from "@/components/Home/FooterSection";
 import { formatDate } from "@/content/insights";
 import Toc from "./Toc";
-import { PageHero } from "./ui";
+import SlimHero from "@/components/landing/SlimHero";
+import { media } from "@/content/media";
 
 /** Layout for policies and terms: contents on the left, text on the right. */
 const LegalPage = ({ title, lead, contents, question, updated, children }: { title: string; lead: string; contents: { id: string; label: string }[]; question: string; /** ISO date of the last change to the text. */ updated: string; children: ReactNode }) => (
   <div className="body-wrapper">
     <main>
-      <PageHero title={title} lead={lead} />
+      <SlimHero back={{ src: media.columns.src, focus: "50% 60%" }} title={title} lead={lead} meta={`Last updated ${formatDate(updated)}`} />
       <div className="vx">
         <div className="container vx-article">
           <Toc items={contents} />
           <article className="vx-prose vx-prose--legal">
-            <p className="meta">Last updated {formatDate(updated)}</p>
             {children}
           </article>
         </div>

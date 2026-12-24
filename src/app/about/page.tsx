@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { PhotoLinks } from "@/components/site/blocks";
-import { Button, ContentNeeded, DefinitionGrid, PageHero, Section } from "@/components/site/ui";
+import { Band, Enquire, Features, LandingHero, LogoStrip, Scene } from "@/components/landing/sections";
+import { Button, ContentNeeded } from "@/components/site/ui";
 import { company, history, locations, yearsInBusiness } from "@/content/company";
+import type { FeatureSpec, HeroSpec } from "@/content/landing/types";
 import { media } from "@/content/media";
-import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -12,58 +13,60 @@ export const dynamic = "force-dynamic";
 export const generateMetadata = (): Promise<Metadata> =>
   pageMeta("/about", "About", `Virtual Xcellence was founded in ${company.foundedIn} in ${company.foundedYear} and is headquartered in ${company.headquarters}. Read our history and how we work.`);
 
-const principles = [
-  { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover." },
-  { title: "Evidence over claims", text: "We record a baseline first, so results can be checked by someone other than us." },
-  { title: "People approve what matters", text: "Automation handles routine cases. Decisions with consequences go to a person." },
-  { title: "You own the work", text: "Code, documentation and data sit in your accounts, and you can continue without us." },
-  { title: "Security from the start", text: "Access rules, logging and review are part of the first release." },
-  { title: "Straight answers", text: "If we're not the right supplier, we'd rather say so in the first meeting." },
+const principles: FeatureSpec[] = [
+  { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover.", visual: { k: "feed", r: [["May", "You meet your lead"], ["Jul", "Same person, first release"], ["Oct", "Same person, handover"]] } },
+  { title: "Evidence over claims", text: "We record a baseline first, so results can be checked by someone other than us.", visual: { k: "bars", r: [["Before we start", 100, "12 min"], ["After the pilot", 40, "5 min"]] } },
+  { title: "People approve what matters", text: "Automation handles routine cases. Decisions with consequences go to a person.", visual: { k: "flow", r: ["Invoice matches: posted", "Address change: updated", "!New bank details: a person decides"] } },
+  { title: "You own the work", text: "Code, documentation and data sit in your accounts, and you can continue without us.", visual: { k: "layers", r: ["Your data", "Your code", "Your accounts"] } },
+  { title: "Security from the start", text: "Access rules, logging and review are part of the first release.", visual: { k: "matrix", c: ["Read", "Change", "Approve"], r: [["Team", [1, 0, 0]], ["Lead", [1, 1, 0]], ["Owner", [1, 1, 1]]] } },
+  { title: "Straight answers", text: "If we're not the right supplier, we'd rather say so in the first meeting.", visual: { k: "chat", m: ["?Should we build our own model?", "Not for this. A simple rule does the job, and costs less."] } },
 ];
 
-const AboutPage = () => {
-  const countries = new Set(locations.map((l) => l.country)).size;
-  const facts = [
-    { value: String(company.foundedYear), text: `The year we started, in ${company.foundedIn}` },
-    { value: String(locations.length), text: "Offices, with headquarters in Mississauga" },
-    { value: String(countries), text: "Countries we work from, Canada and India" },
-  ];
-  return (
-    <div className="body-wrapper">
-      <main>
-        <PageHero image={media.workshop.src} focus="50% 62%" title={`Building and running business technology since ${company.foundedYear}`} lead="We build software, integrate AI into existing systems, secure them and advise the people who run them.">
-          <Button href="/about/leadership">Meet the leadership</Button>
-          <Button href="/about/credentials" variant="soft">Check our credentials</Button>
-        </PageHero>
-
-        <Section>
-          <ul className="vx-facts">
-            {facts.map((f) => <li key={f.text}><strong>{f.value}</strong><p>{f.text}</p></li>)}
-          </ul>
-        </Section>
-
-        <Section tone="dark" title="Our history" intro={`Founded in ${company.foundedIn}, headquartered in Canada, and in business for ${yearsInBusiness()} years.`}>
-          <ol className="vx-history">
-            {history.map((h) => <li key={h.period}><strong>{h.period}</strong><p>{h.text}</p></li>)}
-          </ol>
-        </Section>
-
-        <Section title="How we work" intro="Six rules we hold ourselves to on every engagement."><DefinitionGrid items={principles} /></Section>
-
-        <Section flush>
-          <PhotoLinks
-            columns={2}
-            items={[
-              { title: "Where we work", text: "Headquartered in Mississauga, with offices in Calgary and Ahmic Harbour and a delivery centre in Delhi NCR.", href: "/about/locations", photo: { src: media.toronto.src, focus: "50% 72%" } },
-              { title: "Join us", text: "We hire engineers, analysts and consultants who like solving practical problems.", href: "/careers", photo: { src: media.coffee.src, focus: "50% 24%" } },
-            ]}
-          />
-        </Section>
-        <ContentNeeded title="Company facts" items={["Confirm the founding year (LinkedIn: 2005, old site timeline: 2004)", "Employee and technical headcount", "Real photographs of the team and offices"]} />
-      </main>
-      <FooterSection buttonLink={contactHref("project")} />
-    </div>
-  );
+const hero: HeroSpec = {
+  look: "cover", veil: true, back: { src: media.workshop.src, focus: "50% 56%" },
+  title: `Building and running business technology since ${company.foundedYear}`,
+  lead: "We build software, integrate AI into existing systems, secure them and advise the people who run them.",
+  cards: [
+    { tone: "white", label: `Where it began: ${company.foundedIn}`, big: String(company.foundedYear) },
+    { tone: "dark", label: "Offices, with headquarters in Mississauga", big: String(locations.length), href: "/about/locations" },
+    { tone: "glass", label: "How we work", say: "One named lead,| from first meeting to handover." },
+    { tone: "soft", label: "Checking us out?", say: "Start with the facts| your procurement team needs.", href: "/about/credentials" },
+  ],
 };
+
+const AboutPage = () => (
+  <div className="body-wrapper">
+    <main>
+      <LandingHero hero={hero} trail={[{ label: "About", href: "/about" }]}>
+        <Button href="/about/leadership">Meet the leadership</Button>
+        <Button href="/about/credentials" variant="glass">Check our credentials</Button>
+      </LandingHero>
+      <LogoStrip />
+      <Band tone="ink" title="Our history" intro={`Founded in ${company.foundedIn}, headquartered in Canada, and in business for ${yearsInBusiness()} years.`}>
+        <ol className="vx-history">
+          {history.map((h) => <li key={h.period} className="rise"><strong>{h.period}</strong><p>{h.text}</p></li>)}
+        </ol>
+      </Band>
+      <Features title="Six rules we hold ourselves to" layout="wide" back={{ src: media.workshop.src }} items={principles} />
+      <Scene back={{ video: media.teamVideo.src, src: media.teamVideo.poster, focus: "50% 30%" }} side="left">
+        <h2>Two countries, one team</h2>
+        <p>We&apos;re headquartered in Mississauga, with offices in Calgary and Ahmic Harbour and a delivery centre in Delhi NCR.</p>
+        <Button href="/about/locations" variant="soft">See our offices</Button>
+      </Scene>
+      <Band>
+        <PhotoLinks
+          columns={2}
+          items={[
+            { title: "Join us", text: "We hire engineers, analysts and consultants who like solving practical problems.", href: "/careers", photo: { src: media.coffee.src, focus: "50% 24%" } },
+            { title: "Try our demos", text: "Working examples of knowledge search, invoice approval and more.", href: "/lab", photo: { src: media.developer.src, focus: "50% 30%" } },
+          ]}
+        />
+      </Band>
+      <ContentNeeded title="Company facts" items={["Confirm the founding year (LinkedIn: 2005, old site timeline: 2004)", "Employee and technical headcount", "Real photographs of the team and offices"]} />
+      <Enquire title="Start with a conversation" topic="project" back={{ src: media.toronto.src, focus: "50% 74%" }} />
+    </main>
+    <FooterSection cta={false} />
+  </div>
+);
 
 export default AboutPage;

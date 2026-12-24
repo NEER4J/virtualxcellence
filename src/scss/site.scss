@@ -60,7 +60,7 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
 .vx-section--dark .vx-link { color: #fff; &:hover { color: #fff; } }
 .vx-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
 
-.lp-hero, .lp-frame, .vx-frame, .vx-footer__cta { .vx-btn--primary { background: #fff; color: var(--vx-ink); &:hover { background: #ececea; color: var(--vx-ink); } } }
+.lp-hero, .lp-frame, .vx-footer__cta { .vx-btn--primary { background: #fff; color: var(--vx-ink); &:hover { background: #ececea; color: var(--vx-ink); } } }
 
 /* Header */
 .vx-skip { position: absolute; left: -9999px; &:focus { left: 16px; top: 12px; z-index: 5; background: #fff; padding: 10px 14px; } }

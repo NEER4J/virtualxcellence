@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
+import { Band, Big, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
 import { Aside, Points } from "@/components/site/blocks";
-import { Button, DataTable, DefinitionGrid, PageHero, Section } from "@/components/site/ui";
+import { DataTable, DefinitionGrid } from "@/components/site/ui";
+import type { HeroCard } from "@/content/landing/types";
 import { workPhotos } from "@/content/media";
 import { getCaseStudy } from "@/content/work";
-import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -17,27 +18,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return e ? pageMeta(`/work/${e.slug}`, `${e.title}: ${e.client}`, e.summary) : {};
 }
 
+const tones: HeroCard["tone"][] = ["white", "dark", "glass", "soft"];
+
 export default async function CaseStudyPage({ params }: Props) {
   const e = getCaseStudy((await params).slug);
   if (!e?.caseStudy) notFound();
   const c = e.caseStudy;
+  const back = { src: workPhotos[e.slug], focus: "50% 26%" };
+  const cards = c.outcomes.slice(0, 4).map((o, n) => ({ tone: tones[n], label: o.measure, big: o.after, say: `Before: ${o.before}` }));
+  const facts = [
+    { title: "Client", text: e.client },
+    { title: "Dates", text: c.dates },
+    { title: "Scope", text: c.scope },
+    { title: "Reference", text: c.reference },
+  ];
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero image={workPhotos[e.slug]} title={e.title} lead={e.summary} trail={[{ label: "Our work", href: "/work" }]} />
-        <Section>
-          <DefinitionGrid columns={4} items={[{ title: "Client", text: e.client }, { title: "Dates", text: c.dates }, { title: "Scope", text: c.scope }, { title: "Reference", text: c.reference }]} />
-        </Section>
-        <Section flush><Aside title="Business challenge"><p className="vx-lead">{c.challenge}</p></Aside></Section>
-        <Section flush><Aside title="Solution delivered"><p className="vx-lead">{c.solution}</p></Aside></Section>
-        <Section tone="tint"><Aside title="Technical architecture"><Points items={c.architecture} /></Aside></Section>
-        <Section title="Measured outcomes">
+        <LandingHero hero={{ look: "cover", back, title: e.title, lead: e.summary, cards }} trail={[{ label: "Our work", href: "/work" }, { label: e.title, href: `/work/${e.slug}` }]}>
+          <EnquireButton>Ask about this project</EnquireButton>
+        </LandingHero>
+        <Band><DefinitionGrid columns={4} items={facts} /></Band>
+        <Big label="The challenge" text={c.challenge} />
+        <Band><Aside title="What we delivered" intro={c.solution}><Points items={c.architecture} /></Aside></Band>
+        <Band title="Measured outcomes">
           <DataTable head={["Measure", "Before", "After", "How it was measured"]} rows={c.outcomes.map((o) => [o.measure, o.before, o.after, o.method])} />
-          {c.quote && <blockquote className="vx-statement" style={{ margin: "72px 0 0" }}><p>“{c.quote.text}”</p><footer className="vx-note">{c.quote.name}, {c.quote.title}</footer></blockquote>}
-          <div className="vx-actions"><Button href={`${contactHref("references")}&ref=${e.slug}`}>Ask about this project</Button></div>
-        </Section>
+        </Band>
+        {c.quote && <Big label={`${c.quote.name}, ${c.quote.title}`} text={`“${c.quote.text}”`} />}
+        <Enquire title="Want something similar?" topic="references" back={back} />
       </main>
-      <FooterSection />
+      <FooterSection cta={false} />
     </div>
   );
 }

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment, type ReactNode } from "react";
 import FooterSection from "@/components/Home/FooterSection";
-import { Aside, Bento, Duo, Faq, PhotoLinks, Points, Statement, Steps, Tools, type PhotoLink } from "@/components/site/blocks";
-import { Button, DefinitionGrid, PageHero, Section, TextLink } from "@/components/site/ui";
+import { Band, Big, Enquire, EnquireButton, Features, LandingHero, LogoStrip, Scene, Shift, StepsOn, ToolStrip } from "@/components/landing/sections";
+import { Aside, Faq, PhotoLinks, type PhotoLink } from "@/components/site/blocks";
+import { Button, DefinitionGrid, TextLink } from "@/components/site/ui";
+import { serviceLandings } from "@/content/landing/services";
+import type { SectionKey } from "@/content/landing/types";
 import { servicePhotos, solutionHeaders } from "@/content/media";
 import { getService } from "@/content/services";
 import { solutionForService, solutions } from "@/content/solutions";
@@ -37,60 +41,46 @@ const related = (path: string): PhotoLink[] => {
 
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
-  if (!s) notFound();
+  const l = s && serviceLandings[s.slug];
+  if (!s || !l) notFound();
   const path = `/services/${s.slug}`;
   const parent = solutionForService(path);
-  const photos = servicePhotos[s.slug];
-  const problems = s.problems || { title: "When clients call us", intro: "If one of these sounds familiar, automation is worth a closer look.", items: parent?.situations || [] };
+  const problems = s.problems?.items || parent?.situations || [];
+
+  const sections: Record<SectionKey, ReactNode> = {
+    logos: <LogoStrip />,
+    shift: <Shift title={l.shiftTitle} rows={problems.map((p, i) => [p.replace(/\.$/, ""), l.answers[i]])} />,
+    features: <Features title={l.offerTitle} layout={l.layout} back={l.offerBack} items={s.offers.map((o, i) => ({ ...o, visual: l.visuals[i] }))} />,
+    results: <Big label={s.results.title} text={s.results.text} more={s.results.more} visual={l.resultVisual} />,
+    steps: <StepsOn title={l.stepsTitle} intro={s.steps.intro} items={s.steps.items} back={l.stepsBack} />,
+    approach: (
+      <Scene back={l.sceneBack} side={l.sceneSide}>
+        <h2>How we work with you</h2>
+        {s.approach.map((p) => <p key={p}>{p}</p>)}
+        <article style={{ marginTop: 28, paddingTop: 28, borderTop: "1px solid var(--vx-line)" }}><h3>Where it is used</h3><p>{s.usedFor}</p></article>
+      </Scene>
+    ),
+    tools: <ToolStrip names={s.tools.flatMap((t) => t.items)} />,
+    faq: <Band><Aside title="Common questions" action={<EnquireButton variant="soft">Ask something else</EnquireButton>}><Faq items={s.faq} /></Aside></Band>,
+    extra: s.audience ? (
+      <Band title="Who it suits"><DefinitionGrid items={s.audience} columns={4} /></Band>
+    ) : s.slug === "ai-automation" ? (
+      <Band tone="soft" title="Safe enough for real work" intro={<>Built in from the first release. See the <TextLink href="/lab#architectures">reference architectures</TextLink> in our Innovation Lab.</>}><DefinitionGrid items={aiControls} /></Band>
+    ) : null,
+  };
 
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero
-          layout="split"
-          image={photos.main.src}
-          focus={photos.main.focus}
-          title={s.title}
-          lead={s.lead}
-          trail={[{ label: "Solutions", href: "/solutions" }, ...(parent ? [{ label: parent.title, href: `/solutions/${parent.slug}` }] : [])]}
-        >
-          <Button href={contactHref(s.topic)}>Discuss your project</Button>
-          <Button href="/work" variant="soft">Explore our work</Button>
-        </PageHero>
-
-        <Section>
-          <Aside title={problems.title} intro={problems.intro}><Points items={problems.items} /></Aside>
-        </Section>
-
-        <Section flush title="What we offer"><Bento items={s.offers} photo={photos.second} /></Section>
-
-        <Section tone="tint" title="How the work runs" intro={s.steps.intro}><Steps items={s.steps.items} /></Section>
-
-        <Statement label={s.results.title} text={s.results.text} more={s.results.more} />
-
-        {s.slug === "ai-automation" && (
-          <Section flush title="Security and governance" intro={<>Built in from the first release. See the <TextLink href="/lab#architectures">reference architectures</TextLink> in our Innovation Lab.</>}>
-            <DefinitionGrid items={aiControls} />
-          </Section>
-        )}
-        {s.audience && <Section flush title="Who it suits"><DefinitionGrid items={s.audience} columns={4} /></Section>}
-
-        <Section flush>
-          <Duo photo={photos.third}>
-            <article><h3>Where it is used</h3><p>{s.usedFor}</p></article>
-            <article><h3>How we work with you</h3>{s.approach.map((p) => <p key={p}>{p}</p>)}</article>
-          </Duo>
-        </Section>
-
-        <Section flush title="Tools and frameworks"><Tools items={s.tools} /></Section>
-
-        <Section flush>
-          <Aside title="Common questions" action={<Button href={contactHref(s.topic)} variant="soft">Ask something else</Button>}><Faq items={s.faq} /></Aside>
-        </Section>
-
-        <Section flush title="You may also need"><PhotoLinks items={related(path)} /></Section>
+        <LandingHero hero={l.hero} trail={[{ label: "Solutions", href: "/solutions" }, ...(parent ? [{ label: parent.title, href: `/solutions/${parent.slug}` }] : []), { label: s.title, href: path }]}>
+          <EnquireButton />
+          <Button href="/work" variant="glass">Explore our work</Button>
+        </LandingHero>
+        {l.order.map((k) => <Fragment key={k}>{sections[k]}</Fragment>)}
+        <Enquire title={s.cta} topic={s.topic} back={l.enquireBack} />
+        <Band title="You may also need"><PhotoLinks items={related(path)} /></Band>
       </main>
-      <FooterSection ctaHeading={s.cta} buttonLink={contactHref(s.topic)} />
+      <FooterSection cta={false} buttonLink={contactHref(s.topic)} />
     </div>
   );
 }

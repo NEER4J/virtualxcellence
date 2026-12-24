@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { Aside, PhotoLinks, Points, Statement } from "@/components/site/blocks";
-import { Button, CheckList, ContentNeeded, PageHero, Section } from "@/components/site/ui";
+import { Band, Enquire, EnquireButton, LandingHero, StepsOn } from "@/components/landing/sections";
+import { PhotoLinks, Statement } from "@/components/site/blocks";
+import { CheckList, ContentNeeded, Section } from "@/components/site/ui";
 import { leaders } from "@/content/company";
-import { media, servicePhotos } from "@/content/media";
+import type { HeroSpec } from "@/content/landing/types";
+import { clips, media, servicePhotos } from "@/content/media";
 import { getService } from "@/content/services";
-import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -13,12 +14,24 @@ export const dynamic = "force-dynamic";
 export const generateMetadata = (): Promise<Metadata> =>
   pageMeta("/about/leadership", "Leadership", "The people accountable for delivery at Virtual Xcellence, and what to expect from the lead on your engagement.");
 
+const hero: HeroSpec = {
+  look: "cover", back: { ...clips.boardroom, focus: "50% 40%" },
+  title: "Know who is accountable before you sign",
+  lead: "Every engagement has one named lead. You can see their background and meet them first.",
+  cards: [
+    { tone: "white", label: "How you choose", visual: { k: "flow", r: ["Read the CV", "Interview them", "Call a reference"] } },
+    { tone: "dark", label: "One name on the contract", say: "Not a department.| A person." },
+    { tone: "glass", label: "From start to finish", say: "The same lead| until handover." },
+    { tone: "soft", label: "Not the right match?", say: "Meet someone else| before you decide." },
+  ],
+};
+
 const LeadershipPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero layout="split" image={media.meeting.src} focus="82% 40%" title="Know who is accountable before you sign" lead="Every engagement has one named lead. You can see their background and meet them first." trail={[{ label: "About", href: "/about" }]}>
-        <Button href={contactHref("leadership")}>Request leadership profiles</Button>
-      </PageHero>
+      <LandingHero hero={hero} note="" trail={[{ label: "About", href: "/about" }, { label: "Leadership", href: "/about/leadership" }]}>
+        <EnquireButton>Request leadership profiles</EnquireButton>
+      </LandingHero>
       {leaders.length > 0 ? (
         <Section title="Our leadership team">
           <ul className="vx-people">
@@ -38,12 +51,18 @@ const LeadershipPage = () => (
         <Statement label="Leadership profiles" text="We're preparing profiles for this page." more="Until they're published, ask us who runs the company and who would lead your work." />
       )}
       <ContentNeeded title="Leadership profiles" items={["Founder and each executive: name, title, short biography", "Professional photograph (not stock)", "LinkedIn profile link", "Credentials, especially for the people offered as fractional CTO and CFO"]} />
-      <Section tone="dark">
-        <Aside title="Before a fractional CTO or CFO starts" intro="You're hiring a person's judgement, so choose the person and not just the company.">
-          <Points items={["See the CV and professional background of the person proposed", "Interview them, and meet an alternative if you want one", "Speak to someone they've worked for", "Agree days per month, decision rights and notice period in writing"]} />
-        </Aside>
-      </Section>
-      <Section title="Senior help, part time">
+      <StepsOn
+        title="Before a fractional CTO or CFO starts"
+        intro="You're hiring a person's judgement, so choose the person and not just the company."
+        back={{ src: media.overlook.src, focus: "50% 40%" }}
+        items={[
+          { title: "Read the CV", text: "See the professional background of the person proposed." },
+          { title: "Interview them", text: "Meet an alternative too, if you want one." },
+          { title: "Call a reference", text: "Speak to someone they've worked for." },
+          { title: "Put it in writing", text: "Agree days per month, decision rights and notice period." },
+        ]}
+      />
+      <Band title="Senior help, part time">
         <PhotoLinks
           columns={2}
           items={["fractional-cto", "fractional-cfo"].map((slug) => {
@@ -51,9 +70,10 @@ const LeadershipPage = () => (
             return { title: s.title, text: s.lead, href: `/services/${slug}`, photo: servicePhotos[slug].main };
           })}
         />
-      </Section>
+      </Band>
+      <Enquire title="Meet the people first" text="Tell us what you need led. We'll introduce the person we'd put forward." topic="leadership" back={{ ...clips.boardroom }} />
     </main>
-    <FooterSection buttonLink={contactHref("leadership")} buttonLabel="Arrange a meeting" ctaHeading="Meet the people first" />
+    <FooterSection cta={false} />
   </div>
 );
 

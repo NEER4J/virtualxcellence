@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { PageHero, Section } from "@/components/site/ui";
+import SlimHero from "@/components/landing/SlimHero";
+import { Section } from "@/components/site/ui";
+import { media } from "@/content/media";
 import { pageGroups } from "@/content/pages";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -12,7 +14,7 @@ export const generateMetadata = (): Promise<Metadata> => pageMeta("/sitemap", "S
 const SitemapPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Every page on this site" />
+      <SlimHero back={{ src: media.hero.src, focus: "50% 60%" }} title="Every page on this site" lead="If you can't find it here, tell us what you were looking for." />
       <Section>
         <ul className="vx-map">
           {pageGroups.map((g) => (

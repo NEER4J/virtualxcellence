@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SingleCareerSection from "@/components/Careers/SingleCareerSection";
 import FooterSection from "@/components/Home/FooterSection";
-import { PageHero } from "@/components/site/ui";
+import SlimHero from "@/components/landing/SlimHero";
 import { employmentLabels, experienceLabels } from "@/content/careers";
+import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
 import { createClient } from "@/lib/supabase/server";
 import type { CareerPost } from "@/types/database.types";
@@ -31,12 +32,9 @@ export default async function CareerPage({ params }: Props) {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero title={job.title} lead={job.description || undefined} trail={[{ label: "Careers", href: "/careers" }]} />
-        <div className="vx">
-          <div className="container">
-            <ul className="vx-chips vx-job-facts">{facts.filter(Boolean).map((x) => <li key={x}>{x}</li>)}</ul>
-          </div>
-        </div>
+        <SlimHero back={{ src: media.coffee.src, focus: "50% 24%" }} title={job.title} lead={job.description || undefined} trail={[{ label: "Careers", href: "/careers" }]}>
+          <ul className="vx-chips">{facts.filter(Boolean).map((x) => <li key={x}>{x}</li>)}</ul>
+        </SlimHero>
         <SingleCareerSection career={job} />
       </main>
       <FooterSection />

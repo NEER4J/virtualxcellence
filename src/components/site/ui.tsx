@@ -53,10 +53,10 @@ export const Section = ({
 
 export interface Crumb { label: string; href: string }
 
-export const Trail = ({ items = [] }: { items?: Crumb[] }) => (
+export const Trail = ({ items = [], home = "Home" }: { items?: Crumb[]; home?: string }) => (
   <nav aria-label="Breadcrumb">
     <ol className="vx-trail">
-      <li><Link href="/">Home</Link></li>
+      <li><Link href="/">{home}</Link></li>
       {items.map((t) => (
         <li key={t.href}><Link href={t.href}>{t.label}</Link></li>
       ))}

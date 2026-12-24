@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
+import { Enquire, EnquireButton, Features, LandingHero } from "@/components/landing/sections";
 import { Aside, Pair } from "@/components/site/blocks";
-import { Button, ContentNeeded, DataTable, DefinitionGrid, LogoGrid, PageHero, Section } from "@/components/site/ui";
+import { Button, ContentNeeded, DataTable, DefinitionGrid, LogoGrid, Section } from "@/components/site/ui";
 import { certifications, clients, company, locations, type Relationship } from "@/content/company";
+import type { FeatureSpec } from "@/content/landing/types";
 import { media } from "@/content/media";
-import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +18,15 @@ const relationshipTitles: Record<Exclude<Relationship, "unconfirmed">, string> =
   "technology-partner": "Technology partners",
   subcontract: "Delivered through another supplier",
 };
+
+const safeguards: FeatureSpec[] = [
+  { title: "Secure development", text: "Code review, dependency and secret scanning, separate environments, and evidence for each release.", visual: { k: "code", t: "release evidence", l: ["+ reviewed by two people", "+ no secrets found", "- 1 package updated", "+ approved for release"] } },
+  { title: "Intellectual property", text: "Who owns code, models, prompts and data, and what happens to them when the contract ends.", visual: { k: "rows", t: "At the end of the contract", r: [["Code", "", "Yours"], ["Prompts", "", "Yours"], ["Your data", "", "Returned, then deleted"]] } },
+  { title: "Subcontractors", text: "No subcontractor without your written approval, and the same obligations passed on to them.", visual: { k: "flow", r: ["We name the subcontractor", "!You approve in writing", "Same terms apply to them"] } },
+  { title: "Personnel suitability", text: "Named individuals, the background checks you require, and confidentiality agreements.", visual: { k: "rows", t: "Project team", r: [["Lead", "Checked", "Named"], ["Engineer", "Checked", "Named"], ["Analyst", "In progress", "!No access yet"]] } },
+  { title: "Access", text: "Least privilege, time-limited accounts, and logs you can inspect.", visual: { k: "matrix", c: ["Test", "Live", "Data"], r: [["Engineer", [1, 0, 0]], ["Lead", [1, 1, 0]], ["Your admin", [1, 1, 1]]] } },
+  { title: "Operating location", text: "Where work is done, where data sits, and who can connect from outside.", visual: { k: "layers", r: ["Work: agreed offices", "Data: agreed country", "Outside access: off"] } },
+];
 
 const CredentialsPage = () => {
   const entities = locations
@@ -31,9 +41,23 @@ const CredentialsPage = () => {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero layout="split" image={media.tower.src} title="Credentials and due diligence" lead="The facts your procurement, legal and security teams will ask for, and how to get the rest." trail={[{ label: "About", href: "/about" }]}>
-          <Button href={contactHref("due-diligence")}>Request a due diligence pack</Button>
-        </PageHero>
+        <LandingHero
+          note=""
+          hero={{
+            look: "bright", back: { src: media.tower.src, focus: "50% 40%" },
+            title: "Check us out properly",
+            lead: "The facts your procurement, legal and security teams will ask for, and how to get the rest.",
+            cards: [
+              { tone: "white", label: "Our legal entities", visual: { k: "rows", r: entities.map(([name, country]) => [name.replace("Virtual Xcellence ", "VX "), country]) } },
+              { tone: "dark", label: "Client relationships", say: "Customer, partner or subcontract.| We say which." },
+              { tone: "white", label: "Before anyone gets access", say: "Agree the rules| in writing." },
+              { tone: "dark", label: "Have a questionnaire?", say: "Send it.| We'll name the gaps too.", href: "#enquire" },
+            ],
+          }}
+          trail={[{ label: "About", href: "/about" }, { label: "Credentials", href: "/about/credentials" }]}
+        >
+          <EnquireButton>Request a due diligence pack</EnquireButton>
+        </LandingHero>
 
         <Section>
           <Aside title="Legal entities" intro="The companies you may sign a contract with." action={<Button href="/about/locations" variant="soft">See our offices</Button>}>
@@ -84,20 +108,10 @@ const CredentialsPage = () => {
           />
         </Section>
 
-        <Section flush title="Sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access.">
-          <DefinitionGrid
-            items={[
-              { title: "Secure development", text: "Code review, dependency and secret scanning, separate environments, and evidence for each release." },
-              { title: "Intellectual property", text: "Who owns code, models, prompts and data, and what happens to them when the contract ends." },
-              { title: "Subcontractors", text: "No subcontractor without your written approval, and the same obligations passed on to them." },
-              { title: "Personnel suitability", text: "Named individuals, the background checks you require, and confidentiality agreements." },
-              { title: "Access", text: "Least privilege, time-limited accounts, and logs you can inspect." },
-              { title: "Operating location", text: "Where work is done, where data sits, and who can connect from outside." },
-            ]}
-          />
-        </Section>
+        <Features title="Working in sensitive environments" intro="If your systems are critical or sensitive, agree these points with us in writing before anyone gets access." layout="tabs" back={{ src: media.server.src, focus: "76% 30%" }} items={safeguards} />
+        <Enquire title="Tell us what your process needs" text="Send your supplier questionnaire or RFP requirements and we'll reply with what we can provide and any gaps." topic="due-diligence" back={{ src: media.columns.src, focus: "50% 60%" }} />
       </main>
-      <FooterSection buttonLink={contactHref("due-diligence")} buttonLabel="Request a due diligence pack" ctaHeading="Tell us what your process needs" ctaText="Send your supplier questionnaire or RFP requirements and we'll reply with what we can provide and any gaps." />
+      <FooterSection cta={false} />
     </div>
   );
 };

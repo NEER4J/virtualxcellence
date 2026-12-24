@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
-import { Button, PageHero, Section } from "@/components/site/ui";
-import { solutionHeaders } from "@/content/media";
+import { Chapters, Enquire, EnquireButton, LogoStrip } from "@/components/landing/sections";
+import { Trail } from "@/components/site/ui";
+import { solutionLandings } from "@/content/landing/solutions";
+import { clips, media } from "@/content/media";
 import { solutions } from "@/content/solutions";
-import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -12,31 +13,33 @@ export const dynamic = "force-dynamic";
 export const generateMetadata = (): Promise<Metadata> =>
   pageMeta("/solutions", "Solutions", "AI and automation, digital engineering and cloud, cybersecurity, and technology advisory from Virtual Xcellence.");
 
+const backs = [
+  { src: media.support.src, focus: "50% 40%" },
+  { src: media.hero.src, focus: "50% 60%" },
+  { ...clips.serverRoom, focus: "50% 30%" },
+  { ...clips.boardroom },
+];
+const [ai, engineering, security, advisory] = solutions.map((s) => `/solutions/${s.slug}`);
+
 const SolutionsPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Four areas of work, one accountable lead" lead="Each area lists the services inside it, what you receive and how results are measured.">
-        <Button href={contactHref("project")}>Discuss your project</Button>
-      </PageHero>
-      <Section>
-        <ul className="vx-areas">
-          {solutions.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/solutions/${s.slug}`} className="photo" tabIndex={-1} aria-hidden="true">
-                <img src={solutionHeaders[s.slug].src} alt="" style={{ objectPosition: s.slug === "ai-automation" ? "88% 20%" : "72% 40%" }} />
-              </Link>
-              <div>
-                <h2>{s.title}</h2>
-                <p>{s.summary}</p>
-                <ul className="vx-chips">{s.services.map((x) => <li key={x.href}><Link href={x.href}>{x.title}</Link></li>)}</ul>
-                <Button href={`/solutions/${s.slug}`} variant="soft">{`Explore ${s.short}`}</Button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <section className="vx ld-type">
+        <Trail items={[{ label: "Solutions", href: "/solutions" }]} />
+        <h1>
+          <p className="say">
+            We put <Link href={ai}><img src={media.thinker.src} alt="" style={{ objectPosition: "42% 18%" }} /> AI to work</Link>, <Link href={engineering}>modernize <img src={media.developer.src} alt="" style={{ objectPosition: "60% 30%" }} /> systems</Link>, <Link href={security}>secure <img src={media.soc.src} alt="" style={{ objectPosition: "66% 24%" }} /> them</Link> <em>and</em> <Link href={advisory}>advise <img src={media.advisor.src} alt="" style={{ objectPosition: "24% 14%" }} /> the people</Link> <em>who run them.</em>
+          </p>
+        </h1>
+        <div className="vx-actions"><EnquireButton /></div>
+      </section>
+      <Chapters
+        items={solutions.map((s, i) => ({ title: s.title, text: s.summary, href: `/solutions/${s.slug}`, button: "See how it works", links: s.services.map(({ title, href }) => ({ title, href })), back: backs[i], visual: solutionLandings[s.slug].visuals[[1, 4, 4, 0][i]] }))}
+      />
+      <LogoStrip />
+      <Enquire title="Not sure where you fit?" text="Describe the problem in your own words. We'll tell you which team would take it on, or whether you need us at all." topic="project" back={{ src: media.dawn.src, focus: "50% 70%" }} />
     </main>
-    <FooterSection />
+    <FooterSection cta={false} />
   </div>
 );
 

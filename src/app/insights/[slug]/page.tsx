@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
 import Toc from "@/components/site/Toc";
 import { PhotoLinks } from "@/components/site/blocks";
-import { CheckList, DataTable, PageHero, Section, TextLink } from "@/components/site/ui";
+import SlimHero from "@/components/landing/SlimHero";
+import { CheckList, DataTable, Section, TextLink } from "@/components/site/ui";
 import { company } from "@/content/company";
 import { formatDate, getInsight, insights, kindLabels } from "@/content/insights";
 import { defaultInsightPhoto, insightPhotos } from "@/content/media";
@@ -28,12 +29,11 @@ export default async function InsightPage({ params }: Props) {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero image={photoOf(x.slug).src} focus={photoOf(x.slug).focus} title={x.title} lead={x.summary} trail={[{ label: "Insights", href: "/insights" }]} />
+        <SlimHero back={photoOf(x.slug)} title={x.title} lead={x.summary} meta={`${x.author || company.name} · ${formatDate(x.published)} · ${x.minutes} min read`} trail={[{ label: "Insights", href: "/insights" }]} />
         <div className="vx">
           <div className="container vx-article">
             <Toc items={contents} />
             <article className="vx-prose">
-              <p className="meta">{x.author || company.name} · {formatDate(x.published)} · {x.minutes} min read</p>
               {x.body.map((b, i) => {
                 if (b.type === "h") return <h2 key={i} id={anchor(b.text)}>{b.text}</h2>;
                 if (b.type === "ul") return <CheckList key={i} items={b.items} />;

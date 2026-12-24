@@ -4,8 +4,11 @@ import DemoTiles from "@/components/site/lab/DemoTiles";
 import KnowledgeSearch from "@/components/site/lab/KnowledgeSearch";
 import InvoiceAgent from "@/components/site/lab/InvoiceAgent";
 import ImpactCalculator from "@/components/site/lab/ImpactCalculator";
-import { Button, DataTable, Flow, PageHero, Section, TextLink } from "@/components/site/ui";
-import { contactHref } from "@/content/topics";
+import AskDemo from "@/components/landing/AskDemo";
+import Backdrop from "@/components/landing/Backdrop";
+import { Enquire, EnquireButton } from "@/components/landing/sections";
+import { Button, DataTable, Flow, Section, TextLink, Trail } from "@/components/site/ui";
+import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -16,9 +19,19 @@ export const generateMetadata = (): Promise<Metadata> =>
 const LabPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Innovation Lab" lead="Working demos and the designs behind them. Everything here uses sample data, and each demo says what is real and what is simplified.">
-        <Button href={contactHref("demo")}>Book a live demonstration</Button>
-      </PageHero>
+      <section className="vx lp ld-hero ld-hero--stage ld-live">
+        <Backdrop back={{ src: media.dusk.src }} eager />
+        <div className="ld-hero__text">
+          <Trail items={[{ label: "Our work", href: "/work" }, { label: "Innovation Lab", href: "/lab" }]} />
+          <h1>Don&apos;t take our word for it. Try it</h1>
+          <p>Working demos and the designs behind them. Everything here uses sample data, and each demo says what is real and what is simplified.</p>
+          <div className="vx-actions">
+            <EnquireButton>Book a live demonstration</EnquireButton>
+            <Button href="#architectures" variant="glass">See the architectures</Button>
+          </div>
+        </div>
+        <div><AskDemo /><p>Runs live in your browser on a fictional policy library. Change the role and ask again.</p></div>
+      </section>
       <div className="vx"><div className="container"><DemoTiles /></div></div>
 
       <Section id="knowledge-search" title="Knowledge search that respects permissions" intro="Ask about salary increases as an employee, then switch to manager. The answer appears only for people allowed to see it.">
@@ -105,8 +118,9 @@ const LabPage = () => (
           ]}
         />
       </Section>
+      <Enquire title="See it with your own data" text="Send us a few non-sensitive sample documents and we'll show you what works and what doesn't." topic="demo" back={{ src: media.hero.src, focus: "50% 60%" }} />
     </main>
-    <FooterSection buttonLink={contactHref("demo")} buttonLabel="Book a live demonstration" ctaHeading="See it with your own data" ctaText="Send us a few non-sensitive sample documents and we'll show you what works and what doesn't." />
+    <FooterSection cta={false} />
   </div>
 );
 
