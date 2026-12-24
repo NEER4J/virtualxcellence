@@ -19,7 +19,7 @@ export default function AdminIndex() {
       
       // Check if Supabase is configured
       if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-        router.push('/admin/setup')
+        setError('Supabase environment variables are missing')
         return
       }
 
@@ -27,7 +27,7 @@ export default function AdminIndex() {
       
       if (authError) {
         console.error('Auth error:', authError)
-        router.push('/admin/login?redirect=/admin')
+        router.push('/admin/login')
         return
       }
       
@@ -45,13 +45,13 @@ export default function AdminIndex() {
         } else {
           console.log('User is not an admin')
           // Redirect to sign-in page with message
-          router.push('/admin/login?message=Admin%20access%20required')
+          router.push('/admin/login?reason=admin')
           return
         }
       }
       
       // If not authenticated, redirect to sign-in page
-      router.push('/admin/login?redirect=/admin')
+      router.push('/admin/login')
     } catch (error: unknown) {
       console.error('Error checking auth:', error)
       setError(error instanceof Error ? error.message : 'An error occurred while checking authentication')

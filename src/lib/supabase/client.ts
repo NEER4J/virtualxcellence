@@ -1,30 +1,14 @@
-import { createClient as createSupabaseClient } from '@supabase/supabase-js'
-import { Database } from '@/types/database.types'
+import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/database.types";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables')
-}
-
-// Create a singleton client instance to avoid multiple connections
-let supabaseClient: ReturnType<typeof createSupabaseClient<Database>> | null = null
-
-export const createClient = () => {
-  if (!supabaseClient) {
-    supabaseClient = createSupabaseClient<Database>(supabaseUrl, supabaseAnonKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      },
-      global: {
-        headers: {
-          'X-Client-Info': 'virtualxcellence-admin'
-        }
-      }
-    })
-  }
-  return supabaseClient
-}
+/**
+ * Supabase in the browser, for the admin area. The session is kept in cookies so the
+ * server can check it before an admin page opens (see guard.ts). One client is shared.
+ * Code that runs on the server uses ./server instead.
+ */
+export const createClient = (): SupabaseClient<Database> => {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) throw new Error("Missing Supabase environment variables");
+  return createBrowserClient<Database>(url, key) as unknown as SupabaseClient<Database>;
+};

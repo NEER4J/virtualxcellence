@@ -48,6 +48,12 @@ const escapeContact = (data: ContactFormData): ContactFormData => ({
   message: escapeHtml(data.message).replace(/\n/g, '<br>'),
 });
 
+const escapeApplication = (data: CareerApplicationData): CareerApplicationData =>
+  Object.fromEntries(Object.entries(data).map(([key, value]) => [key, typeof value === 'string' ? escapeHtml(value) : value])) as unknown as CareerApplicationData;
+
+/** Subjects are one line, so nothing typed into a form can add extra email headers. */
+const oneLine = (value: string) => value.replace(/[\r\n]+/g, ' ').slice(0, 150);
+
 class EmailService {
   private transporter: nodemailer.Transporter;
 
@@ -61,16 +67,6 @@ class EmailService {
         pass: process.env.SMTP_PASS || '',
       },
     };
-
-    // Log SMTP configuration (without password for security)
-    console.log('SMTP Configuration:', {
-      host: config.host,
-      port: config.port,
-      secure: config.secure,
-      user: config.auth.user,
-      hasPassword: !!config.auth.pass,
-      passwordLength: config.auth.pass ? config.auth.pass.length : 0
-    });
 
     this.transporter = nodemailer.createTransport(config);
   }
@@ -115,7 +111,7 @@ class EmailService {
           address: process.env.FROM_EMAIL || 'noreply@virtualxcellence.com',
         },
         to: adminEmail,
-        subject: `New Contact Form Submission from ${data.name}`,
+        subject: oneLine(`New Contact Form Submission from ${data.name}`),
         html: this.getAdminEmailTemplate(escapeContact(data)),
       };
 
@@ -145,8 +141,8 @@ class EmailService {
           address: process.env.FROM_EMAIL || 'noreply@virtualxcellence.com',
         },
         to: data.applicant_email,
-        subject: `Application Received - ${data.career_title} at Virtual Xcellence`,
-        html: this.getCareerApplicationEmailTemplate(data),
+        subject: oneLine(`Application Received - ${data.career_title} at Virtual Xcellence`),
+        html: this.getCareerApplicationEmailTemplate(escapeApplication(data)),
       };
 
       console.log('Sending career application confirmation to:', data.applicant_email);
@@ -177,8 +173,8 @@ class EmailService {
           address: process.env.FROM_EMAIL || 'noreply@virtualxcellence.com',
         },
         to: adminEmail,
-        subject: `New Job Application - ${data.career_title}`,
-        html: this.getCareerApplicationAdminEmailTemplate(data),
+        subject: oneLine(`New Job Application - ${data.career_title}`),
+        html: this.getCareerApplicationAdminEmailTemplate(escapeApplication(data)),
       };
 
       console.log('Sending career application admin notification to:', adminEmail);

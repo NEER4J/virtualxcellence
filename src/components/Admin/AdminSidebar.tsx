@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { 
   LayoutDashboard, 
@@ -57,14 +57,14 @@ const sidebarItems = [
 export default function AdminSidebar({ className = '' }: AdminSidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const pathname = usePathname()
-  const router = useRouter()
   const supabase = createClient()
 
   const handleLogout = async () => {
     try {
       await supabase.auth.signOut()
       toast.success('Logged out successfully')
-      router.push('/admin/login')
+      // A full load, so no admin data stays in memory.
+      window.location.assign('/admin/login')
     } catch {
       toast.error('Error logging out')
     }

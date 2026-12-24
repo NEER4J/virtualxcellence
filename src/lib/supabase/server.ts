@@ -8,5 +8,6 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export const createClient = () => {
-  return createSupabaseClient(supabaseUrl, supabaseAnonKey)
+  // Public, read-only use. No session is kept between requests.
+  return createSupabaseClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false } })
 }

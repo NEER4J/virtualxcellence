@@ -30,17 +30,6 @@ const composeMessage = (body: ContactFormData) => {
 
 export async function POST(request: NextRequest) {
   try {
-    // Log environment variables (without sensitive data)
-    console.log('Environment check:', {
-      hasSMTPHost: !!process.env.SMTP_HOST,
-      hasSMTPUser: !!process.env.SMTP_USER,
-      hasSMTPPass: !!process.env.SMTP_PASS,
-      hasAdminEmail: !!process.env.ADMIN_EMAIL,
-      smtpHost: process.env.SMTP_HOST,
-      smtpUser: process.env.SMTP_USER,
-      adminEmail: process.env.ADMIN_EMAIL
-    });
-
     const body: ContactFormData = await request.json();
     const name = text(body.name, 120);
     const email = text(body.email, 200);
@@ -126,16 +115,4 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
-
-// Handle OPTIONS request for CORS
-export async function OPTIONS() {
-  return new NextResponse(null, {
-    status: 200,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
 }

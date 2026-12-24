@@ -1,8 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react'
 import toast from 'react-hot-toast'
 
@@ -11,8 +10,13 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
-  const router = useRouter()
   const supabase = createClient()
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('reason') === 'admin') {
+      toast.error('That account is signed in but is not an admin.', { id: 'not-admin' })
+    }
+  }, [])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -43,8 +47,10 @@ export default function AdminLogin() {
           return
         }
 
-        toast.success('Login successful!')
-        router.push('/admin/dashboard')
+        toast.success('Signed in')
+        // Back to the page that was asked for, but only inside the admin area.
+        const next = new URLSearchParams(window.location.search).get('next') || ''
+        window.location.assign(/^\/admin(\/[\w/-]*)?(\?[^#]*)?$/.test(next) && !next.startsWith('/admin/login') ? next : '/admin/dashboard')
       }
     } catch {
       toast.error('An unexpected error occurred')

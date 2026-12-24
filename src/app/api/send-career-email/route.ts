@@ -20,17 +20,6 @@ interface CareerApplicationData {
 
 export async function POST(request: NextRequest) {
   try {
-    // Log environment variables (without sensitive data)
-    console.log('Environment check:', {
-      hasSMTPHost: !!process.env.SMTP_HOST,
-      hasSMTPUser: !!process.env.SMTP_USER,
-      hasSMTPPass: !!process.env.SMTP_PASS,
-      hasAdminEmail: !!process.env.ADMIN_EMAIL,
-      smtpHost: process.env.SMTP_HOST,
-      smtpUser: process.env.SMTP_USER,
-      adminEmail: process.env.ADMIN_EMAIL
-    });
-
     const body: CareerApplicationData = await request.json();
     const { 
       applicant_name, 
@@ -168,16 +157,4 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
-
-// Handle OPTIONS request for CORS
-export async function OPTIONS() {
-  return new NextResponse(null, {
-    status: 200,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
 }
