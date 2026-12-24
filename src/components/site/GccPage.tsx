@@ -1,6 +1,7 @@
 import FooterSection from "@/components/Home/FooterSection";
 import { Button, CheckList, ContentNeeded, DataTable, Flow, LogoGrid, PageHero, Section, TextLink } from "@/components/site/ui";
 import { clients, gcc } from "@/content/company";
+import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
 
 const regional = clients.filter((c) => c.region === "gcc");
@@ -65,7 +66,7 @@ export const GccPage = () => (
 export const GccPageArabic = () => (
   <div className="body-wrapper" lang="ar" dir="rtl">
     <main>
-      <section className="vx vx-pagehero">
+      <section className="vx vx-pagehero" style={{ backgroundImage: `url(${media.riyadh.src})` }}>
         <div className="container">
           <h1 style={{ letterSpacing: 0, lineHeight: 1.3, marginTop: 24 }}>حلول تقنية للمملكة العربية السعودية ودول الخليج</h1>
           <p className="vx-lead">نخطط لأعمال الذكاء الاصطناعي والبرمجيات والأمن السيبراني منذ الاجتماع الأول وفق أنظمة البيانات المحلية واحتياجات المستخدم العربي ومتطلبات التشغيل داخل المملكة.</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { PageHero, Section } from "@/components/site/ui";
 import LocationList from "@/components/site/LocationList";
+import { media } from "@/content/media";
 import { pageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export const generateMetadata = (): Promise<Metadata> =>
 const LocationsPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Locations" lead="Headquartered in Mississauga, Canada, with a delivery centre in Delhi NCR, India." />
+      <PageHero image={media.tower.src} title="Locations" lead="Headquartered in Mississauga, Canada, with a delivery centre in Delhi NCR, India." />
       <Section><LocationList /></Section>
     </main>
     <FooterSection />

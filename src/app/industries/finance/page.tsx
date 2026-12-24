@@ -1,6 +1,7 @@
 import { ReactElement } from "react";
 import { Metadata } from "next";
 import { createRuntimePageMetadata } from '@/lib/runtime-seo'
+import { media } from "@/content/media";
 import Breadcrumb from "@/components/AiAgency/common/Breadcrumb";
 
 // Force dynamic rendering - prevents static generation
@@ -177,6 +178,7 @@ const FinancialServicesPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb
+          image={media.finance.src}
           title="Finance"
           subtext="Digital banking, payments, fraud control and compliance reporting for banks and financial service providers."
           trail={[{ label: "Industries", href: "/industries" }]}

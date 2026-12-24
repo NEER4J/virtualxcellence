@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { Button, CheckList, ContentNeeded, PageHero, Section, TextLink } from "@/components/site/ui";
 import { leaders } from "@/content/company";
+import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -13,7 +14,7 @@ export const generateMetadata = (): Promise<Metadata> =>
 const LeadershipPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title="Leadership" lead="You should know who is accountable before you sign anything." />
+      <PageHero image={media.meeting.src} title="Leadership" lead="You should know who is accountable before you sign anything." />
       {leaders.length > 0 ? (
         <Section title="Our leadership team">
           <ul className="vx-people">

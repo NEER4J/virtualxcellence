@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
 import { Button, CheckList, DefinitionGrid, PageHero, Section, TextLink } from "@/components/site/ui";
+import { solutionPhotos } from "@/content/media";
 import { getSolution } from "@/content/solutions";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
@@ -23,7 +24,7 @@ export default async function SolutionPage({ params }: Props) {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero title={s.headline} lead={s.summary} trail={[{ label: "Solutions", href: "/solutions" }]}>
+        <PageHero image={solutionPhotos[s.slug]} title={s.headline} lead={s.summary} trail={[{ label: "Solutions", href: "/solutions" }]}>
           <Button href={contactHref(s.topic)}>Discuss your project</Button>
           <Button href="/work" variant="secondary">Explore our work</Button>
         </PageHero>

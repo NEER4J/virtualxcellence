@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { company } from "@/content/company";
 import { solutions } from "@/content/solutions";
+import { media } from "@/content/media";
+import { Button } from "@/components/site/ui";
 import { contactHref } from "@/content/topics";
 
 interface FooterProps {
@@ -17,15 +19,15 @@ const FooterSection: React.FC<FooterProps> = ({
   buttonLink = contactHref("project"),
 }) => (
   <footer className="vx vx-footer">
-    <div className="container">
-      <div className="vx-footer__cta">
-        <div>
-          <h2>{ctaHeading}</h2>
-          <p>{ctaText}</p>
-        </div>
-        <Link href={buttonLink} className="vx-btn vx-btn--primary">{buttonLabel}</Link>
+    <div className="vx-footer__cta" style={{ backgroundImage: `url(${media.window.src})` }}>
+      <div>
+        <h2>{ctaHeading}</h2>
+        <p>{ctaText}</p>
+        <Button href={buttonLink}>{buttonLabel}</Button>
       </div>
+    </div>
 
+    <div className="container">
       <div className="vx-footer__cols">
         <div className="vx-footer__about">
           <img src="/assets/imgs/logo/VX-Logo.png" alt="Virtual Xcellence" width={148} height={36} />

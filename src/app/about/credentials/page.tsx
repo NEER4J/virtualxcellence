@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { Button, CheckList, ContentNeeded, DataTable, DefinitionGrid, LogoGrid, PageHero, Section } from "@/components/site/ui";
 import { certifications, clients, company, locations, type Relationship } from "@/content/company";
+import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -29,7 +30,7 @@ const CredentialsPage = () => {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero title="Credentials and due diligence" lead="The facts your procurement, legal and security teams will ask for, and how to get the rest.">
+        <PageHero image={media.tower.src} title="Credentials and due diligence" lead="The facts your procurement, legal and security teams will ask for, and how to get the rest.">
           <Button href={contactHref("due-diligence")}>Request a due diligence pack</Button>
         </PageHero>
 

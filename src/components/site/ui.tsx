@@ -1,10 +1,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { media, solutionPhotos } from "@/content/media";
 import { clients, type ClientOrg } from "@/content/company";
+import { ArrowIcon } from "./Icons";
 
-export const Button = ({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "secondary" | "inverse" }) => (
+export type ButtonVariant = "primary" | "secondary" | "inverse" | "glass" | "soft";
+
+export const Button = ({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: ButtonVariant }) => (
   <Link href={href} className={`vx-btn vx-btn--${variant}`}>
     {children}
+    <span className="vx-btn__icon"><ArrowIcon /></span>
   </Link>
 );
 
@@ -44,14 +49,17 @@ export const PageHero = ({
   title,
   lead,
   trail = [],
+  image,
   children,
 }: {
   title: string;
+  /** Defaults to the photo of the solution in the trail, then to the sky. */
+  image?: string;
   lead?: string;
   trail?: { label: string; href: string }[];
   children?: ReactNode;
 }) => (
-  <section className="vx vx-pagehero">
+  <section className="vx vx-pagehero" style={{ backgroundImage: `url(${image || trail.map((t) => solutionPhotos[t.href.replace("/solutions/", "")]).find(Boolean) || media.skyAlt.src})` }}>
     <div className="container">
       <nav aria-label="Breadcrumb">
         <ol className="vx-trail">

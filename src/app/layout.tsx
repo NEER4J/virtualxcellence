@@ -2,9 +2,7 @@
 import "./globals.css";
 
 // Self-hosted typefaces
-import "@fontsource-variable/geist";
-import "@fontsource-variable/hanken-grotesk";
-import "@fontsource-variable/figtree";
+import "@fontsource-variable/host-grotesk";
 
 // Bootstrap css
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -30,8 +28,7 @@ import "nice-select2/dist/css/nice-select2.css";
 // Template SCSS
 import "@/scss/style.scss";
 import "@/scss/site.scss";
-import "@/scss/home.scss";
-import ScrollTopWrapper from "@/components/ScrollTopWrapper";
+import "@/scss/landing.scss";
 import AnimationProvider from "@/providers/AnimationProvider";
 import { AuthProvider } from "@/contexts/AuthContext";
 import type { Metadata } from "next";
@@ -66,7 +63,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <ConditionalHeader />
           <AnimationProvider><div id="main" tabIndex={-1}>{children}</div></AnimationProvider>
           <OrganizationSchema />
-          <ScrollTopWrapper width={20} height={20} className="progress-wrap" />
           <Toaster position="top-center" />
           <Analytics />
         </AuthProvider>

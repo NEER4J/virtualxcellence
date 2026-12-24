@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowIcon } from "@/components/site/Icons";
 import { nav } from "@/content/nav";
 import { contactHref } from "@/content/topics";
 
-const Header: React.FC<{ version?: number }> = ({ version = 1 }) => {
+const Header: React.FC = () => {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -47,7 +48,7 @@ const Header: React.FC<{ version?: number }> = ({ version = 1 }) => {
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className={`vx vx-header vx-header--${version}`} ref={headerRef}>
+    <header className="vx vx-header" ref={headerRef}>
       <a href="#main" className="vx-skip">Skip to content</a>
       <div className="container vx-header__bar">
         <Link href="/" className="vx-header__logo" onClick={close}>
@@ -106,6 +107,7 @@ const Header: React.FC<{ version?: number }> = ({ version = 1 }) => {
           </ul>
           <Link href={contactHref("project")} className="vx-btn vx-btn--primary" onClick={close}>
             Discuss your project
+            <span className="vx-btn__icon"><ArrowIcon /></span>
           </Link>
         </nav>
       </div>

@@ -3,6 +3,7 @@ import FooterSection from "@/components/Home/FooterSection";
 import WorkCards from "@/components/site/WorkCards";
 import { Button, CheckList, ContentNeeded, LogoGrid, PageHero, Section, TextLink } from "@/components/site/ui";
 import { CASE_STUDY_EVIDENCE, engagements } from "@/content/work";
+import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -16,7 +17,7 @@ const WorkPage = () => {
   return (
     <div className="body-wrapper">
       <main>
-        <PageHero title="Our work" lead="Selected engagements, the organizations we've worked with, and demos you can try yourself." />
+        <PageHero image={media.logistics.src} title="Our work" lead="Selected engagements, the organizations we've worked with, and demos you can try yourself." />
         <Section id="case-studies" title="Selected engagements" intro="Results marked company-reported come from our own project records and haven't been independently checked.">
           <WorkCards />
         </Section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { Button, ContentNeeded, DefinitionGrid, PageHero, Section, TextLink } from "@/components/site/ui";
 import { company, history, yearsInBusiness } from "@/content/company";
+import { media } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -22,7 +23,7 @@ const principles = [
 const AboutPage = () => (
   <div className="body-wrapper">
     <main>
-      <PageHero title={`Building and running business technology since ${company.foundedYear}`} lead={company.summary}>
+      <PageHero image={media.meeting.src} title={`Building and running business technology since ${company.foundedYear}`} lead={company.summary}>
         <Button href="/about/leadership">Meet the leadership</Button>
         <Button href="/about/credentials" variant="secondary">Check our credentials</Button>
       </PageHero>

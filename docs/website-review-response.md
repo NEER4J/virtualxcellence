@@ -24,11 +24,11 @@ In development, a yellow "Content needed" note marks each missing fact. Visitors
 | Section | Where it is |
 | --- | --- |
 | 4A Four pillars | `/solutions` and four solution pages |
-| 4B Outcome-led home page | Three designs at `/design/1` to `/design/3`; choose in `src/content/site.ts` |
+| 4B Outcome-led home page | `/`, built around photography, video and working demos |
 | 4C Corporate credibility | `/about`, `/about/leadership`, `/about/credentials`, `/about/locations` |
 | 4D Case studies | `/work`, plus a full case-study template that publishes once evidence is added |
 | 4E AI capability | `/lab`: three working demos, three architectures, all seven capabilities listed |
-| 4F Visual identity | New type, layout and diagrams; stock graphics, sliders and animated counters removed |
+| 4F Visual identity | Photo-led design with rounded frames; old illustrations, sliders and counters removed. Stock photos to be replaced with real ones |
 | 5 Saudi and GCC | `/saudi-arabia-gcc` and `/ar/saudi-arabia-gcc` |
 | 6 Site structure | New navigation, including Insights and Government |
 | 7 Lead generation | Contact form asks for organization, country, topic and timeline; every button pre-selects a topic |
@@ -50,12 +50,12 @@ In development, a yellow "Content needed" note marks each missing fact. Visitors
 ## Before launch
 
 - Titles and descriptions saved in the admin SEO panel override the ones in code. Update or delete old rows, especially `/` and `/about`.
-- Choose a home page design, then delete `src/app/design` and the two unused designs in `src/components/homepage`.
+- Replace the stock photos and videos. Every file is listed in `src/content/media.ts`, with its Adobe Stock id. The two videos came with the original website template, so check that licence.
 
 ## Review's 90-day plan
 
 - **Days 1–15:** items 1, 2, 3, 5 and 8 above, and LinkedIn.
-- **Days 10–50:** choose the design, launch, and confirm the new positioning.
+- **Days 10–50:** launch, and confirm the new positioning.
 - **Days 15–60:** case studies and team photographs.
 - **Days 40–75:** Riyadh facts and Arabic review.
 - **Days 60–90:** SEO rows, analytics on contact topics, first campaign.

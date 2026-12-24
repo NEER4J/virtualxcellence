@@ -8,11 +8,12 @@ interface BreadcrumbProps {
   subtitle?: string;
   subtext?: string;
   trail?: { label: string; href: string }[];
+  image?: string;
 }
 
 /** Page heading used by the service, industry, careers and legal pages. */
-const Breadcrumb: React.FC<BreadcrumbProps> = ({ title, subTitle, subtext, trail }) => (
-  <PageHero title={title} lead={subtext?.trim() || (subTitle !== "Virtual Xcellence" ? subTitle : undefined)} trail={trail} />
+const Breadcrumb: React.FC<BreadcrumbProps> = ({ title, subTitle, subtext, trail, image }) => (
+  <PageHero title={title} lead={subtext?.trim() || (subTitle !== "Virtual Xcellence" ? subTitle : undefined)} trail={trail} image={image} />
 );
 
 export default Breadcrumb;
