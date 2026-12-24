@@ -5,7 +5,6 @@ import "@/scss/landing.scss";
 import "@/scss/pages.scss";
 import "@/scss/landing-pages.scss";
 import "@/scss/visuals.scss";
-import "@/scss/mock.scss";
 import "@/scss/shots.scss";
 import "@/scss/showcase.scss";
 import "@/scss/articles.scss";

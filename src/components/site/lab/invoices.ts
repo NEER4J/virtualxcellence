@@ -30,3 +30,14 @@ export function decide(i: Invoice, rules: { limit: number; confidence: number })
   if (i.confidence < rules.confidence) reasons.push(`Reading confidence is ${i.confidence}%.`);
   return reasons;
 }
+
+/** The first reason from `decide`, in a few words. */
+export function brief(i: Invoice, rules: { limit: number; confidence: number }): string {
+  const [why] = decide(i, rules);
+  if (!why) return "";
+  if (why.startsWith("Supplier")) return "New bank details";
+  if (why.startsWith("Possible")) return "Possible duplicate";
+  if (why.startsWith("No purchase")) return "No order found";
+  if (why.startsWith("Purchase")) return "Price differs";
+  return why.startsWith("Above") ? "Above the limit" : `Read at ${i.confidence}%`;
+}

@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Icon } from "@/components/mock/kit";
-import { Ic, Line, Rows, Scene, Two } from "@/components/mock/Shots";
-import { isDark, type SceneName } from "@/content/scenes";
+import { Ic, Line, Rows, Two } from "@/components/mock/Shots";
+import type { SceneName } from "@/content/scenes";
 import { Logo } from "../Visual";
+import Out from "./Out";
 import { trySpecs, type TrySpec } from "./specs";
 
 type Of<K extends TrySpec["kind"]> = Extract<TrySpec, { kind: K }>;
@@ -13,11 +14,6 @@ const scenes: Record<string, SceneName> = {
   "ai-automation": "sky", "integration-and-professional-services": "mist", development: "sage", "cloud-infrastructure": "racks", cybersecurity: "pine", consultation: "haze", "fractional-cto": "desk", "fractional-cfo": "meadow", "business-transformation": "grass", "business-process-outsourcing": "clay",
   "digital-engineering-cloud": "office", "cybersecurity-resilience": "city", "advisory-managed-services": "sand", finance: "dawn", retail: "shop", manufacturing: "plant", government: "hall", healthcare: "clinic", education: "class",
 };
-
-/** The result: one card on a scene. */
-const Out = ({ bg, children, bare }: { bg: SceneName; children: ReactNode; bare?: boolean }) => (
-  <div className={`try__out shot${isDark(bg) ? " is-night" : ""}`}><Scene bg={bg} />{bare ? children : <div className="sh"><div className="sh-card">{children}</div></div>}</div>
-);
 
 const Calc = ({ s, bg }: { s: Of<"calc">; bg: SceneName }) => {
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(s.fields.map((f) => [f.k, f.v])));

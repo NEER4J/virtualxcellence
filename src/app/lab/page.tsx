@@ -5,7 +5,7 @@ import KnowledgeSearch from "@/components/site/lab/KnowledgeSearch";
 import InvoiceAgent from "@/components/site/lab/InvoiceAgent";
 import ImpactCalculator from "@/components/site/lab/ImpactCalculator";
 import AskDemo from "@/components/landing/AskDemo";
-import Backdrop from "@/components/landing/Backdrop";
+import { Scene } from "@/components/mock/Shots";
 import { Enquire, EnquireButton } from "@/components/landing/sections";
 import { Button, DataTable, Flow, Section, TextLink, Trail } from "@/components/site/ui";
 import { media } from "@/content/media";
@@ -22,7 +22,7 @@ const LabPage = () => (
   <div className="body-wrapper">
     <main>
       <section className="vx lp ld-hero ld-hero--stage ld-live">
-        <Backdrop back={{ src: media.dusk.src }} eager />
+        <Scene bg="city" />
         <div className="ld-hero__text">
           <Trail items={[{ label: "Our work", href: "/work" }, { label: "Innovation Lab", href: "/lab" }]} />
           <h1>Don&apos;t take our word for it. Try it</h1>

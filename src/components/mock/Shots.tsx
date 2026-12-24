@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Photo from "@/components/site/Photo";
 import { isDark, isPlain, plains, sceneSrc, type SceneName } from "@/content/scenes";
 import { Brand, Icon, type IconName } from "./kit";
-import { screens } from "./Phones";
+import { phones } from "./Phones";
 import type { Shot, Tone } from "./shot-types";
 
 type Of<K extends Shot["k"]> = Extract<Shot, { k: K }>;
@@ -51,7 +51,7 @@ const draw: { [K in Shot["k"]]: (v: Of<K>) => ReactNode } = {
   code: (v) => <><p className="sh-dots"><i /><i /><i /><span>{v.t}</span></p><ol>{v.l.map((x) => <li key={x} className={x[0] === "+" ? "is-new" : x[0] === "#" ? "is-dim" : undefined}>{x.replace(/^[+#] ?/, "")}</li>)}</ol><p className="sh-ok"><Icon n="check" />{v.ok}</p></>,
   todo: (v) => <><p className="sh-cap">{v.t}</p><ul className="sh-todo">{v.r.map(([a, on]) => <li key={a} className={on ? "is-on" : undefined}><i>{on && <Icon n="check" />}</i>{a}</li>)}</ul></>,
   ask: (v) => <><Ic n={v.i} tone="rose" /><p className="sh-mid"><b>{v.t}</b><small>{v.s}</small></p>{v.n && <strong className="sh-sumup">{v.n}</strong>}<p className="sh-two-btn"><i>{v.no}</i><i className="is-on">{v.yes}</i></p></>,
-  phone: (v) => <div className="sh-phones">{screens[v.v]()}</div>,
+  phone: (v) => { const { screen, note: [ic, tone, a, b, top] } = phones[v.v]; return <>{screen()}<p className="sh-beside" style={{ top: `${top}%` }}><Ic n={ic} tone={tone} /><Two a={a} b={b} /></p></>; },
   slots: (v) => <><p className="sh-who"><Ic n="calendar" tone="sky" /><Two a={v.t} b={v.s} /></p><p className="sh-days">{v.d.map(([a, b], i) => <span key={a} className={i === v.on ? "is-on" : undefined}><small>{a}</small><b>{b}</b></span>)}</p><p className="sh-chips">{v.h.map((x, i) => <i key={x} className={i === v.at ? "is-on" : undefined}>{x}</i>)}</p><i className="sh-btn">{v.go}</i></>,
   track: (v) => <><p className="sh-cap">{v.t}<small>{v.s}</small></p><ol className="sh-track">{v.r.map(([a, b, st]) => <li key={a} className={`is-${st}`}><i>{st === "done" && <Icon n="check" />}</i><Two a={a} b={b} /></li>)}</ol></>,
   versus: (v) => <table><thead><tr><td />{v.c.map((c, i) => <th key={c} className={i === v.hi ? "is-on" : undefined}>{c}</th>)}</tr></thead><tbody>{v.r.map(([a, on]) => <tr key={a}><th>{a}</th>{on.map((x, i) => <td key={i} className={i === v.hi ? "is-on" : undefined}><i className={x ? "is-yes" : undefined}>{x ? <Icon n="check" /> : null}</i></td>)}</tr>)}</tbody></table>,

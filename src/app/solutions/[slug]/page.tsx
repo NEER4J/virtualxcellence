@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
 import AskDemo from "@/components/landing/AskDemo";
+import { Scene } from "@/components/mock/Shots";
 import { Band, Enquire, EnquireButton, LandingHero, LogoStrip } from "@/components/landing/sections";
 import { Board, Pack, ShiftShow, Showcase } from "@/components/landing/showcase";
 import Try from "@/components/landing/try/Try";
@@ -63,7 +64,7 @@ export default async function SolutionPage({ params }: Props) {
         {s.slug === "ai-automation" && (
           <div className="vx lp">
             <section className="lp-frame lp-demo">
-              <Photo className="lp-frame__bg" src={media.dusk.src} />
+              <Scene bg="city" />
               <h2>Try it now</h2>
               <p>This knowledge search answers from company policies and respects who is asking. Change the role and watch the answer change.</p>
               <AskDemo />

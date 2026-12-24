@@ -35,7 +35,6 @@ const Scrolly = ({ items }: { items: FeatureSpec[] }) => {
       <div className="sc__stage shot" aria-hidden="true">
         {items.map((f, i) => <span key={f.title} className={i === on ? "sc__scene is-on" : "sc__scene"}><Scene bg={f.visual.bg} /></span>)}
         <div key={on} className="sc__card"><ShotCard v={items[on].visual} /></div>
-        <p>{items.map((f, i) => <b key={f.title} className={i <= on ? "is-on" : undefined} />)}</p>
       </div>
     </div>
   );

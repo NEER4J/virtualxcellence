@@ -91,8 +91,8 @@ export const FlipCards = ({ rows, photos }: { rows: string[][]; photos: Backdrop
           const photo = photos[i % photos.length];
           return (
             <li key={a} style={{ "--i": i } as React.CSSProperties}>
-              <div className="flp__a" aria-hidden={after}><i><Icon n={signs[i % signs.length]} /></i><p>{a}</p><span>Today</span></div>
-              <div className="flp__b" aria-hidden={!after}><Photo src={photo.src} focus={photo.focus} sizes="(max-width: 991px) 100vw, 50vw" /><i><Icon n="check" /></i><p>{b}</p><span>With us</span></div>
+              <div className="flp__a" aria-hidden={after}><i><Icon n={signs[i % signs.length]} /></i><p>{a}</p></div>
+              <div className="flp__b" aria-hidden={!after}><Photo src={photo.src} focus={photo.focus} sizes="(max-width: 991px) 100vw, 50vw" /><i><Icon n="check" /></i><p>{b}</p></div>
             </li>
           );
         })}

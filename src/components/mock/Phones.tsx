@@ -1,158 +1,106 @@
 import type { ReactNode } from "react";
 import Photo from "@/components/site/Photo";
 import { clips, media } from "@/content/media";
-import { Cell, Face, Icon, type IconName } from "./kit";
+import { Icon, type IconName } from "./kit";
+import type { Tone } from "./shot-types";
 
 export type PhoneId = "bank" | "shop" | "jobs" | "approve" | "gov" | "care" | "learn";
 
-const Phone = ({ tabs, on = 0, children, full }: { tabs?: IconName[]; on?: number; children: ReactNode; full?: boolean }) => (
-  <div className={`ph${full ? " is-full" : ""}`}>
+/** One phone that fills its tile and runs off the bottom edge. */
+const Phone = ({ children, over, dim }: { children: ReactNode; over?: boolean; dim?: boolean }) => (
+  <div className={`ph${over ? " is-over" : ""}${dim ? " is-dim" : ""}`}>
     <div className="ph__in">
-      <p className="ph__status"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 8h2.6v3.4H1zM5.4 5.6H8v5.8H5.4zM9.8 3.2h2.6v8.2H9.8zM14.2.8h2.6v10.6h-2.6z" /></svg><Icon n="wifi" /><svg viewBox="0 0 26 12"><rect x=".6" y=".6" width="21.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" strokeOpacity=".45" /><rect x="2.4" y="2.4" width="16" height="7.2" rx="1.7" /><path d="M24 4.2v3.6c.8-.3 1.4-1 1.4-1.8s-.6-1.5-1.4-1.8z" fillOpacity=".5" /></svg></span></p>
-      <div className="ph__body">{children}</div>
-      {tabs && <p className="ph__tabs">{tabs.map((t, i) => <span key={t} className={i === on ? "is-on" : undefined}><Icon n={t} /></span>)}</p>}
-      <u className="ph__bar" />
+      <p className="ph__status"><b>9:41</b><u /><span><svg viewBox="0 0 18 12"><path d="M1 8h2.6v3.4H1zM5.4 5.6H8v5.8H5.4zM9.8 3.2h2.6v8.2H9.8zM14.2.8h2.6v10.6h-2.6z" /></svg><svg viewBox="0 0 26 12"><rect x=".6" y=".6" width="21.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" strokeOpacity=".45" /><rect x="2.4" y="2.4" width="16" height="7.2" rx="1.7" /><path d="M24 4.2v3.6c.8-.3 1.4-1 1.4-1.8s-.6-1.5-1.4-1.8z" fillOpacity=".5" /></svg></span></p>
+      {children}
     </div>
   </div>
 );
-const Row = ({ x, r }: { x: string; r: string }) => <li><Cell x={x} /><span className="ph__r"><Cell x={r} /></span></li>;
-const Title = ({ children, back, icon }: { children: ReactNode; back?: boolean; icon?: IconName }) => <p className="ph__title">{back && <Icon n="right" />}<b>{children}</b>{icon && <Icon n={icon} />}</p>;
+const List = ({ r }: { r: [IconName, string, string, string?][] }) => <ul className="ph__list">{r.map(([ic, a, b, c]) => <li key={a}><i><Icon n={ic} /></i><span><b>{a}</b><small>{b}</small></span>{c && <b>{c}</b>}</li>)}</ul>;
+const Head = ({ a, b }: { a: string; b: string }) => <p className="ph__head"><b>{a}</b><small>{b}</small></p>;
 
 const Streets = () => (
-  <svg className="ph__map" viewBox="0 0 220 190" preserveAspectRatio="xMidYMid slice">
-    <rect width="220" height="190" fill="#eceae4" />
-    <path d="M-10 150C40 138 70 160 120 150s70-26 110-18v70H-10z" fill="#cfe0e8" /><path d="M136 18h58v44h-58zM18 26h34v36H18z" fill="#d7e3cf" />
-    <g stroke="#fff" strokeWidth="7" fill="none"><path d="M-5 78h230M62-5v150M126-5v148M-5 14h230M-5 120h230" /><path d="M-5 190 226 34" strokeWidth="10" /></g>
-    <g stroke="#fff" strokeWidth="3.4" fill="none"><path d="M30-5v140M94-5v148M160-5v138M194-5v130M-5 46h230M-5 98h230" /></g>
-    <path d="M44 132V98h50V72h66v-6" fill="none" stroke="#101011" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" />
-    <circle cx="44" cy="132" r="7" fill="#fff" stroke="#101011" strokeWidth="4" /><path d="M160 40c-9 0-15 6.5-15 14.5C145 65 160 78 160 78s15-13 15-23.5C175 46.5 169 40 160 40z" fill="#db1f2b" /><circle cx="160" cy="54.5" r="5" fill="#fff" />
+  <svg className="ph__map" viewBox="0 0 220 260" preserveAspectRatio="xMidYMid slice">
+    <rect width="220" height="260" fill="#eceae4" />
+    <path d="M-10 196c50-12 80 10 130 0s70-26 110-18v90H-10z" fill="#cfe0e8" /><path d="M136 34h58v52h-58zM18 48h34v40H18z" fill="#d7e3cf" />
+    <g stroke="#fff" strokeWidth="8" fill="none"><path d="M-5 108h230M66-5v204M126-5v200M-5 28h230M-5 164h230M-5 250 226 52" /></g>
+    <path d="M54 176v-68h72V74h36" fill="none" stroke="#101011" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+    <circle cx="54" cy="176" r="8" fill="#fff" stroke="#101011" strokeWidth="4.5" /><path d="M162 42c-10 0-17 7.4-17 16.4C145 70 162 85 162 85s17-15 17-26.6C179 49.4 172 42 162 42z" fill="#db1f2b" /><circle cx="162" cy="58.5" r="5.6" fill="#fff" />
   </svg>
 );
 
-export const screens: Record<PhoneId, () => ReactNode> = {
-  bank: () => (
-    <>
-      <Phone tabs={["home", "card", "pie", "user"]}>
-        <Title icon="bell">Good morning, Maya</Title>
-        <div className="ph__card is-ink"><small>Everyday account</small><strong>$3,204.18</strong></div>
-        <p className="ph__acts">{([["send", "Send"], ["plus", "Add"], ["receipt", "Bills"], ["card", "Cards"]] as [IconName, string][]).map(([i, t]) => <span key={t}><i><Icon n={i} /></i>{t}</span>)}</p>
-        <p className="ph__label">Today<em>See all</em></p>
-        <ul><Row x="^cart:Greenfield|Contactless" r="$84.20" /><Row x="^truck:City Transit|Monthly pass" r="$61.00" /><Row x="^bank:Salary|Northwind Ltd" r="+$2,480" /></ul>
-      </Phone>
+/** Each phone shows one screen and, where there is room, one card beside it. The number is how far down the card sits, in percent. */
+export const phones: Record<PhoneId, { screen: () => ReactNode; note: [IconName, Tone, string, string, number] }> = {
+  bank: {
+    screen: () => (
       <Phone>
-        <Title back>Check a payment</Title>
-        <div className="ph__ask"><i><Icon n="shieldalert" /></i><b>Was this you?</b><p>We paused a payment that looks different from your usual spending.</p></div>
-        <dl><div><dt>Amount</dt><dd>$2,900.00</dd></div><div><dt>Shop</dt><dd>Lumen Travel</dd></div><div><dt>Where</dt><dd>Lisbon, online</dd></div><div><dt>Card</dt><dd>•••• 4417</dd></div></dl>
-        <p className="ph__two"><i>No, block it</i><i className="is-ink">Yes, it was me</i></p>
-        <small className="ph__fine">No money moves until you answer.</small>
+        <div className="ph__body">
+          <p className="ph__sum"><small>Everyday account</small><strong>$3,204</strong></p>
+          <p className="ph__acts">{([["send", "Send"], ["plus", "Add"], ["card", "Cards"]] as [IconName, string][]).map(([i, t], n) => <span key={t}><i className={n ? undefined : "is-on"}><Icon n={i} /></i>{t}</span>)}</p>
+          <List r={[["cart", "Greenfield", "Today", "$84"], ["truck", "City Transit", "Today", "$61"], ["store", "Corner Bakery", "Yesterday", "$9"], ["bank", "Salary", "Monday", "$2,480"]]} />
+        </div>
       </Phone>
-    </>
-  ),
-  shop: () => (
-    <>
-      <Phone full>
-        <div className="ph__photo"><Photo src={media.retail.src} focus="84% 60%" sizes="260px" /><span><Icon n="right" /></span><span><Icon n="love" /></span></div>
-        <div className="ph__sheet"><p className="ph__price"><b>Wool blend coat</b><b>$189</b></p><small>Burnt orange · 212 reviews</small>
-          <p className="ph__sizes">{["XS", "S", "M", "L", "XL"].map((s) => <i key={s} className={s === "M" ? "is-on" : s === "XS" ? "is-out" : undefined}>{s}</i>)}</p>
-          <p className="ph__stock"><Icon n="store" />Queen Street: 4 left in M</p><i className="ph__cta">Add to bag</i></div>
+    ),
+    note: ["shieldalert", "rose", "Was this you?", "$2,900 in Lisbon", 19],
+  },
+  shop: {
+    screen: () => (
+      <Phone over>
+        <div className="ph__photo"><Photo src={media.retail.src} focus="84% 60%" sizes="300px" /></div>
+        <div className="ph__body"><p className="ph__head"><b>Wool coat</b><small>$189</small></p><p className="ph__sizes">{["S", "M", "L", "XL"].map((s) => <i key={s} className={s === "M" ? "is-on" : undefined}>{s}</i>)}</p><i className="ph__cta">Add to bag</i></div>
       </Phone>
-      <Phone tabs={["home", "search", "bag", "user"]} on={2}>
-        <Title>Your bag</Title>
-        <ul className="ph__bag"><li><Photo src={media.retail.src} focus="84% 60%" sizes="80px" /><Cell x="Wool blend coat|Orange, M" /><b>$189</b></li><li><i className="mk-tile"><Icon n="tag" /></i><Cell x="Ribbed scarf|Charcoal" /><b>$45</b></li></ul>
-        <dl><div><dt>Items</dt><dd>$234.00</dd></div><div><dt>Collect in store</dt><dd>Free</dd></div><div className="is-total"><dt>Total</dt><dd>$234.00</dd></div></dl>
-        <p className="ph__stock"><Icon n="clock" />Ready today from 15:00</p>
-        <i className="ph__cta">Pay $234.00</i>
-      </Phone>
-    </>
-  ),
-  jobs: () => (
-    <>
-      <Phone full>
+    ),
+    note: ["store", "mint", "Ready today", "Queen Street, 4 left", 36],
+  },
+  jobs: {
+    screen: () => (
+      <Phone over>
         <Streets />
-        <div className="ph__sheet"><p className="ph__price"><b>Next stop</b><b>12 min</b></p>
-          <Cell x="^pin:48 Lakeshore Road|Oakville, dock 3" />
-          <dl><div><dt>Window</dt><dd>11:00 to 12:00</dd></div><div><dt>Items</dt><dd>14 boxes</dd></div></dl>
-          <p className="ph__two"><i>Call</i><i className="is-ink">Navigate</i></p></div>
+        <div className="ph__body"><Head a="12 minutes" b="48 Lakeshore Road, dock 3" /><i className="ph__cta">Navigate</i></div>
       </Phone>
-      <Phone tabs={["list", "map", "chat", "user"]}>
-        <Title icon="filter">Today, 6 stops</Title>
-        <div className="ph__meter"><p><b>2 of 6 done</b><small>On time</small></p><i><u style={{ width: "34%" }} /></i></div>
-        <ul><Row x="^check:09:00|Harris Supply" r="+Signed" /><Row x="^check:10:10|Bay 7, Milton" r="+Signed" /><Row x="^truck:11:30|Oakville, dock 3" r="~Next" /><Row x="^pin:13:00|Burlington, Reid" r="=Later" /><Row x="^pin:14:15|Steelcity" r="=Later" /></ul>
-      </Phone>
-    </>
-  ),
-  approve: () => (
-    <>
-      <Phone tabs={["inbox", "search", "bars", "user"]}>
-        <Title icon="filter">Approvals</Title>
-        <p className="ph__seg"><span className="is-on">Waiting 4</span><span>Done</span></p>
-        <ul><Row x="@Ines Duarte|Laptop, $1,280" r="~Today" /><Row x="@Omar Haddad|Leave, 3 days" r="=Fri" /><Row x="@Priya Nair|Travel, Calgary" r="=Mon" /><Row x="@Tom Becker|Software renewal" r="!Late" /></ul>
-        <p className="ph__stock"><Icon n="zap" />11 small requests were approved by rule</p>
-      </Phone>
+    ),
+    note: ["check", "mint", "2 of 6 delivered", "On time", 46],
+  },
+  approve: {
+    screen: () => (
       <Phone>
-        <Title back>Request 4182</Title>
-        <div className="ph__meta"><Face name="Ines Duarte" /><Cell x="Ines Duarte|Design, Toronto" /></div>
-        <dl><div><dt>14&quot; laptop</dt><dd>$1,180</dd></div><div><dt>Dock</dt><dd>$100</dd></div><div className="is-total"><dt>Total</dt><dd>$1,280</dd></div></dl>
-        <div className="ph__meter"><p><b>Team budget</b><small>$6,400 left</small></p><i><u style={{ width: "58%" }} /></i></div>
-        <p className="ph__stock"><Icon n="check" />Within policy, supplier approved</p>
-        <p className="ph__two"><i>Ask</i><i className="is-ink">Approve</i></p>
+        <div className="ph__body is-mid">
+          <i className="ph__big"><Icon n="laptop" /></i>
+          <p className="ph__sum"><small>Laptop for Ines Duarte</small><strong>$1,280</strong></p>
+          <p className="ph__line"><small>Left in the budget</small><b>$6,400</b></p>
+          <i className="ph__cta">Approve</i><i className="ph__cta is-soft">Ask a question</i>
+        </div>
       </Phone>
-    </>
-  ),
-  gov: () => (
-    <>
-      <Phone tabs={["home", "file", "calendar", "user"]}>
-        <Title icon="globe">My services</Title>
-        <div className="ph__card"><small>Business permit 3307</small><b>With an officer</b><i className="ph__line"><u style={{ width: "66%" }} /></i><small>Answer expected by 14 May</small></div>
-        <p className="ph__label">Start something</p>
-        <ul><Row x="^refresh:Renew a permit|About 4 minutes" r="" /><Row x="^calendar:Book an appointment|Next free: Tuesday" r="" /><Row x="^receipt:Pay a fee|Card or bank" r="" /><Row x="^file:Get a certificate|Sent as PDF" r="" /></ul>
-      </Phone>
+    ),
+    note: ["zap", "sand", "11 approved by rule", "All under $200", 17],
+  },
+  gov: {
+    screen: () => (
       <Phone>
-        <Title back>Permit 3307</Title>
-        <ol className="ph__steps"><li className="is-ok"><Icon n="check" /><Cell x="Received|6 May, 10:02" /></li><li className="is-ok"><Icon n="check" /><Cell x="Documents checked|6 May, 10:03" /></li><li className="is-now"><Icon n="user" /><Cell x="Officer review|One signature is unclear" /></li><li><Icon n="mail" /><Cell x="Decision|By email and here" /></li></ol>
-        <div className="ph__card is-soft"><b>We need one thing</b><small>Please send page 2 again. The signature is blurred.</small></div>
-        <i className="ph__cta"><Icon n="camera" />Take a photo</i>
+        <div className="ph__body">
+          <Head a="Business permit" b="With an officer" />
+          <ol className="ph__steps"><li className="is-ok"><i><Icon n="check" /></i>Received</li><li className="is-ok"><i><Icon n="check" /></i>Documents checked</li><li className="is-now"><i />Officer review</li><li><i />Decision</li></ol>
+          <i className="ph__cta is-soft">Ask a question</i>
+        </div>
       </Phone>
-    </>
-  ),
-  care: () => (
-    <>
-      <Phone tabs={["home", "calendar", "chat", "user"]}>
-        <Title icon="bell">Hello, Aisha</Title>
-        <div className="ph__card is-ink"><small>Next visit, Tuesday 10:20</small><p className="ph__meta"><Photo src={media.healthcare.src} focus="62% 24%" sizes="90px" /><Cell x="Dr. Lena Osei|Video, 15 minutes" /></p><i className="ph__cta is-white"><Icon n="video" />Join video visit</i></div>
-        <p className="ph__label">Your care</p>
-        <ul><Row x="^file:Blood test|Ready to read" r="+New" /><Row x="^heart:Repeat prescription|2 refills left" r="=Order" /><Row x="^receipt:Statement|Covered by plan" r="$0" /></ul>
+    ),
+    note: ["calendar", "sky", "Answer by 14 May", "By email and here", 50],
+  },
+  care: {
+    screen: () => (
+      <Phone over>
+        <div className="ph__photo"><Photo src={media.healthcare.src} focus="62% 24%" sizes="300px" /></div>
+        <div className="ph__body"><Head a="Dr. Lena Osei" b="Video visit, today at 10:20" /><i className="ph__cta"><Icon n="video" />Join</i></div>
       </Phone>
-      <Phone>
-        <Title back>Book a visit</Title>
-        <p className="ph__days">{["12", "13", "14", "15", "16"].map((d, i) => <span key={d} className={i === 1 ? "is-on" : undefined}><small>{["Mon", "Tue", "Wed", "Thu", "Fri"][i]}</small><b>{d}</b></span>)}</p>
-        <p className="ph__label">Morning</p>
-        <p className="ph__slots">{["09:00", "09:20", "10:20", "10:40", "11:00", "11:40"].map((t) => <i key={t} className={t === "10:20" ? "is-on" : t[1] === "9" ? "is-out" : undefined}>{t}</i>)}</p>
-        <p className="ph__label">How</p>
-        <ul><Row x="^video:Video visit|From home" r="+Chosen" /><Row x="^building:In the clinic|Room 4" r="" /></ul>
-        <i className="ph__cta">Book Tuesday, 10:20</i>
+    ),
+    note: ["file", "mint", "Blood test", "Ready to read", 45],
+  },
+  learn: {
+    screen: () => (
+      <Phone over dim>
+        <div className="ph__photo"><Photo src={clips.classroom.src} focus="50% 30%" sizes="300px" /><i className="ph__play"><Icon n="play" /></i></div>
+        <div className="ph__body"><Head a="How cells take in water" b="Biology 11, 6 minutes" /><p className="ph__bar"><u style={{ width: "42%" }} /></p><i className="ph__cta">Take the quiz</i></div>
       </Phone>
-    </>
-  ),
-  learn: () => (
-    <>
-      <Phone full>
-        <div className="ph__photo is-video"><Photo src={clips.classroom.src} focus="50% 30%" sizes="260px" /><em>The cell is surrounded by a thin membrane.</em></div>
-        <div className="ph__sheet"><b>How cells take in water</b><small>Biology 11, lesson 14 · 6 min</small><i className="ph__line"><u style={{ width: "42%" }} /></i>
-          <p className="ph__acts">{([["chat", "Captions"], ["file", "Read"], ["headphones", "Listen"], ["download", "Offline"]] as [IconName, string][]).map(([i, t], n) => <span key={t}><i className={n ? undefined : "is-on"}><Icon n={i} /></i>{t}</span>)}</p>
-          <p className="ph__stock"><Icon n="globe" />Captions in English and French</p><i className="ph__cta">Next: short quiz</i></div>
-      </Phone>
-      <Phone tabs={["home", "book", "chat", "user"]}>
-        <Title icon="search">My courses</Title>
-        <ul><Row x="^leaf:Biology 11|Lesson 14" r="%82" /><Row x="^bars:Algebra|Quiz on Friday" r="%64" /><Row x="^landmark:History|New unit" r="%12" /></ul>
-        <p className="ph__label">This week</p>
-        <ul><Row x="^calendar:Lab report|Due Thursday" r="~Due" /><Row x="^check:Reading, unit 6|Handed in" r="+Done" /></ul>
-      </Phone>
-    </>
-  ),
+    ),
+    note: ["chat", "lilac", "Captions on", "English and French", 40],
+  },
 };
-
-/** Two connected screens of the same app. */
-const Phones = ({ v }: { v: PhoneId }) => <div className="mk-phones">{screens[v]()}</div>;
-
-export default Phones;

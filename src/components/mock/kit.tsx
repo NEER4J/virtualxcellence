@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
 import { logos } from "@/content/logos";
 import {
-  Activity, AlertTriangle, ArrowDownRight, ArrowLeft, ArrowUp, ArrowUpRight, BadgeCheck, Banknote, BarChart3, Bell, BookOpen, Bot, Box, Boxes, Brain, Briefcase, Building2, Calendar, Camera, Check, ChevronDown, ChevronRight, Circle, ClipboardCheck, Clock, Cloud, Code2, Coins, Cpu, CreditCard, Database, Download, Eye, Factory, FileCheck, FileText, Filter, Fingerprint, Flag, Folder, Gauge, GitBranch, GitMerge, Globe, GraduationCap, HardDrive, Headphones, Heart, HeartPulse, History, Home, Inbox, KeyRound, Landmark, Laptop, Layers, LayoutGrid, Leaf, LifeBuoy, Lightbulb, LineChart, Link2, List, Lock, Mail, Map as MapIcon, MapPin, MessageSquare, Mic, Monitor, MoreHorizontal, Network, Package, Paperclip, PenLine, Phone, PieChart, Play, Plus, Printer, Receipt, RefreshCw, Rocket, Route, Scale, ScanLine, Search, Send, Server, Settings, Shield, ShieldAlert, ShieldCheck, ShoppingBag, ShoppingCart, SlidersHorizontal, Smartphone, Sparkles, Star, Stethoscope, Store, Tag, Target, Terminal, Thermometer, Truck, Undo2, User, UserCheck, UserPlus, Users, Video, Wallet, Wifi, Workflow, Wrench, X, Zap,
+  Activity, AlertTriangle, ArrowLeft, ArrowUp, BadgeCheck, Banknote, BarChart3, Bell, BookOpen, Bot, Box, Boxes, Brain, Briefcase, Building2, Calendar, Camera, Check, ChevronDown, ChevronRight, Circle, ClipboardCheck, Clock, Cloud, Code2, Coins, Cpu, CreditCard, Database, Download, Eye, Factory, FileCheck, FileText, Filter, Fingerprint, Flag, Folder, Gauge, GitBranch, GitMerge, Globe, GraduationCap, HardDrive, Headphones, Heart, HeartPulse, History, Home, Inbox, KeyRound, Landmark, Laptop, Layers, LayoutGrid, Leaf, LifeBuoy, Lightbulb, LineChart, Link2, List, Lock, Mail, Map as MapIcon, MapPin, MessageSquare, Mic, Monitor, MoreHorizontal, Network, Package, Paperclip, PenLine, Phone, PieChart, Play, Plus, Printer, Receipt, RefreshCw, Rocket, Route, Scale, ScanLine, Search, Send, Server, Settings, Shield, ShieldAlert, ShieldCheck, ShoppingBag, ShoppingCart, SlidersHorizontal, Smartphone, Sparkles, Star, Stethoscope, Store, Tag, Target, Terminal, Thermometer, Truck, Undo2, User, UserCheck, UserPlus, Users, Video, Wallet, Wifi, Workflow, Wrench, X, Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -11,42 +10,6 @@ export const icons = {
 
 export type IconName = keyof typeof icons;
 export const Icon = ({ n }: { n: IconName }) => { const C = icons[n]; return <C aria-hidden="true" strokeWidth={1.8} />; };
-
-const tone: Record<string, string> = { "+": "is-ok", "~": "is-due", "!": "is-hot", "=": "is-off" };
-/** "+Paid" green, "~Due" amber, "!Held" red, "=Draft" grey. */
-export const isChip = (x: string) => /^([~!=]\S|\+[A-Z])/.test(x);
-export const Chip = ({ x }: { x: string }) => <i className={`mk-chip ${tone[x[0]] || "is-off"}`}>{tone[x[0]] ? x.slice(1) : x}</i>;
-
-const initials = (name: string) => name.replace(/^Dr\.? /, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("");
-const tint = (name: string) => Array.from(name).reduce((a, c) => a + c.charCodeAt(0), 0) % 6;
-export const Face = ({ name }: { name: string }) => <i className={`mk-face is-${tint(name)}`}>{initials(name)}</i>;
-
-/** A small line without axes, for table cells and key figures. */
-export const Spark = ({ v }: { v: number[] }) => {
-  const lo = Math.min(...v), hi = Math.max(...v), span = Math.max(hi - lo, 3.5), y = (n: number) => 21 - ((n - lo + (span - hi + lo) / 2) / span) * 18;
-  return <svg className="mk-spark" viewBox="0 0 64 24" preserveAspectRatio="none" aria-hidden="true"><polyline points={v.map((n, i) => `${((i / (v.length - 1)) * 62 + 1).toFixed(1)},${y(n).toFixed(1)}`).join(" ")} /></svg>;
-};
-
-const two = (x: string): ReactNode => {
-  const [a, b] = x.split("|");
-  return b === undefined ? a : <span className="mk-two"><b>{a}</b><small>{b}</small></span>;
-};
-
-/**
- * One table cell or label, written in short codes:
- * "@Dana Cole" a person, "^truck:Freight" an icon, "%64" a progress bar, "#3,5,4" a small line,
- * "+Paid" a status, "+18%" a change, and "a|b" for a second, quieter line.
- */
-export const Cell = ({ x }: { x: string }) => {
-  if (isChip(x)) return <Chip x={x} />;
-  const rest = x.slice(1);
-  if (x[0] === "@") return <span className="mk-who"><Face name={rest.split("|")[0]} />{two(rest)}</span>;
-  if (x[0] === "^") { const at = x.indexOf(":"); return <span className="mk-who"><i className="mk-tile"><Icon n={x.slice(1, at) as IconName} /></i>{two(x.slice(at + 1))}</span>; }
-  if (/^%\d/.test(x)) return <span className="mk-prog"><i><b style={{ width: `${rest}%` }} /></i>{rest}%</span>;
-  if (/^#\d+(,\d+)+$/.test(x)) return <Spark v={rest.split(",").map(Number)} />;
-  if (/^[+-][$\d]/.test(x) && !x.includes("°")) return <span className="mk-delta">{x[0] === "+" ? <ArrowUpRight aria-hidden="true" /> : <ArrowDownRight aria-hidden="true" />}{rest}</span>;
-  return <>{two(x)}</>;
-};
 
 /** A product logo, or its name when we have no logo file. */
 export const Brand = ({ name }: { name: string }) => {

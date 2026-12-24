@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import AskDemo from "@/components/landing/AskDemo";
+import { Scene } from "@/components/mock/Shots";
 import Clip from "@/components/landing/Clip";
 import SolutionPanels from "@/components/landing/SolutionPanels";
 import { SparkIcon } from "@/components/site/Icons";
@@ -120,7 +121,7 @@ const Home = () => (
       </section>
 
       <section className="lp-frame lp-demo">
-        <Photo className="lp-frame__bg" src={media.dusk.src} />
+        <Scene bg="city" />
         <h2>Ask a question, see the source</h2>
         <p>This knowledge search answers from company policies and respects who is asking. Change the role and watch the answer change.</p>
         <AskDemo />
