@@ -1,7 +1,6 @@
 import { ReactElement } from "react";
 import { Metadata } from "next";
 import { generateSeoMetadata } from '@/lib/seo'
-import Header from "@/components/Home/Header";
 import Breadcrumb from "@/components/AiAgency/common/Breadcrumb";
 import FooterSection from "@/components/Home/FooterSection";
 
@@ -40,7 +39,6 @@ export async function generateMetadata(): Promise<Metadata> {
 const PrivacyPolicyPage = (): ReactElement => {
   return (
     <div className="body-wrapper body-inner-page">
-      <Header />
       <main>
         <Breadcrumb
           title="Privacy Policy"
@@ -214,7 +212,7 @@ const PrivacyPolicyPage = (): ReactElement => {
                     <div className="contact-info">
                       <p className="mb-2"><strong>Email:</strong> info@virtualxcellence.com</p>
                       <p className="mb-2"><strong>Canada:</strong> +1-905-823-7677</p>
-                      <p className="mb-2"><strong>India:</strong> +91-120-4286226</p>
+                      <p className="mb-2"><strong>India:</strong> +91 84471 00088</p>
                     </div>
                   </div>
 

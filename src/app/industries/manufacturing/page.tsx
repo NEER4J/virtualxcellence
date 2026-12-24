@@ -12,12 +12,11 @@ import KeyChallenges from "@/components/Industries/KeyChallenges";
 import OurSolutions from "@/components/Industries/OurSolutions";
 import TechnologiesWeUse from "@/components/Industries/TechnologiesWeUse";
 import ImpactWeDeliver from "@/components/Industries/ImpactWeDeliver";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/industries/manufacturing', {
-    title: "Manufacturing Industry Solutions || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Transform manufacturing with Virtual Xcellence. Industry 4.0 solutions, IoT integration, smart factory automation, and manufacturing technology consulting for modern production facilities.",
+    title: "Industrial & Manufacturing | Virtual Xcellence",
+    description: "Predictive maintenance, quality control, connected equipment and supply chain systems.",
     keywords: [
       "Virtual Xcellence manufacturing",
       "Industry 4.0 solutions",
@@ -44,12 +43,12 @@ const ManufacturingPage = (): ReactElement => {
   const industryData = {
     overview: {
       title: "Manufacturing Industry",
-      description: "Manufacturing companies face increasing pressure to optimize production, reduce costs, and improve quality while adapting to Industry 4.0 technologies. From IoT integration to predictive analytics, the sector demands innovative automation solutions. At Virtual Xcellence, we empower manufacturers to leverage smart technologies for enhanced operational efficiency, quality control, and sustainable production processes.",
+      description: "Manufacturers need less unplanned downtime, steadier quality and better use of the data their equipment already produces. We connect new tools to existing machines and systems.",
       imageSrc: "/assets/imgs/industries/manufacturing/industry.jpg",
       imageAlt: "Manufacturing Technology Solutions"
     },
     challenges: {
-      title: "Key Challenges",
+      title: "Common challenges",
       challenges: [
         { text: "Implementing Industry 4.0 and smart factory technologies" },
         { text: "Optimizing production efficiency and reducing downtime" },
@@ -59,8 +58,8 @@ const ManufacturingPage = (): ReactElement => {
       ]
     },
     solutions: {
-      title: "Our Solutions",
-      description: "Comprehensive manufacturing technology solutions that address modern production challenges. Below are the detailed solutions we offer:",
+      title: "Where we can help",
+      description: "The areas we most often work on in this sector.",
       solutions: [
         {
           title: "Smart Factory & IoT Integration",
@@ -100,7 +99,7 @@ const ManufacturingPage = (): ReactElement => {
       ]
     },
     technologies: {
-      title: "Technologies We Use",
+      title: "Tools and technologies",
       technologies: [
         {
           title: "IoT & Sensors",
@@ -144,28 +143,14 @@ const ManufacturingPage = (): ReactElement => {
       ]
     },
     impact: {
-      title: "Impact We Deliver",
+      title: "What clients aim for",
       impacts: [
-        { text: "Reduced equipment downtime by up to 50%" },
+        { text: "Less unplanned equipment downtime" },
         { text: "Improved production efficiency and throughput" },
         { text: "Enhanced quality control and defect reduction" },
         { text: "Optimized supply chain and inventory management" }
       ]
     }
-  };
-
-  // Text Slider Data for Manufacturing
-  const textSliderData = {
-    items: [
-      { id: 1, text: "Smart Factories", suffix: "for Industry 4.0" },
-      { id: 2, text: "IoT Integration", suffix: "for Connected Manufacturing" },
-      { id: 3, text: "Predictive Maintenance", suffix: "for Equipment Optimization" },
-      { id: 4, text: "Quality Control", suffix: "for Enhanced Standards" },
-      { id: 5, text: "Supply Chain Automation", suffix: "for Operational Efficiency" },
-      { id: 6, text: "Production Analytics", suffix: "for Data-Driven Insights" },
-      { id: 7, text: "Digital Twins", suffix: "for Virtual Modeling" },
-      { id: 8, text: "Robotic Automation", suffix: "for Process Optimization" }
-    ]
   };
 
   // FAQ Data for Manufacturing
@@ -176,11 +161,11 @@ const ManufacturingPage = (): ReactElement => {
     },
     {
       question: "Can you integrate with existing manufacturing equipment?",
-      answer: "Yes, we specialize in integrating new technology solutions with legacy manufacturing equipment and systems to maximize your existing investments.",
+      answer: "Yes. We usually add sensors or gateways to existing equipment before recommending a replacement.",
     },
     {
       question: "Do you provide predictive maintenance solutions?",
-      answer: "Absolutely, we develop AI-powered predictive maintenance systems that help prevent equipment failures and optimize maintenance schedules.",
+      answer: "Yes. Predictive maintenance needs enough failure history to learn from, so we check your data first.",
     },
     {
       question: "How do you ensure manufacturing data security?",
@@ -192,26 +177,21 @@ const ManufacturingPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb
-          title="MANUFACTURING"
-          subTitle="Revolutionizing Production Through Technology"
-          pageName="MANUFACTURING"
-          subtext="The manufacturing industry is experiencing a digital revolution with Industry 4.0 technologies transforming how products are designed, produced, and delivered. At Virtual Xcellence, we help manufacturers leverage smart technologies to improve efficiency, reduce costs, and enhance product quality."
+          title="Industrial & Manufacturing"
+          subtext="Predictive maintenance, quality control, connected equipment and supply chain systems."
+          trail={[{ label: "Industries", href: "/industries" }]}
         />
         
         {/* Industry Overview */}
         <IndustryOverview 
           title={industryData.overview.title}
           description={industryData.overview.description}
-          imageSrc={industryData.overview.imageSrc}
-          imageAlt={industryData.overview.imageAlt}
         />
 
         {/* Key Challenges */}
         <KeyChallenges 
           title={industryData.challenges.title}
           challenges={industryData.challenges.challenges}
-          imageSrc="/assets/imgs/industries/manufacturing/challenges.jpg"
-          imageAlt="Manufacturing Industry Challenges"
         />
 
         {/* Our Solutions */}
@@ -221,7 +201,7 @@ const ManufacturingPage = (): ReactElement => {
           solutions={industryData.solutions.solutions}
         />
 
-        {/* Technologies We Use */}
+        {/* Tools and technologies */}
         <TechnologiesWeUse 
           title={industryData.technologies.title}
           technologies={industryData.technologies.technologies}
@@ -231,12 +211,6 @@ const ManufacturingPage = (): ReactElement => {
         <ImpactWeDeliver 
           title={industryData.impact.title}
           impacts={industryData.impact.impacts}
-          imageSrc="/assets/imgs/industries/manufacturing/impact.jpg"
-          imageAlt="Manufacturing Industry Impact"
-        />
-
-        <ServiceTextSliderSection 
-          textSliderData={textSliderData}
         />
 
         <IndustriesFaqSection 
@@ -246,11 +220,7 @@ const ManufacturingPage = (): ReactElement => {
         />
       </main>
       
-      <FooterSection 
-        ctaHeading="Ready to transform your manufacturing operations with technology?"
-        buttonLabel="Schedule a consultation"
-        buttonLink="/contact"
-      />
+      <FooterSection />
     </div>
   );
 };

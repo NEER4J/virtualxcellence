@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic'
 import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/cybersecurity', {
-    title: "Cybersecurity Services || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Explore our comprehensive cybersecurity services with Virtual Xcellence. Professional security solutions, threat protection, and digital safety for your business with advanced security measures.",
+    title: "Cybersecurity | Virtual Xcellence",
+    description: "Risk assessment, security architecture, monitoring, compliance support and incident readiness.",
     keywords: [
       "Virtual Xcellence cybersecurity",
       "cybersecurity services",
@@ -62,7 +61,7 @@ const CybersecurityPage = (): ReactElement => {
         title: "Managed Security Services (MSS)",
         description: "Round-the-clock monitoring of your IT environment with advanced SIEM (Splunk, IBM QRadar) and threat detection.",
         items: [
-          "24/7 Security Operations Center (SOC)",
+          "Security operations monitoring",
           "Real-time threat intelligence",
           "Automated response workflows"
         ],
@@ -118,7 +117,7 @@ const CybersecurityPage = (): ReactElement => {
         title: "Incident Response & Forensics",
         description: "Rapid detection, containment, and recovery from cyber incidents.",
         items: [
-          "24/7 response team",
+          "Agreed response times and escalation",
           "Digital forensics to trace root cause",
           "Business continuity planning"
         ],
@@ -194,86 +193,40 @@ const CybersecurityPage = (): ReactElement => {
     }
   ];
 
-  // Text Slider Data for Cybersecurity
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Where Security Meets Innovation`,
-        suffix: `Protecting Your Digital Future`,
-      },
-      {
-        id: 2,
-        text: `Advanced Cybersecurity Solutions`,
-        suffix: `Defending Against Modern Threats`,
-      },
-      {
-        id: 3,
-        text: `Security. Protection. Peace of Mind.`,
-        suffix: `We Shield Your Business`,
-      },
-      {
-        id: 4,
-        text: `Intelligent Threat Detection`,
-        suffix: `Securing Your Digital Assets`,
-      },
-      {
-        id: 5,
-        text: `Compliance & Risk Management`,
-        suffix: `Meeting Global Standards`,
-      },
-      {
-        id: 6,
-        text: `24/7 Security Operations`,
-        suffix: `Always Watching, Always Protecting`,
-      },
-      {
-        id: 7,
-        text: `Zero Trust Architecture`,
-        suffix: `Never Trust, Always Verify`,
-      },
-      {
-        id: 8,
-        text: `Incident Response Excellence`,
-        suffix: `Rapid Recovery, Minimal Impact`,
-      },
-    ],
-  };
-
   // Business Impact Data for Cybersecurity
   const businessImpactData = {
-    title: "The Business Impact of Cybersecurity",
-    description: "Our comprehensive cybersecurity solutions protect your digital assets while enabling business growth. Organizations with robust security frameworks experience fewer disruptions and maintain customer trust.",
-    description2: "We help prevent costly data breaches, ensure regulatory compliance, and maintain business continuity. Our clients report 99.9% uptime, reduced security incidents, and improved customer confidence, leading to sustained business growth and competitive advantage."
+    title: "What to measure",
+    description: "Useful security figures are specific: how many high-risk findings are open and for how long, how quickly incidents are contained, and how long recovery takes in a rehearsal.",
+    description2: "We report those rather than counting alerts.",
   };
 
   // Industry Applications Data for Cybersecurity
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our cybersecurity solutions are tailored to meet the unique security requirements and compliance standards across different industries.",
-    description2: "From healthcare with HIPAA compliance and patient data protection, to finance with PCI-DSS standards and fraud prevention, government with critical infrastructure protection, and retail with secure customer data and transaction protection. Our industry expertise ensures compliance and optimal security posture."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "We help organizations work towards HIPAA requirements in healthcare, PCI DSS in finance and retail, and national cybersecurity controls in government.",
   };
 
   // Why Work With Us Data for Cybersecurity
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine deep cybersecurity expertise with business understanding to deliver security solutions that protect without hindering operations. With 24/7 SOC monitoring and rapid incident response capabilities.",
-    description2: "Our certified security professionals, proven track record in threat prevention, and comprehensive compliance support ensure your business stays secure and compliant. We provide ongoing security awareness training and continuous monitoring for peace of mind."
+    title: "How we work with you",
+    description: "Security has to work for the people using the system, or they will go around it. We design controls with that in mind.",
+    description2: "Monitoring hours, response times and escalation contacts are written into the agreement, so everyone knows what happens at 3 a.m.",
   };
 
   // FAQ Data for Cybersecurity
   const faqData = [
     {
       question: "How quickly can you respond to a breach?",
-      answer: "Within minutes, our SOC operates 24/7 with incident response playbooks.",
+      answer: "Monitoring hours and response times are set in your service agreement. Ask us for the options and what each one covers.",
     },
     {
       question: "Do you offer compliance audits?",
-      answer: "Yes, we align with GDPR, HIPAA, PCI-DSS, and more.",
+      answer: "Yes. We help you prepare for frameworks such as GDPR, HIPAA, PCI DSS and ISO 27001. Certification itself comes from an independent assessor.",
     },
     {
       question: "Can you secure hybrid environments?",
-      answer: "Absolutely, we specialize in cloud + on-premise security models.",
+      answer: "Yes, including environments that combine the two.",
     },
   ];
 
@@ -281,28 +234,24 @@ const CybersecurityPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="CYBERSECURITY"
-            subTitle="Secure Your Digital Future with Virtual Xcellence"
-            pageName="CYBERSECURITY"
-            subtext="In today's hyperconnected world, businesses face an ever-evolving threat landscape. Cyberattacks are no longer isolated incidents, they are a daily reality. The cost of a single breach can run into millions, not to mention the reputational damage. At Virtual Xcellence, we provide end-to-end cybersecurity solutions that help businesses protect, detect, respond, and recover with confidence."
+            title="Cybersecurity"
+            subtext="Risk assessment, security architecture, monitoring, compliance support and incident readiness."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Cybersecurity & Resilience", href: "/solutions/cybersecurity-resilience" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/cybersecurity/challenges.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/cybersecurity/impact.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our Cybersecurity Approach"
-            sectionSubtitle="We follow a structured, proven framework"
+            sectionSubtitle="Assess, fix what matters first, then test it"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/cybersecurity/application.png"
           />
           <ServiceToolsSection 
             toolsData={toolsData}
@@ -310,19 +259,16 @@ const CybersecurityPage = (): ReactElement => {
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/cybersecurity/incident.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="Cybersecurity FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Let's secure your business today."
-          buttonLabel="Book a free consultation"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Need to know where you stand?"
+          buttonLink="/contact?topic=cybersecurity"
         />
     </div>
   );

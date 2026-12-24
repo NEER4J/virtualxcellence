@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic'
 import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/integration-and-professional-services', {
-    title: "Integration and Professional Services || Virtual Xcellence - AI & Platform Integration Solutions",
-    description: "Expert integration and professional services for Zoho, OpenAI, DataDog, Google Gemma 2, Meta AI, Command R+, and BLOOM platforms. Seamless AI integration, data analytics, and professional consulting services.",
+    title: "Integration & Professional Services | Virtual Xcellence",
+    description: "Integration of Zoho, OpenAI, Datadog and other platforms with your business systems.",
     keywords: [
       "Virtual Xcellence integration services",
       "Zoho integration",
@@ -42,7 +41,7 @@ const IntegrationAndProfessionalServicesPage = (): ReactElement => {
   const challengeData = {
     subtitle: "",
     title: "The Integration Challenges Businesses Face",
-    description: "We help you overcome these by creating seamless, efficient, and cost-effective AI and platform integrations.",
+    description: "We connect these systems so data is entered once and stays consistent.",
     challenges: [
       "Disconnected AI platforms causing data silos and inefficiency",
       "Manual data processing leading to errors and time waste",
@@ -146,7 +145,7 @@ const IntegrationAndProfessionalServicesPage = (): ReactElement => {
     },
     {
       title: "Integration Architecture Design", 
-      text: "Designing seamless AI platform connections and data flow",
+      text: "Designing platform connections and data flow",
       number: "02"
     },
     {
@@ -215,78 +214,32 @@ const IntegrationAndProfessionalServicesPage = (): ReactElement => {
     }
   ];
 
-  // Text Slider Data for Integration and Professional Services
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `AI Platform Integration`,
-        suffix: `Connecting Your AI Tools`,
-      },
-      {
-        id: 2,
-        text: `Zoho Professional Services`,
-        suffix: `Tailored Business Solutions`,
-      },
-      {
-        id: 3,
-        text: `OpenAI Integration Expert`,
-        suffix: `Powerful AI Connections`,
-      },
-      {
-        id: 4,
-        text: `DataDog Monitoring`,
-        suffix: `Comprehensive Analytics`,
-      },
-      {
-        id: 5,
-        text: `Google Gemma 2 Integration`,
-        suffix: `Advanced AI Models`,
-      },
-      {
-        id: 6,
-        text: `Meta AI & Command R+`,
-        suffix: `Cutting-Edge AI Platforms`,
-      },
-      {
-        id: 7,
-        text: `BLOOM AI Integration`,
-        suffix: `Open Source AI Solutions`,
-      },
-      {
-        id: 8,
-        text: `Professional Consulting`,
-        suffix: `Expert AI Guidance`,
-      },
-    ],
-  };
-
   // Business Impact Data for Integration and Professional Services
   const businessImpactData = {
-    title: "The Business Impact of AI Platform Integration",
-    description: "Our AI integration solutions eliminate data silos and streamline operations. Organizations see immediate improvements in efficiency, AI model performance, and automated decision-making.",
-    description2: "We help achieve 80% reduction in manual AI processing, 60% faster AI model deployment, and 95% improvement in AI accuracy. Our clients report significant cost savings, improved AI performance, and enhanced business intelligence through seamless AI platform integration."
+    title: "What to measure",
+    description: "Count the re-keying, exports and manual checks an integration removes, and the errors that disappear with them.",
+    description2: "We record those figures first and report them again once the connection is live.",
   };
 
   // Industry Applications Data for Integration and Professional Services
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our AI integration solutions are tailored to meet the unique requirements and challenges across different industries.",
-    description2: "From healthcare with AI-powered patient data analysis and medical imaging integration, to finance with AI-driven fraud detection and risk assessment, retail with AI-powered customer analytics and recommendation engines, manufacturing with AI-driven predictive maintenance and quality control, and professional services with AI-powered document analysis and workflow automation. Our industry expertise ensures AI solutions that drive real business value."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "Examples include linking patient data in healthcare, risk checks in finance, customer analytics in retail, quality data in manufacturing and document analysis in professional services.",
   };
 
   // Why Work With Us Data for Integration and Professional Services
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine deep AI expertise with business process understanding to deliver seamless AI platform integrations. Our experienced team specializes in complex AI integrations and professional consulting services.",
-    description2: "Our proven track record includes 200+ successful AI integrations, expertise in 15+ AI platforms, and comprehensive support from planning to maintenance. We provide ongoing monitoring, troubleshooting, and optimization to ensure your AI integrations continue to deliver value as your business grows."
+    title: "How we work with you",
+    description: "We use supported interfaces wherever they exist, so a vendor upgrade is less likely to break the connection.",
+    description2: "Each integration comes with monitoring, error alerts and a guide for the team that looks after it.",
   };
 
   // FAQ Data for Integration and Professional Services
   const faqData = [
     {
       question: "Do you specialize in Zoho platform integration?",
-      answer: "Yes, we are certified Zoho partners with extensive experience in CRM, Books, Creator, and Analytics integration and professional services.",
+      answer: "Yes. We work with Zoho CRM, Books, Creator and Analytics.",
     },
     {
       question: "How long does a typical AI integration project take?",
@@ -294,7 +247,7 @@ const IntegrationAndProfessionalServicesPage = (): ReactElement => {
     },
     {
       question: "Can you integrate OpenAI with other AI platforms?",
-      answer: "Absolutely, we specialize in connecting OpenAI with Zoho, DataDog, Google Gemma 2, Meta AI, and other platforms through custom APIs and middleware.",
+      answer: "Yes. We connect OpenAI with Zoho, Datadog and other platforms through APIs and middleware.",
     },
     {
       question: "Do you provide ongoing support for AI integrations?",
@@ -310,28 +263,24 @@ const IntegrationAndProfessionalServicesPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="INTEGRATION & PROFESSIONAL SERVICES"
-            subTitle="AI Platform Integration & Professional Consulting"
-            pageName="INTEGRATION & PROFESSIONAL SERVICES"
-            subtext="In today's AI-driven landscape, businesses rely on multiple AI platforms and professional services to manage different aspects of their operations. At VirtualXcellence, we specialize in connecting AI platforms like OpenAI, Zoho, DataDog, Google Gemma 2, Meta AI, Command R+, and BLOOM, creating seamless AI workflows that eliminate data silos and improve efficiency."
+            title="Integration & Professional Services"
+            subtext="We connect platforms such as Zoho, OpenAI and Datadog with the business systems you already run."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Digital Engineering & Cloud", href: "/solutions/digital-engineering-cloud" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/integration-and-professional-services/integration-challenges.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/integration-and-professional-services/business-impact.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our AI Integration Approach"
-            sectionSubtitle="We follow a systematic methodology to ensure reliable, scalable, and maintainable AI platform integrations"
+            sectionSubtitle="Map, connect, test with real data, then hand over"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/integration-and-professional-services/industry-application.png"
           />
           <ServiceToolsSection 
             toolsData={toolsData}
@@ -339,19 +288,16 @@ const IntegrationAndProfessionalServicesPage = (): ReactElement => {
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/integration-and-professional-services/why-us.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="Integration & Professional Services FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Ready to integrate your AI platforms and streamline your operations?"
-          buttonLabel="Get your AI integration consultation"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Which systems should be talking to each other?"
+          buttonLink="/contact?topic=engineering"
         />
     </div>
   );

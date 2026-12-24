@@ -1,276 +1,115 @@
 "use client";
-import { useState } from "react";
-import Sidebar from "@/components/Home/SideBar/SideBar";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import useStickyHeader from "@/Hook/useStickyHeader";
-import { 
-  Shield, 
-  Code, 
-  MessageSquare, 
-  UserCog, 
-  DollarSign, 
-  RefreshCw, 
-  Bot, 
-  Cloud, 
-  Building2,
-  Heart,
-  CreditCard,
-  Factory,
-  ShoppingCart,
-  GraduationCap,
-  Settings
-} from "lucide-react";
+import { usePathname } from "next/navigation";
+import { nav } from "@/content/nav";
+import { contactHref } from "@/content/topics";
 
-// --- TYPE DEFINITIONS ---
-interface MenuItem {
-  title: string;
-  href?: string;
-  icon?: React.ComponentType<{ className?: string }>;
-  subtitle?: string;
-  children?: MenuItem[];
-}
-interface HeaderData {
-  logo: {
-    href: string;
-    src: string;
-    alt: string;
+const Header: React.FC<{ version?: number }> = ({ version = 1 }) => {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenMenu(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMobileOpen(false);
+      setOpenMenu(null);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const close = () => {
+    setMobileOpen(false);
+    setOpenMenu(null);
   };
-  menuItems: MenuItem[];
-  cta: {
-    href: string;
-    label: string;
-  };
-}
-
-// --- TYPED DATA OBJECT ---
-const headerData:HeaderData = {
-  logo: {
-    href: "/",
-    src: "/assets/imgs/logo/VX-Logo.png",
-    alt: "Virtual Xcellence Logo",
-  },
-  menuItems: [
-    { title: "Home", href: "/" },
-    { title: "About", href: "/about" },
-    {
-      title: "Services", href: "/services",
-      children: [
-        { 
-          title: "AI & Automation", 
-          href: "/services/ai-automation",
-          icon: Bot,
-          subtitle: "Intelligent automation systems"
-        },
-        { 
-          title: "Integration & Professional Services", 
-          href: "/services/integration-and-professional-services",
-          icon: Settings,
-          subtitle: "AI platform integration & consulting"
-        },
-        { 
-          title: "Consultation", 
-          href: "/services/consultation",
-          icon: MessageSquare,
-          subtitle: "Strategic technology guidance"
-        },
-        { 
-          title: "Fractional CTO", 
-          href: "/services/fractional-cto",
-          icon: UserCog,
-          subtitle: "Part-time technology leadership"
-        },
-        { 
-          title: "Cybersecurity", 
-          href: "/services/cybersecurity",
-          icon: Shield,
-          subtitle: "Protect your digital assets"
-        },
-        { 
-          title: "Development", 
-          href: "/services/development",
-          icon: Code,
-          subtitle: "Custom software solutions"
-        },
-        { 
-          title: "Fractional CFO", 
-          href: "/services/fractional-cfo",
-          icon: DollarSign,
-          subtitle: "Financial strategy expertise"
-        },
-        { 
-          title: "Business Transformation", 
-          href: "/services/business-transformation",
-          icon: RefreshCw,
-          subtitle: "Digital transformation solutions"
-        },
-        { 
-          title: "Cloud & Infrastructure", 
-          href: "/services/cloud-infrastructure",
-          icon: Cloud,
-          subtitle: "Scalable cloud solutions"
-        },
-        { 
-          title: "Business Process Outsourcing", 
-          href: "/services/business-process-outsourcing",
-          icon: Building2,
-          subtitle: "Streamlined business operations"
-        },
-      ],
-    },
-    {
-      title: "Industries", href: "/industries",
-      children: [
-        { 
-          title: "Healthcare", 
-          href: "/industries/healthcare",
-          icon: Heart,
-          subtitle: "Healthcare technology solutions"
-        },
-        { 
-          title: "Finance", 
-          href: "/industries/finance",
-          icon: CreditCard,
-          subtitle: "Fintech and banking solutions"
-        },
-        { 
-          title: "Manufacturing", 
-          href: "/industries/manufacturing",
-          icon: Factory,
-          subtitle: "Industrial automation & IoT"
-        },
-        { 
-          title: "Retail & E-commerce", 
-          href: "/industries/retail",
-          icon: ShoppingCart,
-          subtitle: "Digital commerce platforms"
-        },
-        { 
-          title: "Education", 
-          href: "/industries/education",
-          icon: GraduationCap,
-          subtitle: "EdTech learning solutions"
-        },
-      ],
-    },
-    // { title: "Case Studies", href: "/case-studies" },
-    { title: "Careers", href: "/careers" },
-    { title: "Contact", href: "/contact" },
-  ],
-  cta: {
-    href: "/contact",
-    label: "Let's Connect",
-  },
-};
-
-const Header: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const handleSidebar = () => setIsOpen((prev) => !prev);
-  useStickyHeader();
-
-  const renderMenu = (items: MenuItem[]): JSX.Element[] =>
-    items.map((item, index) => (
-      <li
-        key={index}
-        className={item?.children ? "menu-item-has-children" : ""}
-      >
-        <Link href={item?.href || "#0"}>
-          {item?.children ? (
-            item?.title
-          ) : (
-            <div className="header-menu-item">
-              {item?.icon && (
-                <item.icon className="w-5 h-5 flex-shrink-0 text-blue-600 d-none" />
-              )} 
-              <div className="header-menu-item-content">
-                <span className="header-menu-item-title">{item?.title}</span>
-                {item?.subtitle && (
-                  <span className="header-menu-item-subtitle">{item?.subtitle}</span>
-                )}
-              </div>
-            </div>
-          )}
-        </Link>
-        {item?.children && (
-          <ul className="dp-menu header-menu-item-children">
-            <div className="menu-services-grid">
-              <div className="menu-services-list">
-                {renderMenu(item?.children)}
-              </div>
-              <div className="menu-promo-card">
-                <div className="promo-card-image">
-                  <img 
-                    src="/assets/imgs/hero/hero-vector-bg.png" 
-                    alt="Promotional Offer" 
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                </div>
-                <div className="promo-card-content">
-                  <h3 className="promo-card-title">Transform Your Business</h3>
-                  <p className="promo-card-description">
-                    Get a free consultation and discover how our services can accelerate your digital transformation.
-                  </p>
-                  <Link 
-                    href="/contact" 
-                    className="promo-card-cta"
-                  >
-                    Get Free Consultation
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </ul>
-        )}
-      </li>
-    ));
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <>
-      <Sidebar isOpen={isOpen} handleSidebar={handleSidebar} />
-      <header className="header-area-4">
-        <div className="header-main header-sticky mt-2">
-          <div className="container">
-            <div className="header-area-4-inner shadow-sm">
-              <div className="header-logo">
-                <Link href={headerData?.logo?.href}>
-                  <img
-                    src={headerData?.logo?.src}
-                    alt={headerData?.logo?.alt}
-                    className="normal-logo"
-                  />
-                </Link>
-              </div>
+    <header className={`vx vx-header vx-header--${version}`} ref={headerRef}>
+      <a href="#main" className="vx-skip">Skip to content</a>
+      <div className="container vx-header__bar">
+        <Link href="/" className="vx-header__logo" onClick={close}>
+          <img src="/assets/imgs/logo/VX-Logo.png" alt="Virtual Xcellence home" width={148} height={36} />
+        </Link>
 
-              <div className="header-nav pos-center">
-                <nav className="main-menu d-none d-xl-block">
-                  <ul className="flex space-x-6">
-                    {renderMenu(headerData?.menuItems)}
-                  </ul>
-                </nav>
-              </div>
+        <button
+          type="button"
+          className="vx-header__toggle"
+          aria-expanded={mobileOpen}
+          aria-controls="site-nav"
+          onClick={() => setMobileOpen((v) => !v)}
+        >
+          {mobileOpen ? "Close" : "Menu"}
+        </button>
 
-              <div className="header-button">
-                <Link
-                  href={headerData?.cta?.href}
-                  className="t-btn t-btn-primary bg-active"
+        <nav id="site-nav" aria-label="Main" className={`vx-nav${mobileOpen ? " is-open" : ""}`}>
+          <ul>
+            {nav.map((item) => {
+              const open = openMenu === item.title;
+              const id = `menu-${item.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+              return (
+                <li
+                  key={item.title}
+                  className={`${open ? "is-open" : ""}${isCurrent(item.href) ? " is-current" : ""}`}
                 >
-                  {headerData?.cta?.label}
-                </Link>
-              </div>
-
-              <div className="header-offcanvas d-xl-none">
-                <button
-                  className="side-toggle"
-                  onClick={handleSidebar}
-                  aria-label="Toggle Sidebar"
-                >
-                  <img src="/assets/imgs/icon/icon-4.webp" alt="Toggle" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-    </>
+                  {item.children ? (
+                    <>
+                      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpenMenu(open ? null : item.title)}>
+                        {item.title}
+                      </button>
+                      <div className="vx-menu" id={id}>
+                        <ul>
+                          {item.children.map((c) => (
+                            <li key={c.href}>
+                              <Link href={c.href} onClick={close}>
+                                <span>{c.title}</span>
+                                {c.text && <small>{c.text}</small>}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        {!item.children.some((c) => c.href === item.href) && (
+                          <Link href={item.href} className="vx-menu__all" onClick={close}>
+                            {item.title === "Our Work" ? "See all our work" : `See all ${item.title.toLowerCase()}`}
+                          </Link>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    <Link href={item.href} onClick={close}>{item.title}</Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <Link href={contactHref("project")} className="vx-btn vx-btn--primary" onClick={close}>
+            Discuss your project
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 };
 

@@ -1,7 +1,6 @@
 import { ReactElement } from "react";
 import { Metadata } from "next";
 import { createRuntimePageMetadata } from '@/lib/runtime-seo'
-import Header from "@/components/Home/Header";
 
 // Force dynamic rendering - prevents static generation
 export const dynamic = 'force-dynamic'
@@ -36,7 +35,6 @@ export async function generateMetadata(): Promise<Metadata> {
 const TermsOfSalePage = (): ReactElement => {
   return (
     <div className="body-wrapper body-inner-page">
-      <Header />
       <main>
         <Breadcrumb
           title="Terms of Sale"
@@ -267,7 +265,7 @@ const TermsOfSalePage = (): ReactElement => {
                     <div className="contact-info">
                       <p className="mb-2"><strong>Email:</strong> support@virtualxcellence.com</p>
                       <p className="mb-2"><strong>Canada:</strong> +1-905-823-7677</p>
-                      <p className="mb-2"><strong>India:</strong> +91-120-4286226</p>
+                      <p className="mb-2"><strong>India:</strong> +91 84471 00088</p>
                       <p className="mb-2"><strong>Address:</strong> 28 Church St. Magnetwan ON P0A 1P0 Ontario - Magnetwan  </p>
                     </div>
                   </div>

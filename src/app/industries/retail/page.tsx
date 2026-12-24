@@ -12,12 +12,11 @@ import KeyChallenges from "@/components/Industries/KeyChallenges";
 import OurSolutions from "@/components/Industries/OurSolutions";
 import TechnologiesWeUse from "@/components/Industries/TechnologiesWeUse";
 import ImpactWeDeliver from "@/components/Industries/ImpactWeDeliver";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/industries/retail', {
-    title: "Retail & E-commerce Industry Solutions || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Transform retail and e-commerce with Virtual Xcellence. Digital commerce platforms, omnichannel solutions, customer experience optimization, and retail technology consulting for modern businesses.",
+    title: "Retail & E-commerce | Virtual Xcellence",
+    description: "Commerce platforms, inventory, demand forecasting and customer service across stores and online.",
     keywords: [
       "Virtual Xcellence retail ecommerce",
       "e-commerce platform development",
@@ -44,14 +43,14 @@ const RetailEcommercePage = (): ReactElement => {
   const industryData = {
     overview: {
       title: "Retail & E-commerce Industry",
-      description: "Retail and e-commerce businesses face intense competition and rapidly changing consumer expectations. From omnichannel experiences to AI-powered personalization, the sector demands innovative technology solutions. At Virtual Xcellence, we empower retailers and e-commerce businesses to leverage cutting-edge technology for enhanced customer experiences, operational efficiency, and sustainable growth.",
+      description: "Retailers have to keep stock, prices and customer service consistent across stores, websites and marketplaces. We connect those channels and use the data to plan better.",
       imageSrc: "/assets/imgs/industries/retail/industry.jpg",
       imageAlt: "Retail & E-commerce Technology Solutions"
     },
     challenges: {
-      title: "Key Challenges",
+      title: "Common challenges",
       challenges: [
-        { text: "Creating seamless omnichannel customer experiences" },
+        { text: "Keeping service consistent across channels" },
         { text: "Managing complex inventory across multiple channels" },
         { text: "Personalizing customer interactions at scale" },
         { text: "Ensuring secure payment processing and PCI compliance" },
@@ -59,8 +58,8 @@ const RetailEcommercePage = (): ReactElement => {
       ]
     },
     solutions: {
-      title: "Our Solutions",
-      description: "Comprehensive retail and e-commerce technology solutions that address modern business challenges. Below are the detailed solutions we offer:",
+      title: "Where we can help",
+      description: "The areas we most often work on in this sector.",
       solutions: [
         {
           title: "E-commerce Platforms & Marketplaces",
@@ -100,7 +99,7 @@ const RetailEcommercePage = (): ReactElement => {
       ]
     },
     technologies: {
-      title: "Technologies We Use",
+      title: "Tools and technologies",
       technologies: [
         {
           title: "E-commerce Platforms",
@@ -143,47 +142,33 @@ const RetailEcommercePage = (): ReactElement => {
       ]
     },
     impact: {
-      title: "Impact We Deliver",
+      title: "What clients aim for",
       impacts: [
         { text: "Increased conversion rates and customer satisfaction" },
-        { text: "Reduced operational costs by up to 35%" },
+        { text: "Lower stock-holding and handling costs" },
         { text: "Enhanced personalization leading to higher customer lifetime value" },
         { text: "Streamlined inventory management and reduced stockouts" }
       ]
     }
   };
 
-  // Text Slider Data for Retail & E-commerce
-  const textSliderData = {
-    items: [
-      { id: 1, text: "E-commerce Platforms", suffix: "for Digital Commerce" },
-      { id: 2, text: "Omnichannel Solutions", suffix: "for Seamless Experiences" },
-      { id: 3, text: "AI Personalization", suffix: "for Customer Engagement" },
-      { id: 4, text: "Mobile Commerce", suffix: "for Anytime Shopping" },
-      { id: 5, text: "Payment Solutions", suffix: "for Secure Transactions" },
-      { id: 6, text: "Inventory Management", suffix: "for Supply Chain Optimization" },
-      { id: 7, text: "Customer Analytics", suffix: "for Data-Driven Insights" },
-      { id: 8, text: "Marketplace Solutions", suffix: "for Multi-Vendor Platforms" }
-    ]
-  };
-
   // FAQ Data for Retail & E-commerce
   const faqData = [
     {
       question: "How do you create omnichannel retail experiences?",
-      answer: "We develop integrated solutions that connect online and offline channels, providing seamless customer experiences across all touchpoints including web, mobile, and physical stores.",
+      answer: "We develop integrated solutions that connect online and offline channels, so stock, prices and customer history match on web, mobile and in store.",
     },
     {
       question: "Can you integrate with existing e-commerce platforms?",
-      answer: "Yes, we have extensive experience integrating with major e-commerce platforms like Shopify, Magento, WooCommerce, and custom solutions to enhance functionality.",
+      answer: "Yes. We work with Shopify, Magento, WooCommerce and custom platforms.",
     },
     {
       question: "Do you provide mobile commerce app development?",
-      answer: "Absolutely, we develop native and cross-platform mobile commerce applications with features like product catalogs, secure payments, and personalized shopping experiences.",
+      answer: "Yes. We build native and cross-platform shopping apps with features like product catalogs, secure payments, and personalized shopping experiences.",
     },
     {
       question: "How do you handle retail data security and PCI compliance?",
-      answer: "We implement comprehensive security measures including PCI-DSS compliance, data encryption, secure payment processing, and regular security audits to protect customer data.",
+      answer: "We use an established payment provider so card data doesn't pass through your systems, and protect customer data with encryption and access controls.",
     },
   ];
 
@@ -191,26 +176,21 @@ const RetailEcommercePage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb
-          title="RETAIL & E-COMMERCE"
-          subTitle="Transforming Commerce Through Technology"
-          pageName="RETAIL & E-COMMERCE"
-          subtext="The retail and e-commerce industry is rapidly evolving with digital technologies reshaping how customers discover, purchase, and interact with brands. At Virtual Xcellence, we help retailers and e-commerce businesses leverage cutting-edge technology to create seamless, personalized shopping experiences."
+          title="Retail & E-commerce"
+          subtext="Commerce platforms, inventory, demand forecasting and customer service across stores and online."
+          trail={[{ label: "Industries", href: "/industries" }]}
         />
         
         {/* Industry Overview */}
         <IndustryOverview 
           title={industryData.overview.title}
           description={industryData.overview.description}
-          imageSrc={industryData.overview.imageSrc}
-          imageAlt={industryData.overview.imageAlt}
         />
 
         {/* Key Challenges */}
         <KeyChallenges 
           title={industryData.challenges.title}
           challenges={industryData.challenges.challenges}
-          imageSrc="/assets/imgs/industries/retail/challenges.jpg"
-          imageAlt="Retail & E-commerce Industry Challenges"
         />
 
         {/* Our Solutions */}
@@ -220,7 +200,7 @@ const RetailEcommercePage = (): ReactElement => {
           solutions={industryData.solutions.solutions}
         />
 
-        {/* Technologies We Use */}
+        {/* Tools and technologies */}
         <TechnologiesWeUse 
           title={industryData.technologies.title}
           technologies={industryData.technologies.technologies}
@@ -230,12 +210,6 @@ const RetailEcommercePage = (): ReactElement => {
         <ImpactWeDeliver 
           title={industryData.impact.title}
           impacts={industryData.impact.impacts}
-          imageSrc="/assets/imgs/industries/retail/impact.jpg"
-          imageAlt="Retail & E-commerce Industry Impact"
-        />
-
-        <ServiceTextSliderSection 
-          textSliderData={textSliderData}
         />
 
         <IndustriesFaqSection 
@@ -245,11 +219,7 @@ const RetailEcommercePage = (): ReactElement => {
         />
       </main>
       
-      <FooterSection 
-        ctaHeading="Ready to transform your retail and e-commerce business with technology?"
-        buttonLabel="Schedule a consultation"
-        buttonLink="/contact"
-      />
+      <FooterSection />
     </div>
   );
 };

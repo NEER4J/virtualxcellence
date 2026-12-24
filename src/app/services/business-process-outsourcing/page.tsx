@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic'
 import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/business-process-outsourcing', {
-    title: "Business Process Outsourcing (BPO) & Support Services || Virtual Xcellence - Creative Digital Agency NextJS Template",
-    description: "Transform your operations with scalable, cost-effective outsourcing. Virtual Xcellence BPO services include customer support, back-office operations, sales & lead generation, technical support, and AI-powered solutions.",
+    title: "Business Process Outsourcing | Virtual Xcellence",
+    description: "Customer support, back-office operations and technical support from Virtual Xcellence, run to agreed service levels.",
     keywords: [
       "Virtual Xcellence BPO services",
       "business process outsourcing",
@@ -33,7 +32,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "helpdesk services",
       "cost-effective outsourcing",
       "scalable business operations",
-      "24/7 customer support",
       "multichannel support",
       "intelligent ticket routing",
       "customer behavior analytics",
@@ -47,7 +45,7 @@ const BusinessProcessOutsourcingPage = (): ReactElement => {
   const challengeData = {
     subtitle: "",
     title: "Why Choose VirtualXcellence for BPO?",
-    description: "Focus on what matters most ,  growing your business. Leave the rest to us.",
+    description: "Focus on what matters most, growing your business. Leave the rest to us.",
     challenges: [
       "Proven Expertise → Over a decade of managing critical business functions",
       "Scalable Teams → On-demand workforce to match your business cycles",
@@ -68,7 +66,7 @@ const BusinessProcessOutsourcingPage = (): ReactElement => {
         id: 1,
         number: "01",
         title: "Customer Support Services",
-        description: "24/7 Multichannel Support (Voice, Email, Chat, Social)",
+        description: "Multichannel support by voice, email, chat and social media",
         items: [
           "Inbound & Outbound Call Center Solutions",
           "Complaint Management & Resolution",
@@ -217,69 +215,23 @@ const BusinessProcessOutsourcingPage = (): ReactElement => {
 
   // Business Impact Data for BPO
   const businessImpactData = {
-    title: "The Business Impact of BPO Services",
-    description: "Our BPO solutions drive operational efficiency and cost savings. Organizations see immediate improvements in customer satisfaction, operational costs, and business focus.",
-    description2: "We help achieve 40% cost reduction, 95% customer satisfaction rates, and 60% faster response times. Our clients report improved focus on core business activities, reduced overhead costs, and enhanced service quality through our technology-driven BPO solutions."
+    title: "What you should see",
+    description: "Outsourcing should give you predictable cost, agreed response times and more attention for your core work. We report on all three every month.",
+    description2: "Current volumes, response times and cost per case are recorded before the handover, so you can see whether the service is better.",
   };
 
   // Industry Applications Data for BPO
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our BPO solutions are tailored to meet the unique requirements and challenges across different industries.",
-    description2: "From healthcare with patient support and medical billing, to finance with customer service and compliance support, retail with customer support and order processing, technology with technical support and lead generation, and government with citizen services and administrative support. Our industry expertise ensures solutions that drive real business value."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "We support patient enquiries and medical billing in healthcare, customer service in finance, order processing in retail, technical support in technology companies and administrative work in government.",
   };
 
   // Why Work With Us Data for BPO
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine proven BPO expertise with cutting-edge technology to deliver exceptional outsourcing results. Our experienced team ensures seamless operations and superior service quality.",
-    description2: "Our proven track record includes 10+ years of BPO excellence, technology-driven processes, and comprehensive support from implementation to optimization. We provide scalable solutions, 24/7 support, and continuous improvement to ensure your business operations grow with your needs."
-  };
-
-  // Text Slider Data for BPO
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Transform Your Operations with Scalable, Cost-Effective Outsourcing`,
-        suffix: `BPO Services That Drive Growth`,
-      },
-      {
-        id: 2,
-        text: `Customer Support Services`,
-        suffix: `24/7 Multichannel Support Excellence`,
-      },
-      {
-        id: 3,
-        text: `Back-Office Operations`,
-        suffix: `Comprehensive Data & Document Management`,
-      },
-      {
-        id: 4,
-        text: `Sales & Lead Generation`,
-        suffix: `Outbound Telemarketing & Cold Calling`,
-      },
-      {
-        id: 5,
-        text: `Technical Support`,
-        suffix: `Tier 1 & Tier 2 Helpdesk Services`,
-      },
-      {
-        id: 6,
-        text: `AI-Powered Solutions`,
-        suffix: `Conversational AI & Intelligent Automation`,
-      },
-      {
-        id: 7,
-        text: `Scalable Teams`,
-        suffix: `On-Demand Workforce Solutions`,
-      },
-      {
-        id: 8,
-        text: `Cost-Effective Operations`,
-        suffix: `Reduce Overhead While Improving Quality`,
-      },
-    ],
+    title: "How we work with you",
+    description: "We document each process before we take it over, simplify it where we can, then automate the routine parts.",
+    description2: "You keep access to the data, the procedures and the reporting, so moving the work back in-house stays possible.",
   };
 
   // FAQ Data for BPO
@@ -290,7 +242,7 @@ const BusinessProcessOutsourcingPage = (): ReactElement => {
     },
     {
       question: "How do you ensure data security and compliance?",
-      answer: "We follow global standards with enterprise-grade security, compliance frameworks, and data privacy best practices across all our BPO services.",
+      answer: "We agree access rules, data handling and audit rights with you before the handover, and work inside your systems where possible.",
     },
     {
       question: "Can you scale your services based on our business needs?",
@@ -298,7 +250,7 @@ const BusinessProcessOutsourcingPage = (): ReactElement => {
     },
     {
       question: "What makes your BPO services technology-driven?",
-      answer: "We integrate AI, automation, and analytics into every process to improve efficiency, reduce costs, and deliver superior service quality.",
+      answer: "We use automation for routine steps and keep people on the cases that need judgement.",
     },
   ];
 
@@ -306,49 +258,42 @@ const BusinessProcessOutsourcingPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="BUSINESS PROCESS OUTSOURCING"
-            subTitle="Transform Your Operations with Scalable, Cost-Effective Outsourcing"
-            pageName="BPO & SUPPORT SERVICES"
-            subtext="At VirtualXcellence, we help businesses focus on growth while we manage their operational backbone. Our Business Process Outsourcing (BPO) & Support Services ensure efficiency, cost savings, and round-the-clock support for your customers and internal teams."
+            title="Business Process Outsourcing"
+            subtext="Customer support, back-office work and technical support, run to service levels you agree in the contract."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Technology Advisory & Managed Services", href: "/solutions/advisory-managed-services" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/business-process-outsourcing/why-bpo.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/business-process-outsourcing/business-impact.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our BPO Approach"
-            sectionSubtitle="We follow a structured methodology to deliver exceptional outsourcing results"
+            sectionSubtitle="A phased handover, so service to your customers continues throughout"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/business-process-outsourcing/industry-application.png"
           />
       
           <ServiceToolsSection 
             toolsData={toolsData}
-            sectionTitle="Tools & Technologies We Use"
+            sectionTitle="Tools and technologies"
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/business-process-outsourcing/why-us.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="BPO & Support Services FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Let's Build Your Outsourcing Advantage"
-          buttonLabel="Contact Us Today"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Which process takes too much of your time?"
+          buttonLink="/contact?topic=advisory"
         />
     </div>
   );

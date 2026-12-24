@@ -12,12 +12,11 @@ import KeyChallenges from "@/components/Industries/KeyChallenges";
 import OurSolutions from "@/components/Industries/OurSolutions";
 import TechnologiesWeUse from "@/components/Industries/TechnologiesWeUse";
 import ImpactWeDeliver from "@/components/Industries/ImpactWeDeliver";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/industries/education', {
-    title: "Education Industry Solutions || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Transform education with Virtual Xcellence. EdTech solutions, learning management systems, virtual classrooms, and educational technology consulting for modern learning institutions.",
+    title: "Education | Virtual Xcellence",
+    description: "Learning platforms, virtual classrooms and administration systems that staff and students can use without training.",
     keywords: [
       "Virtual Xcellence education",
       "EdTech solutions",
@@ -44,12 +43,12 @@ const EducationPage = (): ReactElement => {
   const industryData = {
     overview: {
       title: "Education Industry",
-      description: "Educational institutions face increasing pressure to deliver engaging, accessible, and effective learning experiences while managing complex administrative processes. From virtual classrooms to AI-powered learning analytics, the sector demands innovative technology solutions. At Virtual Xcellence, we empower schools, universities, and training organizations to leverage cutting-edge technology for enhanced learning outcomes and operational efficiency.",
+      description: "Schools, universities and training providers have to support remote and in-person learning while administration grows. We build and connect the systems behind both.",
       imageSrc: "/assets/imgs/industries/education/industry.jpg",
       imageAlt: "Education Technology Solutions"
     },
     challenges: {
-      title: "Key Challenges",
+      title: "Common challenges",
       challenges: [
         { text: "Adapting to hybrid and remote learning environments" },
         { text: "Ensuring student data privacy and FERPA compliance" },
@@ -59,8 +58,8 @@ const EducationPage = (): ReactElement => {
       ]
     },
     solutions: {
-      title: "Our Solutions",
-      description: "Comprehensive education technology solutions that address modern learning challenges. Below are the detailed solutions we offer:",
+      title: "Where we can help",
+      description: "The areas we most often work on in this sector.",
       solutions: [
         {
           title: "Learning Management Systems & Virtual Classrooms",
@@ -100,7 +99,7 @@ const EducationPage = (): ReactElement => {
       ]
     },
     technologies: {
-      title: "Technologies We Use",
+      title: "Tools and technologies",
       technologies: [
         {
           title: "Learning Platforms",
@@ -142,28 +141,14 @@ const EducationPage = (): ReactElement => {
       ]
     },
     impact: {
-      title: "Impact We Deliver",
+      title: "What clients aim for",
       impacts: [
         { text: "Enhanced student engagement and learning outcomes" },
-        { text: "Reduced administrative workload by up to 40%" },
+        { text: "Less time spent on administration" },
         { text: "Improved accessibility for diverse learning needs" },
         { text: "Better data-driven insights for educational decision-making" }
       ]
     }
-  };
-
-  // Text Slider Data for Education
-  const textSliderData = {
-    items: [
-      { id: 1, text: "Virtual Classrooms", suffix: "for Remote Learning" },
-      { id: 2, text: "Learning Management Systems", suffix: "for Educational Excellence" },
-      { id: 3, text: "Student Information Systems", suffix: "for Administrative Efficiency" },
-      { id: 4, text: "Educational Analytics", suffix: "for Data-Driven Insights" },
-      { id: 5, text: "Mobile Learning Apps", suffix: "for Anytime Access" },
-      { id: 6, text: "AI-Powered Tutoring", suffix: "for Personalized Learning" },
-      { id: 7, text: "Assessment Platforms", suffix: "for Better Evaluation" },
-      { id: 8, text: "Collaboration Tools", suffix: "for Enhanced Engagement" }
-    ]
   };
 
   // FAQ Data for Education
@@ -174,15 +159,15 @@ const EducationPage = (): ReactElement => {
     },
     {
       question: "Can you integrate with existing school management systems?",
-      answer: "Yes, we have extensive experience integrating with major school management systems and can work with your existing infrastructure to create seamless workflows.",
+      answer: "Yes, through the interfaces your current system supports.",
     },
     {
       question: "Do you provide mobile learning app development?",
-      answer: "Absolutely, we develop mobile learning applications that enable students to access course materials, participate in discussions, and complete assignments on any device.",
+      answer: "Yes. We build mobile learning applications that let students read course materials, join discussions and complete assignments on any device.",
     },
     {
       question: "How do you ensure student data privacy and FERPA compliance?",
-      answer: "We implement comprehensive data protection measures including FERPA compliance, data encryption, access controls, and regular security audits to protect student information.",
+      answer: "We use encryption, role-based access and audit logs, and design around the privacy law that applies to you, such as FERPA.",
     },
   ];
 
@@ -190,26 +175,21 @@ const EducationPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb
-          title="EDUCATION"
-          subTitle="Transforming Learning Through Technology"
-          pageName="EDUCATION"
-          subtext="The education industry is undergoing a digital transformation that's revolutionizing how students learn and educators teach. At Virtual Xcellence, we help educational institutions leverage cutting-edge technology to create engaging, accessible, and effective learning experiences."
+          title="Education"
+          subtext="Learning platforms, virtual classrooms and administration systems that staff and students can use without training."
+          trail={[{ label: "Industries", href: "/industries" }]}
         />
         
         {/* Industry Overview */}
         <IndustryOverview 
           title={industryData.overview.title}
           description={industryData.overview.description}
-          imageSrc={industryData.overview.imageSrc}
-          imageAlt={industryData.overview.imageAlt}
         />
 
         {/* Key Challenges */}
         <KeyChallenges 
           title={industryData.challenges.title}
           challenges={industryData.challenges.challenges}
-          imageSrc="/assets/imgs/industries/education/challenges.jpg"
-          imageAlt="Education Industry Challenges"
         />
 
         {/* Our Solutions */}
@@ -219,7 +199,7 @@ const EducationPage = (): ReactElement => {
           solutions={industryData.solutions.solutions}
         />
 
-        {/* Technologies We Use */}
+        {/* Tools and technologies */}
         <TechnologiesWeUse 
           title={industryData.technologies.title}
           technologies={industryData.technologies.technologies}
@@ -229,12 +209,6 @@ const EducationPage = (): ReactElement => {
         <ImpactWeDeliver 
           title={industryData.impact.title}
           impacts={industryData.impact.impacts}
-          imageSrc="/assets/imgs/industries/education/impact.jpg"
-          imageAlt="Education Industry Impact"
-        />
-
-        <ServiceTextSliderSection 
-          textSliderData={textSliderData}
         />
 
         <IndustriesFaqSection 
@@ -244,11 +218,7 @@ const EducationPage = (): ReactElement => {
         />
       </main>
       
-      <FooterSection 
-        ctaHeading="Ready to transform your educational institution with technology?"
-        buttonLabel="Schedule a consultation"
-        buttonLink="/contact"
-      />
+      <FooterSection />
     </div>
   );
 };

@@ -9,14 +9,13 @@ import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, Industr
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceIndustrySection from "@/components/Services/IndustrySection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/fractional-cfo', {
-    title: "Fractional CFO Services || Virtual Xcellence - Creative Digital Agency NextJS Template",
-    description: "Strategic financial leadership on-demand. Virtual Xcellence offers Fractional CFO services providing experienced finance leaders for cash flow optimization, fundraising support, and financial planning.",
+    title: "Fractional CFO | Virtual Xcellence",
+    description: "Part-time senior finance leadership for planning, reporting, cash flow and fundraising.",
     keywords: [
       "Virtual Xcellence Fractional CFO",
       "fractional CFO services",
@@ -232,69 +231,23 @@ const FractionalCFOPage = (): ReactElement => {
 
   // Business Impact Data for Fractional CFO
   const businessImpactData = {
-    title: "The Business Impact of Fractional CFO Services",
-    description: "Our Fractional CFO services drive financial clarity and strategic growth. Organizations see immediate improvements in cash flow management, financial planning, and investor readiness.",
-    description2: "We help achieve 30% improvement in cash flow, 50% reduction in financial reporting time, and 90% success rate in fundraising. Our clients report better financial visibility, improved decision-making, and enhanced investor confidence through our strategic financial leadership."
+    title: "What to expect",
+    description: "Reliable monthly figures, a cash forecast you can plan with and a clear view of what drives your margin.",
+    description2: "We agree the first 90 days with you in writing, including which reports you will have and when.",
   };
 
   // Industry Applications Data for Fractional CFO
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our Fractional CFO services are tailored to meet the unique requirements and challenges across different business types and growth stages.",
-    description2: "From startups needing fundraising and investor-ready models, to SMEs wanting to scale profitably with financial discipline, enterprises requiring interim CFO during leadership transitions, and global expansions entering the Middle East & North America. Our financial expertise ensures solutions that drive real business value."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "This suits startups preparing to raise money, growing companies that need financial discipline, larger companies between CFOs, and businesses expanding into the Middle East or North America.",
   };
 
   // Why Work With Us Data for Fractional CFO
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine strategic financial vision with hands-on execution to deliver exceptional CFO services. Our experienced team ensures financial clarity and strategic growth.",
-    description2: "Our proven track record includes 100+ successful financial transformations, cross-border expertise, and comprehensive support from planning to execution. We provide flexible engagement models, ongoing financial guidance, and strategic support to ensure your business grows with sound financial foundations."
-  };
-
-  // Text Slider Data for Fractional CFO
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Strategic Financial Leadership On-Demand`,
-        suffix: `Executive Finance Expertise When You Need It`,
-      },
-      {
-        id: 2,
-        text: `Fractional CFO Services`,
-        suffix: `Optimizing Cash Flow & Driving Profitability`,
-      },
-      {
-        id: 3,
-        text: `Financial Planning & Analysis`,
-        suffix: `Building Accurate Forecasts & Budgets`,
-      },
-      {
-        id: 4,
-        text: `Cash Flow Management`,
-        suffix: `Optimizing Working Capital & Operations`,
-      },
-      {
-        id: 5,
-        text: `Fundraising & Investor Relations`,
-        suffix: `Preparing for Investment Rounds`,
-      },
-      {
-        id: 6,
-        text: `Compliance & Risk Management`,
-        suffix: `Ensuring Regulatory Compliance`,
-      },
-      {
-        id: 7,
-        text: `M&A & Expansion Strategy`,
-        suffix: `Supporting Growth & Acquisitions`,
-      },
-      {
-        id: 8,
-        text: `Flexible Engagement Models`,
-        suffix: `Part-Time, Project-Based, or Interim`,
-      },
-    ],
+    title: "How we work with you",
+    description: "You choose the person. See the CV, interview them and speak to a reference before anyone starts.",
+    description2: "Days per month, decision rights and notice period are set out in the contract.",
   };
 
   // FAQ Data for Fractional CFO
@@ -305,11 +258,11 @@ const FractionalCFOPage = (): ReactElement => {
     },
     {
       question: "Do you work with investor-backed startups?",
-      answer: "Yes, many of our clients are venture-funded startups preparing for growth.",
+      answer: "Yes. We help with financial models, investor reporting and preparation for due diligence.",
     },
     {
       question: "Can you support cross-border compliance?",
-      answer: "Absolutely, we specialize in Middle East & North American financial regulations.",
+      answer: "We can support expansion in the Middle East and North America, and work with local tax and legal advisers on regulation.",
     },
   ];
 
@@ -317,28 +270,24 @@ const FractionalCFOPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="FRACTIONAL CFO"
-            subTitle="Strategic Financial Leadership On-Demand"
-            pageName="FRACTIONAL CFO"
-            subtext="Sound financial management is the backbone of any successful organization. However, many startups and growing businesses face the challenge of accessing senior financial leadership without incurring the high costs of a full-time Chief Financial Officer (CFO)."
+            title="Fractional CFO"
+            subtext="Part-time senior finance leadership for planning, reporting, cash flow and fundraising."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Technology Advisory & Managed Services", href: "/solutions/advisory-managed-services" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/fractional-cfo/challenges.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/fractional-cfo/impact.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our Approach"
-            sectionSubtitle="We combine strategic financial vision with hands-on execution"
+            sectionSubtitle="From first review to a steady monthly rhythm"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/fractional-cfo/industry-application.png"
           />
           <ServiceIndustrySection 
             industryData={industryData}
@@ -346,23 +295,20 @@ const FractionalCFOPage = (): ReactElement => {
           />
           <ServiceToolsSection 
             toolsData={toolsData}
-            sectionTitle="Tools & Technologies We Use"
+            sectionTitle="Tools and technologies"
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/fractional-cfo/why-work-with-us.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="Fractional CFO FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Gain strategic financial leadership without full-time costs."
-          buttonLabel="Schedule your Fractional CFO consultation"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Need a finance leader for a few days a month?"
+          buttonLink="/contact?topic=advisory"
         />
     </div>
   );

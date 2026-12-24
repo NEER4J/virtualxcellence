@@ -1,13 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { emailService } from '@/lib/email';
 import { createClient as createServiceClient } from '@supabase/supabase-js';
+import { isTopic, topics } from '@/content/topics';
 
 interface ContactFormData {
   name: string;
   email: string;
   phone?: string;
   message: string;
+  company?: string;
+  country?: string;
+  topic?: string;
+  timeline?: string;
 }
+
+const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+
+/** The leads table has one message column, so qualification details go at the top of it. */
+const composeMessage = (body: ContactFormData) => {
+  const details = [
+    ['Organization', text(body.company, 160)],
+    ['Country', text(body.country, 80)],
+    ['Topic', isTopic(body.topic) ? topics[body.topic] : ''],
+    ['Timeline', text(body.timeline, 60)],
+  ].filter(([, value]) => value);
+  const header = details.map(([label, value]) => `${label}: ${value}`).join('\n');
+  return [header, text(body.message, 5000)].filter(Boolean).join('\n\n');
+};
 
 export async function POST(request: NextRequest) {
   try {
@@ -23,7 +42,10 @@ export async function POST(request: NextRequest) {
     });
 
     const body: ContactFormData = await request.json();
-    const { name, email, phone, message } = body;
+    const name = text(body.name, 120);
+    const email = text(body.email, 200);
+    const phone = text(body.phone, 40);
+    const message = text(body.message, 5000) && composeMessage(body);
 
     // Validate required fields
     if (!name || !email || !message) {
@@ -51,10 +73,10 @@ export async function POST(request: NextRequest) {
     
     // Basic insert data without status field to avoid column errors
     const insertData = {
-      name: name.trim(),
-      email: email.trim(),
-      phone: phone?.trim() || null,
-      message: message.trim(),
+      name,
+      email,
+      phone: phone || null,
+      message,
       source: 'Contact Form'
     };
 
@@ -72,7 +94,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Send emails
-    const emailData = { name: name.trim(), email: email.trim(), phone: phone?.trim(), message: message.trim() };
+    const emailData = { name, email, phone, message };
     
     // Send both emails in parallel
     const [customerEmailSent, adminEmailSent] = await Promise.all([

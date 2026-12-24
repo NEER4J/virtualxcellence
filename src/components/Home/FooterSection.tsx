@@ -1,153 +1,86 @@
 import Link from "next/link";
+import { company } from "@/content/company";
+import { solutions } from "@/content/solutions";
+import { contactHref } from "@/content/topics";
 
 interface FooterProps {
-  data?: unknown;
   ctaHeading?: string;
+  ctaText?: string;
   buttonLabel?: string;
   buttonLink?: string;
 }
-const FooterSection:React.FC<FooterProps> = ({ 
-  ctaHeading = "Transform Your Business Into a Digital Powerhouse",
-  buttonLabel = "Contact Us",
-  buttonLink = "/contact"
-}) => {
-  return (
-    <footer className="footer-area-2">
-      <div className="area-bg" style={{display: 'none'}}>
-        <img src="/assets/imgs/shape/shape-42.webp" alt="image" />
+
+const FooterSection: React.FC<FooterProps> = ({
+  ctaHeading = "Start with a conversation, or a small pilot",
+  ctaText = "Tell us what you're trying to fix. We'll say whether we can help, who would lead it and what a sensible first step looks like.",
+  buttonLabel = "Discuss your project",
+  buttonLink = contactHref("project"),
+}) => (
+  <footer className="vx vx-footer">
+    <div className="container">
+      <div className="vx-footer__cta">
+        <div>
+          <h2>{ctaHeading}</h2>
+          <p>{ctaText}</p>
+        </div>
+        <Link href={buttonLink} className="vx-btn vx-btn--primary">{buttonLabel}</Link>
       </div>
 
-      <div className="cta-area fade-anim" suppressHydrationWarning={true}>
-        <div className="container">
-          <div className="cta-area-inner">
-            <div className="section-header">
-              <div className="section-title-wrapper fade-anim" suppressHydrationWarning={true}>
-               
-                <div className="title-wrapper">
-                  <h2 className="section-title">{ctaHeading}</h2>
-                </div>
-              </div>
-              <div className="btn-wrapper fade-anim" suppressHydrationWarning={true}>
-                <div className="t-btn-group">
-                  <Link className="t-btn t-btn-circle" href={buttonLink}>
-                    <i className="fa-solid fa-arrow-right"></i>
-                  </Link>
-                  <Link className="t-btn t-btn-primary" href={buttonLink}>
-                    {buttonLabel}
-                  </Link>
-                  <Link className="t-btn t-btn-circle" href={buttonLink}>
-                    <i className="fa-solid fa-arrow-right"></i>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="vx-footer__cols">
+        <div className="vx-footer__about">
+          <img src="/assets/imgs/logo/VX-Logo.png" alt="Virtual Xcellence" width={148} height={36} />
+          <p>{company.summary}</p>
+          <ul className="vx-footer__social">
+            <li><a href={company.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={company.social.x} target="_blank" rel="noopener noreferrer">X</a></li>
+            <li><a href={company.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
+        </div>
+        <nav aria-label="Solutions">
+          <h3>Solutions</h3>
+          <ul>
+            {solutions.map((s) => (
+              <li key={s.slug}><Link href={`/solutions/${s.slug}`}>{s.title}</Link></li>
+            ))}
+            <li><Link href="/industries">Industries</Link></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/about/leadership">Leadership</Link></li>
+            <li><Link href="/about/credentials">Credentials</Link></li>
+            <li><Link href="/work">Our work</Link></li>
+            <li><Link href="/lab">Innovation Lab</Link></li>
+            <li><Link href="/insights">Insights</Link></li>
+            <li><Link href="/saudi-arabia-gcc">Saudi Arabia & GCC</Link></li>
+            <li><Link href="/careers">Careers</Link></li>
+          </ul>
+        </nav>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li>Canada <a href={company.phones.canada.href}>{company.phones.canada.label}</a></li>
+            <li>India <a href={company.phones.india.href}>{company.phones.india.label}</a></li>
+            <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+            <li><Link href="/about/locations">Office addresses</Link></li>
+          </ul>
         </div>
       </div>
 
-      <div className="container">
-        <div className="footer-widget-wrapper-box">
-          <div className="footer-widget-wrapper">
-
-            {/* Logo + description + socials */}
-            <div className="footer-widget-box">
-              <div className="info-box">
-                <div className="footer-logo">
-                  <Link href="/">
-                    <img src="/assets/imgs/logo/VX-Logo.png" alt="site logo" />
-                  </Link>
-                </div>
-                <div className="text-wrapper">
-                  <p className="text">Virtual Xcellence is a Canada-based technology and consulting company helping organizations transform their operations with AI, automation, cloud, and business innovation.</p>
-                </div>
-                <div className="social-links">
-                  <Link target="_blank" href="https://www.facebook.com/vxcellence/">
-                    <i className="fa-brands fa-facebook-f"></i>
-                  </Link>
-                  <Link target="_blank" href="https://twitter.com/vxinnovation">
-                    <i className="fa-brands fa-twitter"></i>
-                  </Link>
-                  <Link target="_blank" href="https://www.linkedin.com/company/virtualxcellence/">
-                    <i className="fa-brands fa-linkedin-in"></i>
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="footer-widget-box">
-              <h2 className="title">Services</h2>
-              <ul className="footer-nav-list">
-              <li><Link href="/services/cybersecurity">Cybersecurity</Link></li>
-                <li><Link href="/services/development">Development</Link></li>
-                <li><Link href="/services/consultation">Consultation</Link></li>
-                <li><Link href="/services/fractional-cto">Fractional CTO</Link></li>
-                <li><Link href="/services/fractional-cfo">Fractional CFO</Link></li>
-                <li><Link href="/services/business-transformation">Business Transformation</Link></li>
-                <li><Link href="/services/ai-automation">AI & Automation</Link></li>
-                <li><Link href="/services/cloud-infrastructure">Cloud & Infrastructure</Link></li>
-                <li><Link href="/services/business-process-outsourcing">Business Process Outsourcing</Link></li>
-                <li><Link href="/services/integration-and-professional-services">Integration & Professional Services</Link></li>
-              </ul>
-            </div>
-
-            {/* Company Info */}
-            <div className="footer-widget-box">
-              <h2 className="title">Company Info</h2>
-              <ul className="footer-nav-list">
-                <li><Link href="/about">About</Link></li>
-                <li><Link href="/careers">Careers</Link></li>
-                <li><Link href="/contact">Contact</Link></li>
-              </ul>
-            </div>
-
-            {/* Contact Info */}
-            <div className="footer-widget-box">
-              <h2 className="title">Contact Us</h2>
-              <ul className="footer-nav-list contact">
-                <li>
-                  <span className="nav-title">Canada</span>
-                  <Link href="tel:+19058237677">+1-905-823-7677</Link>
-                </li>
-               
-                <li>
-                  <span className="nav-title">India</span>
-                  <Link href="tel:+911204286226">+91-120-4286226</Link>
-                </li>
-                <li>
-                  <span className="nav-title">Email</span>
-                  <Link href="mailto:info@virtualxcellence.com">info@virtualxcellence.com</Link>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-        </div>
+      <div className="vx-footer__legal">
+        <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
+        <ul>
+          <li><Link href="/terms-conditions">Terms & Conditions</Link></li>
+          <li><Link href="/terms-of-sale">Terms of Sale</Link></li>
+          <li><Link href="/refund-policy">Refund Policy</Link></li>
+          <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+          <li><Link href="/sitemap">Sitemap</Link></li>
+        </ul>
       </div>
-
-      <div className="copyright-area">
-        <div className="container">
-          <div className="copyright-area-inner">
-            <div className="copyright-text">
-              <p className="text">
-                Copyright © 2025{" "}
-                <Link href="#">
-                  Virtual Xcellence
-                </Link>. All rights reserved.
-              </p>
-            </div>
-            <ul className="copyright-nav-list">
-              <li><Link href="/terms-conditions">Terms & Conditions</Link></li>
-              <li><Link href="/terms-of-sale">Terms of Sale</Link></li>
-              <li><Link href="/refund-policy">Refund Policy</Link></li>
-              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link href="/sitemap">Sitemap</Link></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default FooterSection;

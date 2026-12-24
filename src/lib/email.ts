@@ -37,6 +37,17 @@ interface CareerApplicationData {
   career_experience_level: string;
 }
 
+/** Form values are written by visitors, so escape them before they go into HTML emails. */
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+const escapeContact = (data: ContactFormData): ContactFormData => ({
+  name: escapeHtml(data.name),
+  email: escapeHtml(data.email),
+  phone: data.phone ? escapeHtml(data.phone) : undefined,
+  message: escapeHtml(data.message).replace(/\n/g, '<br>'),
+});
+
 class EmailService {
   private transporter: nodemailer.Transporter;
 
@@ -73,7 +84,7 @@ class EmailService {
         },
         to: data.email,
         subject: 'Thank you for contacting Virtual Xcellence',
-        html: this.getCustomerEmailTemplate(data),
+        html: this.getCustomerEmailTemplate(escapeContact(data)),
       };
 
       console.log('Sending customer email to:', data.email);
@@ -105,7 +116,7 @@ class EmailService {
         },
         to: adminEmail,
         subject: `New Contact Form Submission from ${data.name}`,
-        html: this.getAdminEmailTemplate(data),
+        html: this.getAdminEmailTemplate(escapeContact(data)),
       };
 
       console.log('Sending admin email to:', adminEmail);

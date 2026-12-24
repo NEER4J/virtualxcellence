@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic'
 import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/business-transformation', {
-    title: "Business Transformation Services || Virtual Xcellence - Creative Digital Agency NextJS Template",
-    description: "Redefining the future of work and business with Virtual Xcellence. Digital transformation services including process automation, AI integration, cloud modernization, and organizational change management.",
+    title: "Business Transformation | Virtual Xcellence",
+    description: "Process redesign, automation and change management, sequenced into a roadmap with owners, costs and decision points.",
     keywords: [
       "Virtual Xcellence business transformation",
       "digital transformation services",
@@ -209,69 +208,23 @@ const BusinessTransformationPage = (): ReactElement => {
 
   // Business Impact Data for Business Transformation
   const businessImpactData = {
-    title: "The Business Impact of Business Transformation",
-    description: "Our transformation services drive operational excellence and competitive advantage. Organizations see immediate improvements in efficiency, agility, and innovation capabilities.",
-    description2: "We help achieve 60% process efficiency gains, 40% cost reduction, and 3x faster time-to-market. Our clients report improved customer satisfaction, enhanced employee productivity, and sustainable growth through our comprehensive transformation approach."
+    title: "What to measure",
+    description: "Each change on the roadmap is tied to a figure you already track, such as cycle time, cost per transaction or days to launch.",
+    description2: "We record where that figure stands today and review it with you at every decision point. Work that is not moving it gets changed or stopped.",
   };
 
   // Industry Applications Data for Business Transformation
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our business transformation solutions are tailored to meet the unique requirements and challenges across different industries.",
-    description2: "From healthcare with digitized patient management and AI diagnostics, to finance with automated compliance reporting and AI-powered fraud detection, government with smart city initiatives and digital citizen services, retail with omnichannel experience and AI-driven personalization, and manufacturing with Industry 4.0 adoption and predictive maintenance. Our industry expertise ensures solutions that drive real business value."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "Typical programmes include digital patient records in healthcare, automated compliance reporting in finance, online citizen services in government, joined-up stores and e-commerce in retail, and connected production in manufacturing.",
   };
 
   // Why Work With Us Data for Business Transformation
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine transformation expertise with proven methodologies to deliver exceptional business results. Our experienced team ensures successful digital transformation and organizational change.",
-    description2: "Our proven track record includes 150+ successful transformations, end-to-end expertise, and comprehensive support from strategy to execution. We provide ongoing optimization, change management, and scaling support to ensure your business transformation delivers lasting value."
-  };
-
-  // Text Slider Data for Business Transformation
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Redefining the Future of Work and Business`,
-        suffix: `Digital Transformation That Delivers Results`,
-      },
-      {
-        id: 2,
-        text: `Digital Process Automation`,
-        suffix: `Intelligent Workflow Orchestration`,
-      },
-      {
-        id: 3,
-        text: `Data & AI Integration`,
-        suffix: `Making Data a Competitive Advantage`,
-      },
-      {
-        id: 4,
-        text: `Cloud & Infrastructure Modernization`,
-        suffix: `Scaling on Resilient Platforms`,
-      },
-      {
-        id: 5,
-        text: `Organizational Change Management`,
-        suffix: `People and Process Evolution`,
-      },
-      {
-        id: 6,
-        text: `Sustainability & Green Transformation`,
-        suffix: `Future-Proofing with Sustainable IT`,
-      },
-      {
-        id: 7,
-        text: `End-to-End Transformation`,
-        suffix: `From Strategy to Execution`,
-      },
-      {
-        id: 8,
-        text: `Measurable Business Impact`,
-        suffix: `Delivering Long-Term Growth`,
-      },
-    ],
+    title: "How we work with you",
+    description: "Transformation programmes often fail on adoption, so training and communication are planned with the technology.",
+    description2: "You work with a named lead from the first meeting to handover. Code, documentation and accounts are yours throughout.",
   };
 
   // FAQ Data for Business Transformation
@@ -294,49 +247,42 @@ const BusinessTransformationPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="BUSINESS TRANSFORMATION"
-            subTitle="Redefining the Future of Work and Business"
-            pageName="BUSINESS TRANSFORMATION"
-            subtext="Digital disruption is no longer a buzzword, it's a necessity. Organizations that fail to transform risk losing market share, efficiency, and customer trust. At VirtualXcellence, we empower companies to rethink business models, modernize processes, and embrace technology-driven change through structured Business Transformation Services."
+            title="Business Transformation"
+            subtext="Process redesign, automation and change management, sequenced into a roadmap with owners, costs and decision points."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Technology Advisory & Managed Services", href: "/solutions/advisory-managed-services" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/business-transformation/challenges.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/business-transformation/the-business.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our Approach"
-            sectionSubtitle="We follow a 5-step transformation lifecycle"
+            sectionSubtitle="Five stages, each ending in a decision to continue, change or stop"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/business-transformation/industry.png"
           />
         
           <ServiceToolsSection 
             toolsData={toolsData}
-            sectionTitle="Tools & Technologies We Use"
+            sectionTitle="Tools and technologies"
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/business-transformation/why-work-us-with.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="Business Transformation FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Transform your business into a digital-first powerhouse."
-          buttonLabel="Talk to our transformation experts"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Not sure which project should come first?"
+          buttonLink="/contact?topic=advisory"
         />
     </div>
   );

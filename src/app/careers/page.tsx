@@ -4,14 +4,12 @@ import Breadcrumb from "@/components/AiAgency/common/Breadcrumb";
 import FooterSection from "@/components/Home/FooterSection";
 import { createPageMetadata } from "@/lib/page-seo";
 import CareersSection from "@/components/Careers/CareersSection";
-import TextSliderSection from "@/components/AiAgency/TextSliderSection";
-import textSliderData from "@/constant/AiAgency/text-slider";
 
 // Dynamic SEO metadata
 export async function generateMetadata(): Promise<Metadata> {
   return createPageMetadata('/careers', {
-    title: "Careers || Virtual Xcellence - Join Our Team",
-    description: "Explore exciting career opportunities at Virtual Xcellence. Join our team of innovative professionals working on cutting-edge AI, cloud, and digital transformation solutions. Discover open positions and apply today.",
+    title: "Careers | Virtual Xcellence",
+    description: "Open roles for engineers, analysts and consultants at Virtual Xcellence.",
     keywords: [
       "careers",
       "jobs",
@@ -34,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "tech company jobs",
       "professional opportunities"
     ],
-    ogImage: "https://virtualxcellence.com/careers-og.jpg",
+    ogImage: "https://virtualxcellence.com/og.png",
     canonicalUrl: "https://virtualxcellence.com/careers"
   });
 }
@@ -44,13 +42,10 @@ const CareersPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb 
-          title="We are hiring!" 
-          subTitle="Join Our Team of Innovators" 
-          pageName="CAREERS"
-          subtext="At Virtual Xcellence, we're building the future of technology. Join our team of passionate professionals who are transforming businesses through AI, cloud solutions, and digital innovation. Discover exciting career opportunities and be part of our mission to drive technological excellence."
+          title="Careers"
+          subtext="We hire engineers, analysts and consultants who like solving practical problems. Open roles are listed below."
         />
         <CareersSection />
-        <TextSliderSection data={textSliderData} />
         <FooterSection />
       </main>
     </div>

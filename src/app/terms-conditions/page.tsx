@@ -1,7 +1,6 @@
 import { ReactElement } from "react";
 import { Metadata } from "next";
 import { createRuntimePageMetadata } from '@/lib/runtime-seo'
-import Header from "@/components/Home/Header";
 
 // Force dynamic rendering - prevents static generation
 export const dynamic = 'force-dynamic'
@@ -36,7 +35,6 @@ export async function generateMetadata(): Promise<Metadata> {
 const TermsConditionsPage = (): ReactElement => {
   return (
     <div className="body-wrapper body-inner-page">
-      <Header />
       <main>
         <Breadcrumb
           title="Terms & Conditions"
@@ -180,7 +178,7 @@ const TermsConditionsPage = (): ReactElement => {
                     <div className="contact-info">
                       <p className="mb-2"><strong>Email:</strong> info@virtualxcellence.com</p>
                       <p className="mb-2"><strong>Canada:</strong> +1-905-823-7677</p>
-                      <p className="mb-2"><strong>India:</strong> +91-120-4286226</p>
+                      <p className="mb-2"><strong>India:</strong> +91 84471 00088</p>
                     </div>
                   </div>
 
@@ -188,7 +186,7 @@ const TermsConditionsPage = (): ReactElement => {
                   <div className="terms-section mb-5">
                     <h2 className="section-title mb-4">12. Governing Law</h2>
                     <p className="mb-3">
-                      These Terms shall be interpreted and governed by the laws of the State of Ontario, Canada, 
+                      These Terms shall be interpreted and governed by the laws of the Province of Ontario, Canada, 
                       without regard to its conflict of law provisions.
                     </p>
                   </div>

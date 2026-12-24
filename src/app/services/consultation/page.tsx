@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic'
 import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/consultation', {
-    title: "Consultation Services || Virtual Xcellence - Creative Digital Agency NextJS Template",
-    description: "Turning complex challenges into strategic opportunities with Virtual Xcellence. Digital transformation strategy, technology advisory, business process re-engineering, and enterprise architecture consulting.",
+    title: "Technology Consultation | Virtual Xcellence",
+    description: "Independent advice on technology strategy, architecture, products and suppliers.",
     keywords: [
       "Virtual Xcellence consultation",
       "digital transformation consulting",
@@ -105,7 +104,7 @@ const ConsultationPage = (): ReactElement => {
         id: 4,
         number: "04",
         title: "Enterprise Architecture & Integration",
-        description: "Ensuring technology systems talk to each other seamlessly.",
+        description: "Ensuring technology systems share data reliably.",
         items: [
           "Legacy modernization",
           "API-led integration strategies",
@@ -195,71 +194,25 @@ const ConsultationPage = (): ReactElement => {
     }
   ];
 
-  // Text Slider Data for Consultation
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Turning Complex Challenges into Strategic Opportunities`,
-        suffix: `Technology Strategy That Drives Results`,
-      },
-      {
-        id: 2,
-        text: `Digital Transformation Consulting`,
-        suffix: `From Vision to Execution`,
-      },
-      {
-        id: 3,
-        text: `Technology Advisory Excellence`,
-        suffix: `Making the Right Technology Choices`,
-      },
-      {
-        id: 4,
-        text: `Business Process Re-engineering`,
-        suffix: `Optimizing Operations for Growth`,
-      },
-      {
-        id: 5,
-        text: `Enterprise Architecture & Integration`,
-        suffix: `Seamless Technology Ecosystems`,
-      },
-      {
-        id: 6,
-        text: `Innovation & Future-Readiness`,
-        suffix: `Staying Ahead of Market Disruption`,
-      },
-      {
-        id: 7,
-        text: `Strategic Technology Partnerships`,
-        suffix: `Your Success is Our Mission`,
-      },
-      {
-        id: 8,
-        text: `Measurable Digital Outcomes`,
-        suffix: `ROI-Driven Technology Solutions`,
-      },
-    ],
-  };
-
   // Business Impact Data for Consultation
   const businessImpactData = {
-    title: "The Business Impact of Strategic Consulting",
-    description: "Our consulting services drive digital transformation and operational excellence. Organizations see immediate improvements in process efficiency, technology alignment, and strategic clarity.",
-    description2: "We help achieve 30% cost reduction through process optimization, 50% faster decision-making with clear roadmaps, and 80% improvement in technology ROI. Our clients report enhanced competitive positioning and sustainable growth through strategic technology investments."
+    title: "What you get",
+    description: "A clear recommendation, the options we rejected and why, and the cost and risk of each. You can act on it with us, with another supplier or on your own.",
+    description2: "Targets such as cost, delivery time or risk reduction are agreed at the start and used to judge the advice later.",
   };
 
   // Industry Applications Data for Consultation
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our consulting solutions are tailored to meet the unique challenges and opportunities across different industries.",
-    description2: "From healthcare with AI-driven patient management systems, to finance with digital-first banking models, government with smart city roadmaps, and manufacturing with Industry 4.0 adoption strategies. Our industry expertise ensures solutions that drive measurable business outcomes."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "Recent topics for buyers include patient systems in healthcare, digital banking in finance, service platforms in government and connected production in manufacturing.",
   };
 
   // Why Work With Us Data for Consultation
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine deep industry expertise with proven consulting methodologies to deliver strategic technology solutions. Our experienced consultants provide unbiased, vendor-neutral advice that aligns with your business goals.",
-    description2: "Our track record includes 150+ successful transformation projects, certified consultants across multiple domains, and comprehensive support from strategy to execution. We provide ongoing advisory services and continuous optimization to ensure long-term success."
+    title: "How we work with you",
+    description: "We tell you when the best answer is to change a process, use what you already have or do nothing yet.",
+    description2: "If we could also deliver the work we recommend, we say so openly, and we are happy for you to take the plan to tender.",
   };
 
   // FAQ Data for Consultation
@@ -270,7 +223,7 @@ const ConsultationPage = (): ReactElement => {
     },
     {
       question: "Can you work alongside our existing IT vendors?",
-      answer: "Yes, we act as an independent advisor, ensuring alignment and ROI.",
+      answer: "Yes. We can help you compare bids, review contracts and check progress.",
     },
     {
       question: "Do you provide consulting only, or also execution?",
@@ -282,28 +235,24 @@ const ConsultationPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="CONSULTATION"
-            subTitle="Turning Complex Challenges into Strategic Opportunities"
-            pageName="CONSULTATION"
-            subtext="Technology is only as powerful as the strategy behind it. At Virtual Xcellence, we don't just advise ,  we partner with you to design and execute strategies that align digital transformation with business growth."
+            title="Technology Consultation"
+            subtext="Independent advice on strategy, architecture, products and suppliers, written so your board can act on it."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Technology Advisory & Managed Services", href: "/solutions/advisory-managed-services" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/consultation/challenge.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/consultation/business-impact.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our Consulting Approach"
-            sectionSubtitle="Our consulting methodology blends business vision with technology execution"
+            sectionSubtitle="Short, focused stages that end in a decision"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/consultation/industries-application.png"
           />
           <ServiceToolsSection 
             toolsData={toolsData}
@@ -311,19 +260,16 @@ const ConsultationPage = (): ReactElement => {
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/consultation/why-work-with-us.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="Consultation FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Reimagine your business with expert consulting."
-          buttonLabel="Book a strategy session today"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Facing a decision you want tested?"
+          buttonLink="/contact?topic=advisory"
         />
     </div>
   );

@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic'
 import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/fractional-cto', {
-    title: "Fractional CTO Services || Virtual Xcellence - Creative Digital Agency NextJS Template",
-    description: "Technology leadership without the full-time overhead. Virtual Xcellence offers Fractional CTO services providing on-demand access to senior technology leadership for startups, SMEs, and enterprises.",
+    title: "Fractional CTO | Virtual Xcellence",
+    description: "Part-time senior technology leadership for strategy, vendor decisions, architecture and team building.",
     keywords: [
       "Virtual Xcellence Fractional CTO",
       "fractional CTO services",
@@ -197,71 +196,25 @@ const FractionalCTOPage = (): ReactElement => {
     }
   ];
 
-  // Text Slider Data for Fractional CTO
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Technology Leadership Without the Full-Time Overhead`,
-        suffix: `Executive-Level Guidance When You Need It`,
-      },
-      {
-        id: 2,
-        text: `Fractional CTO Services`,
-        suffix: `Strategic Technology Leadership`,
-      },
-      {
-        id: 3,
-        text: `On-Demand Technology Vision`,
-        suffix: `Scaling Innovation & Infrastructure`,
-      },
-      {
-        id: 4,
-        text: `Product Development Oversight`,
-        suffix: `From MVP to Market Leader`,
-      },
-      {
-        id: 5,
-        text: `Vendor & Partner Management`,
-        suffix: `Optimizing Your Tech Ecosystem`,
-      },
-      {
-        id: 6,
-        text: `IT Governance & Compliance`,
-        suffix: `Risk Management & Best Practices`,
-      },
-      {
-        id: 7,
-        text: `Team Leadership & Mentorship`,
-        suffix: `Building Engineering Excellence`,
-      },
-      {
-        id: 8,
-        text: `Flexible Engagement Models`,
-        suffix: `Weekly, Monthly, or Project-Based`,
-      },
-    ],
-  };
-
   // Business Impact Data for Fractional CTO
   const businessImpactData = {
-    title: "The Business Impact of Fractional CTO Leadership",
-    description: "Our Fractional CTO services provide strategic technology leadership without the full-time overhead. Organizations gain access to senior-level expertise and strategic guidance at a fraction of the cost.",
-    description2: "We help achieve 50% faster technology decision-making, 40% reduction in technical debt, and 60% improvement in team productivity. Our clients report better technology alignment with business goals, improved vendor relationships, and accelerated product development cycles."
+    title: "What to expect",
+    description: "A technology plan your board understands, clear ownership of technical decisions and fewer surprises from suppliers.",
+    description2: "We agree the first 90 days with you in writing, including the decisions that need to be made and who makes them.",
   };
 
   // Industry Applications Data for Fractional CTO
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our Fractional CTO services are tailored to meet the unique technology leadership needs across different industries and company stages.",
-    description2: "From startups needing technology strategy for fundraising, to mid-market companies requiring digital transformation leadership, and enterprises needing interim CTO support during transitions. Our experience spans healthcare, fintech, e-commerce, SaaS, and manufacturing sectors."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "This suits startups preparing for investment, mid-sized companies changing core systems, and larger companies between CTOs.",
   };
 
   // Why Work With Us Data for Fractional CTO
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine deep technology expertise with proven leadership experience to deliver strategic CTO services. Our Fractional CTOs have led technology teams at successful companies and understand both technical and business challenges.",
-    description2: "Our track record includes 100+ successful technology transformations, flexible engagement models, and comprehensive support from strategy to execution. We provide ongoing mentorship, team building, and technology roadmap development to ensure long-term success."
+    title: "How we work with you",
+    description: "You choose the person. See the CV, interview them and speak to a reference before anyone starts.",
+    description2: "Days per month, decision rights and notice period are set out in the contract.",
   };
 
   // FAQ Data for Fractional CTO
@@ -276,7 +229,7 @@ const FractionalCTOPage = (): ReactElement => {
     },
     {
       question: "Do you work with startups raising funding?",
-      answer: "Absolutely, we prepare your product and tech vision to impress investors.",
+      answer: "Yes. We prepare the technical part of your pitch and help you answer due diligence questions.",
     },
   ];
 
@@ -284,28 +237,24 @@ const FractionalCTOPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="FRACTIONAL CTO"
-            subTitle="Technology Leadership Without the Full-Time Overhead"
-            pageName="FRACTIONAL CTO"
-            subtext="In the digital age, having the right technology vision is the difference between scaling successfully and failing to compete. Yet, many companies, especially startups and mid-sized enterprises, struggle to afford or retain an experienced Chief Technology Officer (CTO)."
+            title="Fractional CTO"
+            subtext="Part-time senior technology leadership for strategy, vendor decisions, architecture and team building."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Technology Advisory & Managed Services", href: "/solutions/advisory-managed-services" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/fractional-cto/challenges.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/fractional-cto/impact.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our Approach"
-            sectionSubtitle="We combine strategic vision with hands-on execution"
+            sectionSubtitle="From first review to a steady leadership rhythm"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/fractional-cto/applications.png"
           />
           <ServiceToolsSection 
             toolsData={toolsData}
@@ -313,19 +262,16 @@ const FractionalCTOPage = (): ReactElement => {
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/fractional-cto/team-leadership.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="Fractional CTO FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Get enterprise-level technology leadership at startup-friendly terms."
-          buttonLabel="Book your Fractional CTO consultation"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Need a CTO for a few days a month?"
+          buttonLink="/contact?topic=advisory"
         />
     </div>
   );

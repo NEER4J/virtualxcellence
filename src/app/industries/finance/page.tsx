@@ -12,12 +12,11 @@ import KeyChallenges from "@/components/Industries/KeyChallenges";
 import OurSolutions from "@/components/Industries/OurSolutions";
 import TechnologiesWeUse from "@/components/Industries/TechnologiesWeUse";
 import ImpactWeDeliver from "@/components/Industries/ImpactWeDeliver";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/industries/finance', {
-    title: "Financial Services Industry Solutions || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Revolutionize financial services with Virtual Xcellence. Fintech solutions, digital banking platforms, payment systems, and financial technology consulting for modern financial institutions.",
+    title: "Finance | Virtual Xcellence",
+    description: "Digital banking, payments, fraud control and compliance reporting for banks and financial service providers.",
     keywords: [
       "Virtual Xcellence financial services",
       "fintech solutions",
@@ -44,23 +43,23 @@ const FinancialServicesPage = (): ReactElement => {
   const industryData = {
     overview: {
       title: "Financial Services Industry",
-      description: "Financial institutions face mounting pressure to deliver seamless digital experiences while maintaining strict regulatory compliance and security standards. From digital banking to AI-powered fraud detection, the sector demands innovative fintech solutions. At Virtual Xcellence, we empower banks, credit unions, and financial service providers to leverage cutting-edge technology for enhanced customer experiences, operational efficiency, and regulatory compliance.",
+      description: "Banks and financial service providers have to improve digital services while meeting strict security and reporting rules. We help modernize one part at a time, with controls documented as we go.",
       imageSrc: "/assets/imgs/industries/finance/industry.jpg",
       imageAlt: "Financial Services Technology Solutions"
     },
     challenges: {
-      title: "Key Challenges",
+      title: "Common challenges",
       challenges: [
         { text: "Meeting strict regulatory compliance requirements (SOX, PCI-DSS, GDPR)" },
         { text: "Ensuring robust cybersecurity and fraud prevention" },
         { text: "Modernizing legacy banking systems and infrastructure" },
-        { text: "Delivering seamless digital customer experiences" },
+        { text: "Giving customers consistent digital service" },
         { text: "Managing complex risk assessment and reporting" }
       ]
     },
     solutions: {
-      title: "Our Solutions",
-      description: "Comprehensive financial services technology solutions that address modern banking challenges. Below are the detailed solutions we offer:",
+      title: "Where we can help",
+      description: "The areas we most often work on in this sector.",
       solutions: [
         {
           title: "Digital Banking & Mobile Platforms",
@@ -100,7 +99,7 @@ const FinancialServicesPage = (): ReactElement => {
       ]
     },
     technologies: {
-      title: "Technologies We Use",
+      title: "Tools and technologies",
       technologies: [
         {
           title: "Banking Platforms",
@@ -144,47 +143,33 @@ const FinancialServicesPage = (): ReactElement => {
       ]
     },
     impact: {
-      title: "Impact We Deliver",
+      title: "What clients aim for",
       impacts: [
         { text: "Enhanced customer satisfaction and digital engagement" },
-        { text: "Reduced operational costs by up to 40%" },
+        { text: "Lower cost for routine processing" },
         { text: "Improved fraud detection and risk management" },
         { text: "Streamlined compliance and regulatory reporting" }
       ]
     }
   };
 
-  // Text Slider Data for Financial Services
-  const textSliderData = {
-    items: [
-      { id: 1, text: "Digital Banking", suffix: "for Modern Finance" },
-      { id: 2, text: "Payment Solutions", suffix: "for Secure Transactions" },
-      { id: 3, text: "Fraud Detection", suffix: "for Risk Management" },
-      { id: 4, text: "Mobile Banking", suffix: "for Anytime Access" },
-      { id: 5, text: "Compliance Automation", suffix: "for Regulatory Excellence" },
-      { id: 6, text: "Core Banking", suffix: "for System Modernization" },
-      { id: 7, text: "Financial Analytics", suffix: "for Data-Driven Insights" },
-      { id: 8, text: "Blockchain Solutions", suffix: "for Secure Transactions" }
-    ]
-  };
-
   // FAQ Data for Financial Services
   const faqData = [
     {
       question: "How do you ensure PCI-DSS compliance in financial solutions?",
-      answer: "All our financial solutions are built with PCI-DSS compliance as a core requirement, including secure payment processing, data encryption, and regular security audits.",
+      answer: "We design so that card data stays out of your systems wherever possible, which reduces what PCI DSS applies to. We then document the controls for your assessor.",
     },
     {
       question: "Can you integrate with existing banking core systems?",
-      answer: "Yes, we have extensive experience integrating with major banking core systems and can work with your existing infrastructure.",
+      answer: "Yes, through the interfaces your core banking vendor supports.",
     },
     {
       question: "Do you provide mobile banking app development?",
-      answer: "Absolutely, we develop secure, user-friendly mobile banking applications with features like account management, payments, and financial planning tools.",
+      answer: "Yes. We build mobile banking applications with features like account management, payments, and financial planning tools.",
     },
     {
       question: "How do you handle financial data security and compliance?",
-      answer: "We implement enterprise-grade security measures including encryption, multi-factor authentication, and compliance with financial regulations like SOX, GDPR, and PCI-DSS.",
+      answer: "We use encryption, multi-factor authentication, least-privilege access and audit logs, and map them to the regulations that apply to you.",
     },
   ];
 
@@ -192,26 +177,21 @@ const FinancialServicesPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb
-          title="FINANCIAL SERVICES"
-          subTitle="Revolutionizing Finance Through Technology"
-          pageName="FINANCIAL SERVICES"
-          subtext="The financial services industry is at the forefront of digital transformation, with fintech innovations reshaping how people and businesses manage money. At Virtual Xcellence, we help financial institutions leverage cutting-edge technology to enhance customer experiences, improve operational efficiency, and ensure regulatory compliance."
+          title="Finance"
+          subtext="Digital banking, payments, fraud control and compliance reporting for banks and financial service providers."
+          trail={[{ label: "Industries", href: "/industries" }]}
         />
         
         {/* Industry Overview */}
         <IndustryOverview 
           title={industryData.overview.title}
           description={industryData.overview.description}
-          imageSrc={industryData.overview.imageSrc}
-          imageAlt={industryData.overview.imageAlt}
         />
 
         {/* Key Challenges */}
         <KeyChallenges 
           title={industryData.challenges.title}
           challenges={industryData.challenges.challenges}
-          imageSrc="/assets/imgs/industries/finance/challenges.jpg"
-          imageAlt="Financial Services Industry Challenges"
         />
 
         {/* Our Solutions */}
@@ -221,7 +201,7 @@ const FinancialServicesPage = (): ReactElement => {
           solutions={industryData.solutions.solutions}
         />
 
-        {/* Technologies We Use */}
+        {/* Tools and technologies */}
         <TechnologiesWeUse 
           title={industryData.technologies.title}
           technologies={industryData.technologies.technologies}
@@ -231,12 +211,6 @@ const FinancialServicesPage = (): ReactElement => {
         <ImpactWeDeliver 
           title={industryData.impact.title}
           impacts={industryData.impact.impacts}
-          imageSrc="/assets/imgs/industries/finance/impact.jpg"
-          imageAlt="Financial Services Industry Impact"
-        />
-
-        <ServiceTextSliderSection 
-          textSliderData={textSliderData}
         />
 
         <IndustriesFaqSection 
@@ -246,11 +220,7 @@ const FinancialServicesPage = (): ReactElement => {
         />
       </main>
       
-      <FooterSection 
-        ctaHeading="Ready to transform your financial services with technology?"
-        buttonLabel="Schedule a consultation"
-        buttonLink="/contact"
-      />
+      <FooterSection />
     </div>
   );
 };

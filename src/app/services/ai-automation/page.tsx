@@ -5,21 +5,17 @@ import { createRuntimePageMetadata } from '@/lib/runtime-seo'
 // Force dynamic rendering - prevents static generation
 export const dynamic = 'force-dynamic'
 import Breadcrumb from "@/components/AiAgency/common/Breadcrumb";
-import AIBenefitsSection from "@/components/Services/AIBenefitsSection";
-import AIMetricsSection from "@/components/Services/AIMetricsSection";
-import AIUseCasesSection from "@/components/Services/AIUseCasesSection";
 import AISecuritySection from "@/components/Services/AISecuritySection";
-import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
+import { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/ai-automation', {
-    title: "AI & Automation Services || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Smarter, faster, future-ready businesses with AI & Automation. Virtual Xcellence helps organizations harness AI to reduce costs, improve efficiency, and create new business models through intelligent automation.",
+    title: "AI & Automation | Virtual Xcellence",
+    description: "Conversational AI, document processing, forecasting and generative AI, built into the systems you already use and measured against a baseline.",
     keywords: [
       "Virtual Xcellence AI automation",
       "AI services",
@@ -43,18 +39,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const AIAutomationPage = (): ReactElement => {
-  // Challenge Data for AI & Automation
-  const challengeData = {
-    subtitle: "",
-    title: "Why AI & Automation Matter",
-    description: "Virtual Xcellence bridges the gap by combining AI innovation with business-first thinking.",
-    challenges: [
-      "Manual processes slow down growth",
-      "Businesses struggle to leverage the data they already own",
-      "Customers demand personalized, real-time experiences",
-      "AI can predict, automate, and optimize ,  at scale",
-    ],
-  };
 
   // Service Data for AI & Automation
   const serviceData = {
@@ -203,86 +187,40 @@ const AIAutomationPage = (): ReactElement => {
     }
   ];
 
-  // Text Slider Data for AI & Automation
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Smarter, Faster, Future-Ready Businesses`,
-        suffix: `AI & Automation That Delivers Results`,
-      },
-      {
-        id: 2,
-        text: `Conversational AI & Voice Automation`,
-        suffix: `Intelligent Customer Interactions`,
-      },
-      {
-        id: 3,
-        text: `Business Process Automation`,
-        suffix: `Streamlining Operations with RPA`,
-      },
-      {
-        id: 4,
-        text: `Predictive Analytics & Machine Learning`,
-        suffix: `Data-Driven Decision Making`,
-      },
-      {
-        id: 5,
-        text: `Generative AI Solutions`,
-        suffix: `Unlocking Creative Potential`,
-      },
-      {
-        id: 6,
-        text: `AI Strategy & Consulting`,
-        suffix: `From Vision to Implementation`,
-      },
-      {
-        id: 7,
-        text: `Industry-Specific AI Models`,
-        suffix: `Tailored Solutions for Your Business`,
-      },
-      {
-        id: 8,
-        text: `Measurable ROI from AI`,
-        suffix: `Proving Value Through Results`,
-      },
-    ],
-  };
-
   // Business Impact Data for AI & Automation
   const businessImpactData = {
-    title: "The Business Impact of AI & Automation",
-    description: "Our AI and automation solutions deliver tangible business value through improved efficiency, reduced costs, and enhanced customer experiences. Organizations typically see measurable ROI within the first quarter of implementation.",
-    description2: "We help achieve up to 40% reduction in operational costs, 60% faster process completion times, and 95% accuracy in automated decision-making. Teams can focus on strategic initiatives rather than repetitive tasks, leading to higher innovation rates and improved competitive positioning."
+    title: "What changes, and how you know",
+    description: "Good candidates for automation are frequent, rule-based and slow today. We measure time per case, error rate and cost before we start, so the result can be compared with something.",
+    description2: "If the pilot misses the target you set, you stop there and keep what was built.",
   };
 
   // Industry Applications Data for AI & Automation
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our AI and automation solutions are tailored to meet the unique challenges and opportunities across different industries. Each sector presents distinct requirements and compliance standards that demand specialized approaches.",
-    description2: "From healthcare with AI-powered diagnostics, to finance with fraud detection, retail with personalized shopping experiences, manufacturing with predictive maintenance, government with citizen service automation, and education with personalized learning. Our cross-industry experience enables us to identify best practices while respecting unique regulatory requirements."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "Common uses include patient scheduling in healthcare, fraud detection in finance, demand forecasting in retail, predictive maintenance in manufacturing, document handling in government and learning support in education.",
   };
 
   // Why Work With Us Data for AI & Automation
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine deep technical expertise with business acumen to deliver AI solutions that drive real business value. With 100+ successful AI implementations, our expert team provides end-to-end support from strategy to deployment and maintenance.",
-    description2: "We offer industry-specific expertise, agile methodology for rapid time-to-value, and ongoing support for continuous improvement. Our 98% client satisfaction rate, comprehensive training programs, and 24/7 technical support ensure long-term partnerships and scalable solutions."
+    title: "How we work with you",
+    description: "We start with the process and choose the technology second. Sometimes a simple rule does the job better than a model, and we will say so.",
+    description2: "You work with a named lead from the first meeting to handover. Code, documentation and accounts are yours throughout.",
   };
 
   // FAQ Data for AI & Automation
   const faqData = [
     {
       question: "Can AI replace my employees?",
-      answer: "No ,  our solutions are designed to empower teams, reduce repetitive work, and free people to focus on high-value tasks.",
+      answer: "It can take over tasks, and that changes some roles. We help you decide which cases stay with people and plan the change with the staff involved.",
     },
     {
       question: "Do you offer custom AI solutions?",
-      answer: "Yes ,  we design, train, and deploy industry-specific AI models tailored to your needs.",
+      answer: "Yes. We usually start with an existing model connected to your data, and train a custom one only when testing shows it's worth the cost.",
     },
     {
       question: "How secure are AI-driven solutions?",
-      answer: "All our deployments follow enterprise-grade cybersecurity and compliance frameworks.",
+      answer: "That depends on the design. We limit what the system can access, keep a log of what it does and can host it privately. You receive the security documentation before launch.",
     },
   ];
 
@@ -290,49 +228,40 @@ const AIAutomationPage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="AI & AUTOMATION"
-            subTitle="Smarter, Faster, Future-Ready Businesses"
-            pageName="AI & AUTOMATION"
-            subtext="Artificial Intelligence (AI) and Intelligent Automation are no longer 'emerging trends' - they're the driving force behind global business transformation. At Virtual Xcellence, we help organizations harness AI to reduce costs, improve efficiency, and create entirely new business models."
+            title="AI & Automation"
+            subtext="Assistants, document processing, forecasting and generative AI, built into the systems you already use."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "AI & Intelligent Automation", href: "/solutions/ai-automation" }]}
           />
-          <AIBenefitsSection />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/ai-automation/business-impact.png"
           />
-          <AIMetricsSection />
           <ServiceSection serviceData={serviceData} />
-          <AIUseCasesSection />
           <AISecuritySection />
           
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our AI Implementation Approach"
-            sectionSubtitle="We follow a structured methodology to ensure successful AI adoption and ROI"
+            sectionSubtitle="From assessment to live operation, with a decision point at each step"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/ai-automation/industry-application.png"
           />
           <ServiceToolsSection 
             toolsData={toolsData}
-            sectionTitle="Tools & Technologies We Use"
+            sectionTitle="Tools and technologies"
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/ai-automation/why-us.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="AI & Automation FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Ready to future-proof your business with AI?"
-          buttonLabel="Talk to our AI experts"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Have a process in mind?"
+          buttonLink="/contact?topic=ai"
         />
     </div>
   );

@@ -1,80 +1,57 @@
-import { ReactElement } from "react";
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/AiAgency/common/Breadcrumb";
-
-// Force dynamic rendering - prevents static generation
-export const dynamic = 'force-dynamic'
-import AboutSection from "@/components/AiAgency/AboutSection";
-import VisionMissionSection from "@/components/About/VisionMissionSection";
-import LifeAtVXSection from "@/components/About/LifeAtVXSection";
-import InnovationSection from "@/components/About/InnovationSection";
-import VideoSection from "@/components/About/VideoSection";
-import CoreValuesSection from "@/components/About/CoreValuesSection";
-import JourneySection from "@/components/About/JourneySection";
-import TextSliderSection from "@/components/AiAgency/TextSliderSection";
 import FooterSection from "@/components/Home/FooterSection";
-import { createRuntimePageMetadata } from "@/lib/runtime-seo";
+import { Button, ContentNeeded, DefinitionGrid, PageHero, Section, TextLink } from "@/components/site/ui";
+import { company, history, yearsInBusiness } from "@/content/company";
+import { contactHref } from "@/content/topics";
+import { pageMeta } from "@/lib/page-meta";
 
-// component data
-import videoData from "@/constant/AiAgency/About/video";
-import textSliderData from "@/constant/AiAgency/text-slider";
+export const dynamic = "force-dynamic";
 
-// Runtime Dynamic SEO metadata - updates immediately without rebuild
-export async function generateMetadata(): Promise<Metadata> {
-  return createRuntimePageMetadata('/about', {
-    title: "About Us || Virtual Xcellence - AI, Cloud & Digital Transformation Solutions",
-    description: "Explore the About Us page of Virtual Xcellence – a modern, high-performance agency template built with Next.js. Meet the team, learn our mission, and discover why Virtual Xcellence is trusted by creative professionals and businesses.",
-    keywords: [
-      "Virtual Xcellence About Us",
-      "NextJS about page",
-      "agency template",
-      "digital agency",
-      "creative team template",
-      "business website template",
-      "responsive NextJS template",
-      "modern agency design",
-      "SEO friendly template",
-      "professional web agency",
-      "agency team page",
-      "company profile",
-      "NextJS clean UI",
-      "startup website",
-      "web design agency",
-      "agency portfolio",
-      "fast NextJS website",
-      "customizable template",
-      "about page design",
-      "Virtual Xcellence template",
-    ],
-    ogImage: "https://virtualxcellence.com/about-og.jpg",
-    canonicalUrl: "https://virtualxcellence.com/about"
-  });
-}
+export const generateMetadata = (): Promise<Metadata> =>
+  pageMeta("/about", "About", `Virtual Xcellence was founded in ${company.foundedIn} in ${company.foundedYear} and is headquartered in ${company.headquarters}. Read our history and how we work.`);
 
-const AboutPage = (): ReactElement => {
-  return (
-    <div className="body-wrapper body-inner-page">
-      
-        <main>
-          <Breadcrumb 
-            title="ABOUT" 
-            subTitle="Your Trusted Partner in Digital Transformation and Technology Innovation" 
-            pageName="ABOUT"
-            subtext="Headquartered in Ontario, Canada, Virtual Xcellence has been helping organizations for over a decade to innovate, automate, and transform with cutting-edge digital solutions. We specialize in delivering comprehensive technology solutions that drive business growth, enhance operational efficiency, and create sustainable competitive advantages in today's rapidly evolving digital landscape."
-          />
-          <AboutSection />
-          <VideoSection data={videoData} />
-          <VisionMissionSection />
-          <LifeAtVXSection />
-          <InnovationSection />
-          <CoreValuesSection />
-          <TextSliderSection data={textSliderData} />
-          <JourneySection />
-          <FooterSection />
-        </main>
-      
-    </div>
-  );
-};
+const principles = [
+  { title: "One accountable lead", text: "Every engagement has a named person who owns the outcome and stays until handover." },
+  { title: "Evidence over claims", text: "We record a baseline first, so results can be checked by someone other than us." },
+  { title: "People approve what matters", text: "Automation handles routine cases. Decisions with consequences go to a person." },
+  { title: "You own the work", text: "Code, documentation and data sit in your accounts, and you can continue without us." },
+  { title: "Security from the start", text: "Access rules, logging and review are part of the first release." },
+  { title: "Straight answers", text: "If we're not the right supplier, we'd rather say so in the first meeting." },
+];
+
+const AboutPage = () => (
+  <div className="body-wrapper">
+    <main>
+      <PageHero title={`Building and running business technology since ${company.foundedYear}`} lead={company.summary}>
+        <Button href="/about/leadership">Meet the leadership</Button>
+        <Button href="/about/credentials" variant="secondary">Check our credentials</Button>
+      </PageHero>
+      <Section title="Our history" intro={`Founded in ${company.foundedIn}, headquartered in Canada, and in business for ${yearsInBusiness()} years.`}>
+        <ol className="vx-timeline">
+          {history.map((h) => (
+            <li key={h.period}><strong>{h.period}</strong><p>{h.text}</p></li>
+          ))}
+        </ol>
+      </Section>
+      <Section tone="tint" title="How we work"><DefinitionGrid items={principles} /></Section>
+      <Section>
+        <div className="vx-split">
+          <div>
+            <h2>Where we work</h2>
+            <p>We&apos;re headquartered in Mississauga, with offices in Calgary and Ahmic Harbour and a delivery centre in Delhi NCR.</p>
+            <p><TextLink href="/about/locations">Office addresses and legal entities</TextLink></p>
+          </div>
+          <div>
+            <h2>Join us</h2>
+            <p>We hire engineers, analysts and consultants who like solving practical problems.</p>
+            <p><TextLink href="/careers">See open roles</TextLink></p>
+          </div>
+        </div>
+      </Section>
+      <ContentNeeded title="Company facts" items={["Confirm the founding year (LinkedIn: 2005, old site timeline: 2004)", "Employee and technical headcount", "Real photographs of the team and offices"]} />
+    </main>
+    <FooterSection buttonLink={contactHref("project")} />
+  </div>
+);
+
 export default AboutPage;
-

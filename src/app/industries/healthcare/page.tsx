@@ -12,12 +12,11 @@ import KeyChallenges from "@/components/Industries/KeyChallenges";
 import OurSolutions from "@/components/Industries/OurSolutions";
 import TechnologiesWeUse from "@/components/Industries/TechnologiesWeUse";
 import ImpactWeDeliver from "@/components/Industries/ImpactWeDeliver";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/industries/healthcare', {
-    title: "Healthcare Industry Solutions || Virtual Xcellence - AI, Automation & Business Transformation",
-    description: "Transform healthcare delivery with Virtual Xcellence. Digital health solutions, AI-powered diagnostics, patient management systems, and healthcare technology consulting for modern medical practices.",
+    title: "Healthcare | Virtual Xcellence",
+    description: "Patient systems, telemedicine, scheduling and secure data handling for healthcare providers.",
     keywords: [
       "Virtual Xcellence healthcare",
       "healthcare technology solutions",
@@ -28,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "medical software development",
       "healthcare data analytics",
       "telemedicine solutions",
-      "HIPAA compliant healthcare tech",
+      "healthcare data security",
       "healthcare cloud solutions",
       "medical device integration",
       "healthcare cybersecurity",
@@ -44,12 +43,12 @@ const HealthcarePage = (): ReactElement => {
   const industryData = {
     overview: {
       title: "Healthcare Industry",
-      description: "Healthcare organizations face mounting pressure to improve patient outcomes, meet regulatory requirements, and embrace digital-first care delivery. From telemedicine to AI-powered diagnostics, the sector demands innovation without compromising compliance and security. At Virtual Xcellence, we empower healthcare providers, insurers, and life sciences organizations to leverage AI, automation, and cloud solutions for smarter, patient-centered care.",
+      description: "Healthcare providers have to protect patient data, connect systems that were never designed to work together and reduce time spent on paperwork. Clinical decisions stay with clinicians.",
       imageSrc: "/assets/imgs/industries/healthcare/industry.jpg",
       imageAlt: "Healthcare Technology Solutions"
     },
     challenges: {
-      title: "Key Challenges",
+      title: "Common challenges",
       challenges: [
         { text: "Rising patient expectations for digital-first engagement" },
         { text: "Strict compliance requirements (HIPAA, PHIPA, GDPR)" },
@@ -59,8 +58,8 @@ const HealthcarePage = (): ReactElement => {
       ]
     },
     solutions: {
-      title: "Our Solutions",
-      description: "Comprehensive healthcare technology solutions that address modern medical challenges. Below are the detailed solutions we offer:",
+      title: "Where we can help",
+      description: "The areas we most often work on in this sector.",
       solutions: [
         {
           title: "AI-Powered Diagnostics & Clinical Decision Support",
@@ -73,7 +72,7 @@ const HealthcarePage = (): ReactElement => {
           title: "Patient Engagement & Experience Platforms",
           items: [
             "Mobile patient portals for appointments, prescriptions, billing",
-            "24/7 conversational AI agents for queries & triage"
+            "AI assistants for routine patient queries"
           ]
         },
         {
@@ -94,13 +93,13 @@ const HealthcarePage = (): ReactElement => {
           title: "Cybersecurity & Compliance",
           items: [
             "Data encryption, access control, and audit trails",
-            "Compliance-ready cloud hosting (HIPAA/PHIPA compliant)"
+            "Cloud hosting designed for HIPAA and PHIPA requirements"
           ]
         }
       ]
     },
     technologies: {
-      title: "Technologies We Use",
+      title: "Tools and technologies",
       technologies: [
         {
           title: "AI/ML",
@@ -140,43 +139,29 @@ const HealthcarePage = (): ReactElement => {
       ]
     },
     impact: {
-      title: "Impact We Deliver",
+      title: "What clients aim for",
       impacts: [
         { text: "Improved patient care delivery & satisfaction" },
-        { text: "Reduced operational costs by up to 30% through automation" },
+        { text: "Less manual scheduling and data entry" },
         { text: "Stronger compliance posture & reduced data breach risks" },
         { text: "Better decision-making with real-time insights" }
       ]
     }
   };
 
-  // Text Slider Data for Healthcare
-  const textSliderData = {
-    items: [
-      { id: 1, text: "AI-Powered Diagnostics", suffix: "for Better Patient Outcomes" },
-      { id: 2, text: "Telemedicine Solutions", suffix: "for Remote Healthcare" },
-      { id: 3, text: "HIPAA Compliant Systems", suffix: "for Secure Data Management" },
-      { id: 4, text: "Healthcare Automation", suffix: "for Operational Efficiency" },
-      { id: 5, text: "Digital Health Platforms", suffix: "for Modern Medical Practices" },
-      { id: 6, text: "Clinical Decision Support", suffix: "for Enhanced Care Delivery" },
-      { id: 7, text: "Patient Engagement Tools", suffix: "for Better Experience" },
-      { id: 8, text: "Healthcare Analytics", suffix: "for Data-Driven Insights" }
-    ]
-  };
-
   // FAQ Data for Healthcare
   const faqData = [
     {
       question: "How do you ensure HIPAA compliance in healthcare solutions?",
-      answer: "All our healthcare solutions are built with HIPAA compliance as a core requirement, including data encryption, access controls, and audit trails.",
+      answer: "HIPAA covers how your whole organization handles health data, so software alone can't make you compliant. We design for its requirements, including encryption, access control and audit trails, and document how each is met.",
     },
     {
       question: "Can you integrate with existing EHR systems?",
-      answer: "Yes, we have extensive experience integrating with major EHR systems like Epic, Cerner, and Allscripts.",
+      answer: "Yes, through the interfaces those systems support. We confirm what your vendor allows before quoting.",
     },
     {
       question: "Do you provide telemedicine platform development?",
-      answer: "Absolutely, we develop secure, scalable telemedicine platforms with video conferencing, appointment scheduling, and patient management features.",
+      answer: "Yes. We build telemedicine platforms with video conferencing, appointment scheduling, and patient management features.",
     },
     {
       question: "How do you handle healthcare data security?",
@@ -188,26 +173,21 @@ const HealthcarePage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
       <main>
         <Breadcrumb
-          title="HEALTHCARE"
-          subTitle="Transforming Healthcare Through Technology"
-          pageName="HEALTHCARE"
-          subtext="The healthcare industry is undergoing a digital transformation that's improving patient outcomes, streamlining operations, and reducing costs. At Virtual Xcellence, we help healthcare organizations leverage cutting-edge technology to deliver better care and enhance operational efficiency."
+          title="Healthcare"
+          subtext="Patient systems, telemedicine, scheduling and secure data handling for healthcare providers."
+          trail={[{ label: "Industries", href: "/industries" }]}
         />
         
         {/* Industry Overview */}
         <IndustryOverview 
           title={industryData.overview.title}
           description={industryData.overview.description}
-          imageSrc={industryData.overview.imageSrc}
-          imageAlt={industryData.overview.imageAlt}
         />
 
         {/* Key Challenges */}
         <KeyChallenges 
           title={industryData.challenges.title}
           challenges={industryData.challenges.challenges}
-          imageSrc="/assets/imgs/industries/healthcare/challenges.jpg"
-          imageAlt="Healthcare Industry Challenges"
         />
 
         {/* Our Solutions */}
@@ -217,7 +197,7 @@ const HealthcarePage = (): ReactElement => {
           solutions={industryData.solutions.solutions}
         />
 
-        {/* Technologies We Use */}
+        {/* Tools and technologies */}
         <TechnologiesWeUse 
           title={industryData.technologies.title}
           technologies={industryData.technologies.technologies}
@@ -228,12 +208,6 @@ const HealthcarePage = (): ReactElement => {
         <ImpactWeDeliver 
           title={industryData.impact.title}
           impacts={industryData.impact.impacts}
-          imageSrc="/assets/imgs/industries/healthcare/impact.jpg"
-          imageAlt="Healthcare Industry Impact"
-        />
-
-        <ServiceTextSliderSection 
-          textSliderData={textSliderData}
         />
 
         <IndustriesFaqSection 
@@ -243,11 +217,7 @@ const HealthcarePage = (): ReactElement => {
         />
       </main>
       
-      <FooterSection 
-        ctaHeading="Ready to transform your healthcare organization with technology?"
-        buttonLabel="Schedule a consultation"
-        buttonLink="/contact"
-      />
+      <FooterSection />
     </div>
   );
 };

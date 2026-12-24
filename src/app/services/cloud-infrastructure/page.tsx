@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic'
 import ServiceChallengeSection, { ServiceSection, BusinessImpactSection, IndustryApplicationsSection, WhyWorkWithUsSection } from "@/components/Services/ServiceSection";
 import ServiceProcessSection from "@/components/Services/ProcessSection";
 import ServiceToolsSection from "@/components/Services/ToolsSection";
-import ServiceTextSliderSection from "@/components/Services/TextSliderSection";
 import ServiceFaqSection from "@/components/Services/FaqSection";
 import FooterSection from "@/components/Home/FooterSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   return createRuntimePageMetadata('/services/cloud-infrastructure', {
-    title: "Cloud & Infrastructure Services || Virtual Xcellence - Creative Digital Agency NextJS Template",
-    description: "Scalable, secure, and future-ready IT foundations with Virtual Xcellence. Cloud migration, modernization, hybrid solutions, DevOps automation, and managed cloud services for enterprise-grade infrastructure.",
+    title: "Cloud & Infrastructure | Virtual Xcellence",
+    description: "Cloud assessment, migration, DevOps and managed infrastructure across AWS, Azure and Google Cloud.",
     keywords: [
       "Virtual Xcellence cloud services",
       "cloud migration services",
@@ -106,7 +105,7 @@ const CloudInfrastructurePage = (): ReactElement => {
         title: "Security & Compliance",
         description: "Zero-trust cloud security frameworks.",
         items: [
-          "Compliance with GDPR, HIPAA, ISO standards",
+          "Controls mapped to GDPR, HIPAA and ISO 27001",
           "Identity & access management (IAM) solutions",
           "Cloud security monitoring and threat detection"
         ],
@@ -118,7 +117,7 @@ const CloudInfrastructurePage = (): ReactElement => {
         id: 5,
         number: "05",
         title: "Scalable Hosting & Managed Services",
-        description: "24/7 cloud operations and monitoring.",
+        description: "Cloud operations and monitoring to agreed service hours.",
         items: [
           "Backup, disaster recovery, and business continuity",
           "Performance tuning and cost optimization",
@@ -145,7 +144,7 @@ const CloudInfrastructurePage = (): ReactElement => {
     },
     {
       title: "Migrate",
-      text: "Execute seamless cloud migration with minimal downtime",
+      text: "Move workloads in small groups with planned downtime",
       number: "03"
     },
     {
@@ -205,84 +204,38 @@ const CloudInfrastructurePage = (): ReactElement => {
 
   // Business Impact Data for Cloud & Infrastructure
   const businessImpactData = {
-    title: "The Business Impact of Cloud Infrastructure",
-    description: "Our cloud solutions drive operational efficiency and competitive advantage. Organizations see immediate improvements in scalability, security, and cost optimization.",
-    description2: "We help achieve 50% cost reduction, 99.9% uptime, and 3x faster deployment cycles. Our clients report improved agility, reduced infrastructure costs, and enhanced security through our cloud-native solutions and managed services."
+    title: "What to measure",
+    description: "Before moving anything we record current cost, availability and release frequency. The migration plan states what each should be afterwards.",
+    description2: "Some workloads are better left where they are. The assessment tells you which.",
   };
 
   // Industry Applications Data for Cloud & Infrastructure
   const industryApplicationsData = {
-    title: "Industry Applications",
-    description: "Our cloud infrastructure solutions are tailored to meet the unique requirements and challenges across different industries.",
-    description2: "From healthcare with HIPAA-compliant cloud hosting for patient data, to finance with secure multi-cloud solutions for high-frequency transactions, government with smart city and e-governance platforms, retail with scalable eCommerce platforms, and manufacturing with cloud-enabled IoT for Industry 4.0. Our industry expertise ensures solutions that drive real business value."
+    title: "Where it is used",
+    description: "Every sector has its own systems and rules, so we adapt the approach to yours.",
+    description2: "We plan hosting around HIPAA requirements in healthcare, transaction loads in finance, data residency in government, seasonal peaks in retail and connected equipment in manufacturing.",
   };
 
   // Why Work With Us Data for Cloud & Infrastructure
   const whyWorkWithUsData = {
-    title: "Why Work With Us",
-    description: "We combine cloud expertise with proven methodologies to deliver exceptional infrastructure solutions. Our experienced team ensures seamless cloud adoption and optimization.",
-    description2: "Our proven track record includes 200+ successful cloud migrations, multi-cloud expertise, and comprehensive support from strategy to operations. We provide ongoing monitoring, optimization, and scaling support to ensure your cloud infrastructure grows with your business."
-  };
-
-  // Text Slider Data for Cloud & Infrastructure
-  const textSliderData = {
-    items: [
-      {
-        id: 1,
-        text: `Scalable, Secure, and Future-Ready IT Foundations`,
-        suffix: `Cloud Computing That Drives Innovation`,
-      },
-      {
-        id: 2,
-        text: `Cloud Migration & Modernization`,
-        suffix: `Seamless Legacy to Cloud Transformation`,
-      },
-      {
-        id: 3,
-        text: `Hybrid & Multi-Cloud Solutions`,
-        suffix: `Resilient and Cost-Optimized IT Ecosystems`,
-      },
-      {
-        id: 4,
-        text: `DevOps & Infrastructure Automation`,
-        suffix: `Faster Innovation Through Automation`,
-      },
-      {
-        id: 5,
-        text: `Security & Compliance`,
-        suffix: `Zero-Trust Cloud Security Frameworks`,
-      },
-      {
-        id: 6,
-        text: `Managed Cloud Services`,
-        suffix: `24/7 Operations and Support`,
-      },
-      {
-        id: 7,
-        text: `Enterprise-Grade Infrastructure`,
-        suffix: `Built to Scale and Perform`,
-      },
-      {
-        id: 8,
-        text: `Cost-Optimized Cloud Solutions`,
-        suffix: `Maximizing ROI Through Smart Architecture`,
-      },
-    ],
+    title: "How we work with you",
+    description: "We move workloads in small groups with a tested way back for each one, and your team works alongside ours.",
+    description2: "Infrastructure is defined in code that you own, so another supplier could take it over.",
   };
 
   // FAQ Data for Cloud & Infrastructure
   const faqData = [
     {
       question: "How long does a typical cloud migration take?",
-      answer: "It depends on scale, but most migrations are completed in 3–6 months with minimal downtime.",
+      answer: "It depends on the number of systems and how they connect. The assessment gives you a timeline, including any planned downtime.",
     },
     {
       question: "Can you work with our in-house IT team?",
-      answer: "Yes ,  we often co-create cloud strategies with client IT departments for smoother adoption.",
+      answer: "Yes. Your team is involved from the assessment onwards and takes part in each move.",
     },
     {
       question: "Is cloud really secure?",
-      answer: "Yes ,  when designed properly. We implement enterprise-grade security and compliance controls across every deployment.",
+      answer: "Yes, when it's set up properly. Most cloud incidents come from configuration and access mistakes, so we check both continuously.",
     },
   ];
 
@@ -290,49 +243,42 @@ const CloudInfrastructurePage = (): ReactElement => {
     <div className="body-wrapper body-inner-page">
         <main>
           <Breadcrumb
-            title="CLOUD & INFRASTRUCTURE"
-            subTitle="Scalable, Secure, and Future-Ready IT Foundations"
-            pageName="CLOUD & INFRASTRUCTURE"
-            subtext="In today's digital-first economy, cloud computing is not just about reducing IT costs ,  it's about agility, scalability, and innovation. Virtual Xcellence helps businesses modernize infrastructure, migrate to the cloud, and optimize operations with end-to-end cloud and infrastructure services."
+            title="Cloud & Infrastructure"
+            subtext="Assessment, migration, release automation and managed operations across AWS, Azure and Google Cloud."
+            trail={[{ label: "Solutions", href: "/solutions" }, { label: "Digital Engineering & Cloud", href: "/solutions/digital-engineering-cloud" }]}
           />
           <ServiceChallengeSection 
             challengeData={challengeData} 
-            imageSrc="/assets/imgs/services/cloud-infrastructure/why-cloud.png"
           />
           <ServiceSection serviceData={serviceData} />
           <BusinessImpactSection 
             impactData={businessImpactData} 
-            imageSrc="/assets/imgs/services/cloud-infrastructure/business-impact.png"
           />
           <ServiceProcessSection 
             processData={processData}
             sectionTitle="Our Cloud Implementation Approach"
-            sectionSubtitle="We follow a proven methodology to ensure successful cloud adoption and optimization"
+            sectionSubtitle="Small, reversible steps from assessment to steady operation"
           />
           <IndustryApplicationsSection 
             applicationsData={industryApplicationsData} 
-            imageSrc="/assets/imgs/services/cloud-infrastructure/industry-application.png"
           />
         
           <ServiceToolsSection 
             toolsData={toolsData}
-            sectionTitle="Tools & Technologies We Use"
+            sectionTitle="Tools and technologies"
           />
           <WhyWorkWithUsSection 
             whyWorkWithUsData={whyWorkWithUsData} 
-            imageSrc="/assets/imgs/services/cloud-infrastructure/why-us.png"
           />
-          <ServiceTextSliderSection textSliderData={textSliderData} />
           <ServiceFaqSection 
             faqData={faqData}
             type={2}
             sectionTitle="Cloud & Infrastructure FAQ"
           />
         </main>
-        <FooterSection 
-          ctaHeading="Build a cloud-powered foundation for the future."
-          buttonLabel="Connect with our cloud architects"
-          buttonLink="/contact"
+        <FooterSection
+          ctaHeading="Planning a migration, or fixing one?"
+          buttonLink="/contact?topic=engineering"
         />
     </div>
   );
