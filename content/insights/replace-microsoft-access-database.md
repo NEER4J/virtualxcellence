@@ -60,24 +60,24 @@ Then go through the forms and reports with the people who use them, and mark eac
 
 | | 1. Data to SQL Server, keep Access forms | 2. Low-code rebuild | 3. Packaged product | 4. Custom web application |
 | --- | --- | --- | --- | --- |
-| Best for | An office team that likes the current screens | 5 to 100 staff, simple screens | A common process such as stock, bookings or job tracking | Rules that make your business different |
+| Best for | An office team that likes the current screens | Small and mid-sized teams, simple screens | A common process such as stock, bookings or job tracking | Rules that make your business different |
 | Remote access | Poor without remote desktop | Browser and phone | Browser, usually phone | Browser and phone |
 | Rules hidden in code | Stay as they are | Rewritten | Replaced by the product's rules | Rewritten and tested |
 | Reports | Stay in Access | Rebuilt, simple ones best | Standard set, plus export | Rebuilt as you want them |
-| Licence cost | SQL Server Express is free, up to [50 GB per database](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17) in the 2025 edition | Per user. Power Apps Premium is [US$20 a user a month](https://powerapps.microsoft.com/en-za/pricing/) | Per user, varies widely | None per user. You pay for hosting and upkeep |
+| Licence cost | SQL Server Express is free, up to [50 GB per database](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17) in the 2025 edition | Per user. Power Apps Premium lists at [US$20 a user a month](https://powerapps.microsoft.com/en-za/pricing/) as of December 2026 | Per user, varies widely | None per user. You pay for hosting and upkeep |
 | Main drawback | You still depend on Access and its one expert | Hard limits when screens get complex | You change your process to fit | Highest first cost |
 
-Try them in this order: **3, 1, 2, 4**. If a product covers about 80% of what you do and the rest can change, buy it. If the only trouble is size or stability in one office, move the data. Build when the rules in the code are the reason customers choose you.
+Consider them in this order: **3, 1, 2, 4**. As a rule of thumb, if a product covers 80% of what you do and the rest can change, buy it. If the only trouble is size or stability in one office, move the data. Build when the rules in the code are the reason customers choose you.
 
 ### What moving the data does and doesn't do
 
-Microsoft's free migration assistant copies tables and simple select queries to SQL Server. Forms, reports, macros and code [aren't converted](https://support.microsoft.com/en-us/access/migrate-an-access-database-to-sql-server). They stay in Access and reach the data through [linked tables](https://learn.microsoft.com/en-us/sql/ssma/access/linking-access-applications-to-sql-server-azure-sql-db-accesstosql?view=sql-server-ver17). Tables with an attachment column don't migrate until you move the attachments out, and queries that mix local and linked tables can become slow.
+Microsoft's free migration assistant copies tables and simple select queries to SQL Server. Forms, reports, macros and code [aren't converted](https://support.microsoft.com/en-us/access/migrate-an-access-database-to-sql-server). They stay in Access and reach the data through [linked tables](https://learn.microsoft.com/en-us/sql/ssma/access/linking-access-applications-to-sql-server-azure-sql-db-accesstosql?view=sql-server-ver17). Plan separate work for columns that hold attachments, and test any query that mixes local and linked tables, because those can become slow.
 
 It's also a sensible first step towards path 2 or 4. The data is safe on a proper server, and screens can be replaced one at a time. If you choose Microsoft's low-code route instead, check the [field types its import can't move](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/migrate-access-datatypes), including OLE objects and calculated fields.
 
 ## Estimate the rebuild from your counts
 
-This formula is a rough planning guide for a custom web application. It isn't an industry standard, so allow 30% either way and ask your supplier for their own hours per item.
+This formula is our rough planning guide for a custom web application, not an industry standard or a quote. Allow at least 30% either way and ask your supplier for their own hours per item.
 
 **Hours = (60 + 2 × tables + 8 × simple forms + 24 × complex forms + 8 × reports + 4 × every 100 lines of code + 20 × links to other systems) × 1.35**
 
@@ -97,7 +97,7 @@ Take an example database with 15 users:
 | Subtotal | | 572 |
 | **With the 1.35 factor** | | **772** |
 
-At C$130 an hour, that's about **C$100,000**. Dropping six simple forms and five reports takes 119 hours off, or C$15,400.
+At C$130 an hour, that's about **C$100,000**. Dropping six simple forms and five reports takes 119 hours off, or about C$15,400.
 
 As a similar rough guide, path 1 for the same database might take 100 to 200 hours, mostly fixing slow queries, and path 2 a quarter to a third fewer hours than path 4. Add licences to path 2: 15 users at US$20 is US$3,600 a year. For wider price ranges, see [custom software cost by scope](/insights/custom-software-cost-canada), and set aside a yearly sum for [maintenance](/insights/software-maintenance-cost) on path 4.
 

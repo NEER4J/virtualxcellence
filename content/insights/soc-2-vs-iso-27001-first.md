@@ -9,7 +9,7 @@ image: columns
 takeaways:
   - Add up the value of open deals and renewals that name each one. Fund the larger total, and use decision dates to break a near tie.
   - SOC 2 is an accountant's report that customers read. ISO 27001 is a certificate that lasts three years with yearly checks.
-  - In the Saudi rules we checked, several large buyers set their own requirements, and neither document replaces them.
+  - In the Saudi rules we checked, large buyers set their own requirements, and we found none that accepts either document instead.
   - The audit fee is often the smaller part of the bill. Staff time, readiness work and testing usually add up to more.
 related:
   - penetration-testing-cost-canada
@@ -30,7 +30,7 @@ Do the one that your blocked deals name. List every open deal and renewal with a
 
 ## Know what you're buying
 
-**SOC 2 is a report.** A licensed accountant [examines your controls](https://www.aicpa-cima.com/cpe-learning/publication/soc-2-reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-security-availability-processing-integrity-confidentiality-or-privacy) for security and, if you choose, availability, processing integrity, confidentiality or privacy. The American accounting institute owns it, and [CPA Canada publishes a Canadian version of the guide](https://www.cpacanada.ca/business-and-accounting-resources/audit-and-assurance/internal-control/publications/soc-2-guide). A Type 1 report judges the design of your controls on one date. A Type 2 also judges [whether they worked over a period](https://www.cyber.gc.ca/en/guidance/cyber-security-considerations-consumers-managed-services-itsm50030). Customers read it, exceptions included.
+**SOC 2 is a report.** A licensed accountant [examines your controls](https://www.aicpa-cima.com/cpe-learning/publication/soc-2-reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-security-availability-processing-integrity-confidentiality-or-privacy) for security and, if you choose, availability, processing integrity, confidentiality or privacy. The American accounting institute (AICPA) owns it, and [CPA Canada publishes a Canadian version of the guide](https://www.cpacanada.ca/business-and-accounting-resources/audit-and-assurance/internal-control/publications/soc-2-guide). A Type 1 report judges the design of your controls on one date. A Type 2 also judges [whether they worked over a period](https://www.cyber.gc.ca/en/guidance/cyber-security-considerations-consumers-managed-services-itsm50030). Customers read it, exceptions included.
 
 **ISO 27001 is a certificate.** A certification body audits your system for managing security risk in two stages, then issues a certificate [valid for three years, with an audit in each of the next two](https://www.schellman.com/blog/iso-certifications/the-iso-27001-certification-process). Use an accredited body: certification under the Standards Council of Canada's program is [recognized internationally](https://scc-ccn.ca/accreditation/accreditation-programs/management-systems/information-security-management-systems).
 
@@ -50,7 +50,7 @@ Go through contracts, tenders and questionnaires from the past year and fill in 
 
 SOC 2 alone frees C$300,000, ISO 27001 alone frees C$210,000, and the federal deal counts for both. That's C$390,000 against C$300,000.
 
-**The rule:** if one total is at least one and a half times the other, do that one. If it's closer, as here, go by date. The Ohio deal closes in April and will take a Type 1, the fastest document of all. So SOC 2 goes first, and ISO work starts early enough for the autumn decisions.
+**The rule:** if one total is at least one and a half times the other, do that one. If it's closer, as here, go by date. The Ohio deal closes in April and will take a Type 1, usually the quickest of the three documents. So SOC 2 goes first, the Type 2 period for Toronto starts straight after it, and ISO work begins early enough for the autumn decisions.
 
 If the winning total is less than about twice your first-year cost, stop. Ask those buyers whether a recent penetration test, a completed questionnaire and a dated plan would do for this year.
 
@@ -59,12 +59,12 @@ If the winning total is less than about twice your first-year cost, stop. Ask th
 | Buyer | What the public rules say | What that means |
 | --- | --- | --- |
 | Private companies in Canada and the US | No public rule; it's in their contract | Read the clause and ask what else they'd accept |
-| Canadian federal departments buying online software | [ISO 27001 or SOC 2 Type 2 for Protected A; both, plus ISO 27017, for Protected B](https://www.canada.ca/en/public-services-procurement/services/acquisitions/software/qualifying-supply-arrangment.html) | Protected A is the less sensitive tier, and either one opens it. Check the live tender, as the page is nearly two years old |
-| Aramco suppliers | Its own [Cybersecurity Compliance Certificate](https://www.aramco.com/en/what-we-do/suppliers/supplier-resources/cybersecurity-compliance-certificate-program), checked by an authorized firm and valid for two years | We found nothing saying ISO 27001 or SOC 2 can replace it |
+| Canadian federal departments buying online software | [ISO 27001 or SOC 2 Type 2 for Protected A; both, plus ISO 27017, for Protected B](https://www.canada.ca/en/public-services-procurement/services/acquisitions/software/qualifying-supply-arrangment.html) | Protected A is the less sensitive tier. Either one meets its certification requirement, but suppliers need government security screening too. Check the live tender, as the page is nearly two years old |
+| Aramco suppliers | Its own [Cybersecurity Compliance Certificate](https://www.aramco.com/en/what-we-do/suppliers/supplier-resources/cybersecurity-compliance-certificate-program), checked by an authorized firm and valid for two years | We found nothing that accepts ISO 27001 or SOC 2 instead. Ask Aramco in writing before you rely on either |
 | Saudi government bodies and critical infrastructure | National controls set [contract terms for suppliers](https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf) on confidentiality, incident contact and following the buyer's policies | Expect questions on those terms whatever you hold |
-| Saudi banks and other firms under the central bank | [Due diligence, audit rights and approval](https://rulebook.sama.gov.sa/en/34-third-party-cyber-security-0) before public cloud or major outsourcing | A certificate helps the review but doesn't end it |
+| Saudi banks and other firms under the central bank | [Due diligence, audit rights and approval](https://rulebook.sama.gov.sa/en/34-third-party-cyber-security-0) before public cloud or major outsourcing | A certificate may help the review, but we found no rule that lets it stand in for one |
 
-So "do Gulf buyers accept SOC 2?" has no single answer. We found no Saudi rule that forbids it and none that treats it as enough. Get the reply in writing before you spend. If personal data will leave the Kingdom, you'll also need [a transfer assessment](/insights/saudi-personal-data-transfer-assessment), which neither document covers.
+So "do Gulf buyers accept SOC 2?" has no single answer. We found no Saudi rule that forbids it and none that treats it as enough, and we didn't check the UAE or other Gulf states. Get the buyer's reply in writing before you spend. If personal data will leave the Kingdom, you'll also need [a transfer assessment](/insights/saudi-personal-data-transfer-assessment), which neither document covers.
 
 ## Budget for the work, not just the audit
 
@@ -76,7 +76,7 @@ Published audit prices disagree widely, and most come from companies that sell c
 | --- | --- | --- | --- |
 | Audit fee | 45,000 | 22,000 | Headcount, number of systems, firm |
 | Readiness and gap work | 20,000 | 20,000 | How much is already written down |
-| Tooling | 15,000 | 15,000 | Optional below about 50 people |
+| Tooling | 15,000 | 15,000 | Often optional for a small team with few systems |
 | Penetration test | 18,000 | 18,000 | [Scope, mostly](/insights/penetration-testing-cost-canada) |
 | Internal audit | 0 | 6,000 | ISO 27001 requires one |
 | Staff time at C$75 an hour | 30,000 (400 hours) | 37,500 (500 hours) | Who writes the policies |
@@ -88,7 +88,7 @@ In this example the audit is 35% of the SOC 2 bill and 19% of the ISO bill. That
 
 - **SOC 2 Type 1:** one US audit firm estimates [two to four months](https://linfordco.com/blog/what-is-soc-2/) from a standing start.
 - **SOC 2 Type 2:** six to 12 months by the same estimate, because the controls have to run first. Federal guidance describes periods of [three to 12 months](https://www.cyber.gc.ca/en/guidance/cyber-security-privacy-risk-management/security-privacy-controls-assessor-body-knowledge-itsp10038). Ask your buyer the shortest one they'll accept.
-- **ISO 27001:** the Canadian provider above suggests about six months for a small, well-scoped business and 12 to 18 for larger ones.
+- **ISO 27001:** the Canadian provider above suggests [about six months](https://mile2.ca/blog/cybersecurity-governance/58605-what-is-iso-27001-and-how-does-it-apply-to-canadian-businesses/) for a small, well-scoped business and 12 to 18 for larger ones.
 
 Don't wait for new rules. In November 2026 the American institute proposed updated SOC 2 criteria, with comments open until January 15, 2027. If approved, they'd apply to [engagements beginning on or after December 31, 2027](https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports).
 

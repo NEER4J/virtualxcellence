@@ -37,6 +37,7 @@ advice: legal
 | `page` | The service, solution, industry or company page it supports |
 | `image` | Name of a photo in `public/assets/imgs/site`, without `.webp` |
 | `author` | Optional. A real person's name. Without it the company is the author |
+| `hold` | Optional, for example `hold: privacy lawyer`. The article is finished but stays off the live site until the line is removed. It still shows with `npm run dev` |
 | `advice` | `legal`, `tax` or `financial` adds a line saying the article is general information |
 
 ## Writing

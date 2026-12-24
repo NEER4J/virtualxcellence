@@ -77,19 +77,19 @@ Two cautions. Microsoft advises rehosting only when you're confident the system 
 
 In this invented example, support costs C$60,000 and licences and hosting C$35,000. The system is down 30 hours a year at C$1,500 an hour, which is C$45,000. Staff spend 20 hours a week on workarounds for 48 weeks at C$45, which is C$43,200. The total is C$183,200 a year.
 
-Now compare the routes over five years. The example assumes that running costs settle at C$143,200 a year after a move, C$95,000 after staged improvement and C$105,000 after a rebuild. The old system's full cost continues until each change takes effect.
+Now compare the routes over five years. The example assumes that running costs settle at C$143,200 a year after a move, C$95,000 after staged improvement and C$105,000 after a rebuild. With a move or a rebuild, the old system's full cost continues until the work is finished. Staged improvement delivers a third of its saving at the end of each of its three years.
 
 | Route | One-time cost | Running cost, 5 years | Total |
 | --- | --- | --- | --- |
 | Retain | None | C$916,000 | C$916,000 |
-| Move | C$90,000 | C$756,000 | C$846,000 |
-| Improve in stages, over 3 years | C$420,000 | C$638,000 | C$1,058,000 |
+| Move, over 1 year | C$90,000 | C$756,000 | C$846,000 |
+| Improve in stages, over 3 years | C$420,000 | C$651,000 | C$1,071,000 |
 | Rebuild, over 2 years | C$700,000 | C$681,000 | C$1,381,000 |
 | Rebuild, 45 percent over budget | C$1,015,000 | C$681,000 | C$1,696,000 |
 
 On cost alone, moving wins and rebuilding loses. The case for bigger change must therefore rest on what the business gains, so put a number on that too.
 
-Improving in stages costs C$142,000 more than retaining. If benefits start in year two, faster changes need to be worth about C$36,000 a year for the four remaining years. The rebuild costs C$465,000 more and delivers nothing until year three, so its benefits must reach about C$155,000 a year. Ask the business sponsor which of those figures they'd sign for.
+Improving in stages costs C$155,000 more than retaining over the five years. If benefits start in year two, faster changes need to be worth about C$39,000 a year for the four remaining years. The rebuild costs C$465,000 more and delivers nothing until year three, so its benefits must reach about C$155,000 in each of the last three years. Ask the business sponsor which of those figures they'd sign for.
 
 ## Why staged replacement is usually the safer route
 

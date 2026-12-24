@@ -7,8 +7,8 @@ query: custom software development cost canada
 page: /services/development
 image: team-poster
 takeaways:
-  - Count six things (roles, simple screens, complex screens, integrations, reports, data sources) and you can estimate a budget in an hour.
-  - On our example assumptions a small internal tool comes to about $56,000, a customer portal $181,000 and an operations system $464,000.
+  - Count six things (roles, simple screens, complex screens, integrations, reports, data sources) and you can estimate a budget in an afternoon.
+  - At an assumed $1,000 a day, a small internal tool comes to about $56,000, a customer portal $181,000 and an operations system $464,000.
   - Give a range, not a figure. We use 25% below to 50% above, and wider if you're guessing the counts.
   - Budget separately for what quotes leave out, above all your own staff's time, data cleaning and the first year of maintenance.
 related:
@@ -41,7 +41,7 @@ Count what the first version needs. Then multiply by the days in the table. Thes
 Then apply three steps:
 
 1. **Total days = build days × 1.6.** The extra 60% covers design, testing, project management, setup and release.
-2. **Cost = total days × average daily rate.** The examples use $1,000 a day. That's an assumption, not a quote.
+2. **Cost = total days × average daily rate.** The examples use $1,000 a day, a round number for the arithmetic. It isn't our price or a quote.
 3. **Range = 25% below to 50% above.** It's lopsided on purpose. Forgotten work adds days, and very little ever removes them.
 
 Double the days for an integration when the other system has no documented connection, and for a data source that needs cleaning by hand.
@@ -76,15 +76,15 @@ Look at where the money sits. The two integrations cost as much as eight simple 
 Two public figures mark the edges as of December 2026.
 
 - **What developers are paid.** The [median wage for software developers in Canada is $50 an hour](https://www.jobbank.gc.ca/wagereport/occupation/22548), from 2024-2025 data. That's $375 for a 7.5-hour day, before benefits, holidays, equipment, office costs, unbilled time and profit.
-- **The most the federal government suggests paying a contractor.** Its [market rate card](https://canadabuys.canada.ca/en/buyer-s-portal/procurement-initiatives-and-tools/transforming-professional-services-procurement/strengthened-measures/guide-market-rate-card) lists recommended daily ceilings for one type of IT contract. For 2026-2027 they are $1,111.56 for a mid-level software developer (level 2) and $1,350.33 for a senior one (level 3). A mid-level tester is $1,050.55 and a senior architect $1,565.51.
+- **What the federal government recommends as a ceiling.** Its [market rate card](https://canadabuys.canada.ca/en/buyer-s-portal/procurement-initiatives-and-tools/transforming-professional-services-procurement/strengthened-measures/guide-market-rate-card) lists maximum recommended daily rates for one type of IT contract. For 2026-2027 they are $1,111.56 for a mid-level software developer (level 2) and $1,350.33 for a senior one (level 3). A mid-level tester is $1,050.55 and a senior architect $1,565.51.
 
 A mixed team at $1,000 a day sits between the two. Recalculate at $800 and $1,300 to see how much the rate matters: the portal moves from $145,000 to $235,000. A quote far outside that spread isn't wrong, but ask what explains it. If the difference is that the work happens abroad, use the [full cost of offshore development](/insights/offshore-software-development-cost-canada) rather than the hourly rate.
 
-As a check on the method, a US government guide prices software the same way, as people multiplied by time. Its [sample team of nine costs US$1.96 million for a year](https://guides.18f.gov/derisking-government-tech/buying-development-services/) at June 2024 rates, which works out at about US$116 an hour.
+As a check on the method, a US government guide prices software the same way, as people multiplied by time. Its [sample team of nine costs US$1.96 million for a year](https://guides.18f.gov/derisking-government-tech/buying-development-services/) at June 2024 rates and 1,880 hours each, which works out at about US$116 an hour.
 
 ## How wrong will this be?
 
-Quite possibly by half. Early software estimates are poor for a structural reason: the decisions that drive the cost haven't been made yet. [Construx's widely used model](https://www.construx.com/books/the-cone-of-uncertainty/) puts estimates made at the idea stage off by up to four times in either direction, and the error narrows only as decisions are made.
+Possibly by a lot. Early software estimates are poor for a structural reason: the decisions that drive the cost haven't been made yet. [Construx's widely used model](https://www.construx.com/books/the-cone-of-uncertainty/) puts estimates made at the idea stage off by up to four times in either direction, and the error narrows only as decisions are made.
 
 So match the range to what you know:
 
@@ -131,7 +131,7 @@ Don't commission software when an existing product does most of the job and the 
 
 ### How much does an internal business app cost?
 
-On the assumptions here, a simple tool with two roles, six screens and one report is about $56,000, with a sensible budget of $42,000 to $84,000. Each integration adds roughly $19,000. If you're [replacing an Access database](/insights/replace-microsoft-access-database), look at low-code options first, since they may cost less.
+On the assumptions here, a simple tool with two roles, six screens, one report and one spreadsheet to bring in is about $56,000, with a sensible budget of $42,000 to $84,000. Each integration adds roughly $19,000. If you're [replacing an Access database](/insights/replace-microsoft-access-database), look at low-code options first, since they may cost less.
 
 ### What is the hourly rate for software developers in Canada?
 

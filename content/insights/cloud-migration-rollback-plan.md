@@ -20,7 +20,7 @@ sources:
   - AWS, Migration rollback strategies | https://aws.amazon.com/blogs/migration-and-modernization/migration-rollback-strategies-when-your-migration-doesnt-go-as-planned/
   - AWS, Rolling back from a migration with AWS DMS | https://aws.amazon.com/blogs/database/rolling-back-from-a-migration-with-aws-dms/
   - Microsoft, Execute your n-tier workload migration | https://learn.microsoft.com/en-us/azure/migration/migrate-n-tier-from-on-premises-3-execute
-  - Microsoft, Migration and modernization tool common questions | https://learn.microsoft.com/en-us/azure/migrate/common-questions-server-migration?view=migrate-classic
+  - Microsoft, Azure Catalyst (formerly Azure Migrate) common questions | https://learn.microsoft.com/en-us/azure/migrate/common-questions-server-migration?view=migrate-classic
   - Microsoft, Cutover strategy for Dynamics 365 | https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy
   - Microsoft, Zero-downtime migration to AKS | https://learn.microsoft.com/en-us/azure/aks/zero-downtime-migration
 ---
@@ -43,7 +43,7 @@ The formula only works if the rollback duration was measured. An estimate made i
 
 The clock gives you the first one. New data gives you the second, and it can arrive earlier.
 
-Until someone saves a new record in the new system, going back is simple. AWS's guidance says it can be [as easy as restarting the old servers and redirecting traffic](https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html). Once customers have placed orders in the new system, the old database is out of date, and turning back means carrying those orders with you or losing them.
+Until someone saves a new record in the new system, going back is simple. AWS's guidance says it can be [as simple as restarting the old servers and redirecting traffic](https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html). Once customers have placed orders in the new system, the old database is out of date, and turning back means carrying those orders with you or losing them.
 
 Microsoft is stricter still. After the new environment accepts live entries, the old one [shouldn't take traffic again](https://learn.microsoft.com/en-us/azure/migration/migrate-n-tier-from-on-premises-3-execute) unless a tested procedure has brought it fully up to date.
 
@@ -98,7 +98,7 @@ The 60-minute limit matters most. AWS recommends a fixed time for diagnosis: if 
 
 The Wednesday step is easily forgotten. Computers remember the old address for a set time, so shorten it [24 to 48 hours ahead](https://learn.microsoft.com/en-us/azure/aks/zero-downtime-migration). Otherwise some users will keep reaching the wrong system in either direction.
 
-Microsoft suggests practising in a test environment with [the same data, tools, people and timing](https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy). Rehearse the return trip as well. It's the half that gets skipped when time is short.
+Microsoft's guidance for Dynamics 365 projects suggests practising in a test environment with [the same data, tools, people and timing](https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy). Rehearse the return trip as well. It's the half that gets skipped when time is short.
 
 ## When users have already entered new data
 
@@ -117,7 +117,7 @@ Retyping has a limit you can calculate. Suppose 90 orders arrive each hour and e
 
 ## Know what your migration tool can't do
 
-Don't assume there is an undo button. Microsoft states that once a final migration with Azure Migrate is complete and the source machine is shut down, [you can't roll back to your premises](https://learn.microsoft.com/en-us/azure/migrate/common-questions-server-migration?view=migrate-classic) with it. Your way back is the old server itself, untouched and ready to start.
+Don't assume there is an undo button. Microsoft's tool for moving servers is Azure Catalyst, called Azure Migrate until recently. Its FAQ says that once a final migration is complete and the source machine is shut down, [you can't roll back to your own premises](https://learn.microsoft.com/en-us/azure/migrate/common-questions-server-migration?view=migrate-classic). Your way back is the old server itself, untouched and ready to start.
 
 So leave it alone. Don't wipe disks, end leases or cancel licences during the weekend.
 

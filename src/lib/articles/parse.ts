@@ -14,6 +14,8 @@ export interface Article {
   /** Photo name in public/assets/imgs/site, without .webp */
   image?: string;
   advice?: "legal" | "tax" | "financial";
+  /** Who has to approve it first. An article with this line is finished but not shown on the live site. */
+  hold?: string;
   takeaways: string[];
   related: string[];
   sources: { name: string; url: string }[];
@@ -96,6 +98,7 @@ export const parseArticle = (slug: string, raw: string): Article => {
     page: text("page") || "/insights",
     image: text("image"),
     advice: text("advice") as Article["advice"],
+    hold: text("hold"),
     takeaways: list("takeaways"),
     related: list("related"),
     sources: list("sources").map((s) => { const i = s.lastIndexOf(" | "); return { name: s.slice(0, i), url: s.slice(i + 3) }; }),

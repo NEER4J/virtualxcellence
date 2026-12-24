@@ -23,6 +23,7 @@ sources:
   - CanadaBuys, Supply Manual chapter 4 (archived) | https://canadabuys.canada.ca/en/supply-manual/chapter-4
   - CanadaBuys, Standard clauses on price (archived) | https://canadabuys.canada.ca/en/how-procurement-works/policies-and-guidelines/standard-acquisition-clauses-and-conditions-manual-5c
   - TechFAR Hub, Contract types for agile development | https://techfarhub.usds.gov/solicitation/contract-design/
+advice: legal
 ---
 
 Choose a fixed price if you can describe the finished software well enough for two bidders to price the same thing. Choose time and materials with a limit if you can't, provided someone on your side can check the work every two weeks. If neither is true, buy a short paid discovery phase first and decide afterwards. Never sign an hourly contract with no limit.
@@ -37,7 +38,7 @@ Most advice on this comes from suppliers, and we're one too. Public buyers have 
 - The UK's guidance warns that time and materials [can drive the wrong behaviour](https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/contracting-for-agile-guidance-note-html). The buyer carries the risk of poor quality, and the supplier may end up selling time instead of results. It suggests fixed-price stages.
 - US purchasing rules allow time and materials [only when the work can't be estimated accurately](https://www.acquisition.gov/far/16.601), and point out that it gives the supplier no profit reason to control cost.
 
-These fit together better than they seem to. An hourly contract works when the buyer pays attention, and goes wrong when the buyer doesn't.
+The common thread is oversight. An hourly contract works when the buyer pays attention, and goes wrong when the buyer doesn't.
 
 ## Pick by scope, change and attention
 
@@ -50,7 +51,7 @@ These fit together better than they seem to. An hourly contract works when the b
 | Goal is still unclear | Discovery only, two to six weeks | No contract type fixes an unknown goal |
 | Steady stream of changes on a live system | Monthly team or hours package | There's no end point to price |
 
-Most comparisons ask which contract is more flexible. Ask instead how much attention you can give. Before you choose an hourly contract, name the person who'll spend half a day every week checking the work. If no name comes to mind, that settles it.
+Ask how much attention you can give, not only which contract is more flexible. Before you choose an hourly contract, name the person who'll spend half a day every week checking the work. If no name comes to mind, that settles it.
 
 ## "Capped" can mean two opposite things
 
@@ -102,7 +103,7 @@ If you make more than a handful of changes in the first month, the scope wasn't 
 These are the clauses to ask for, in plain words for your lawyer to finish:
 
 - **A limit**, with one sentence saying which of the two kinds it is.
-- **A warning.** The supplier writes to you when 75% of the money is committed, or sooner if it looks too little, with a forecast to finish. [Standard federal clauses](https://canadabuys.canada.ca/en/how-procurement-works/policies-and-guidelines/standard-acquisition-clauses-and-conditions-manual-5c) use this figure.
+- **A warning.** The supplier writes to you when 75% of the money is committed, or sooner if it looks too little, with a forecast to finish. A [standard Canadian federal clause](https://canadabuys.canada.ca/en/how-procurement-works/policies-and-guidelines/standard-acquisition-clauses-and-conditions-manual-5c) uses the same figure.
 - **A two-week rhythm.** Working software is shown every two weeks, not slides.
 - **A right to stop.** You can end the contract on ten working days' notice and pay only for work done.
 - **Your repository.** Code goes into your account as it's written, so stopping leaves you with something. Settle [who owns the code](/insights/who-owns-outsourced-source-code-canada) at the same time.
@@ -122,7 +123,7 @@ Compare the first two. A gap in the first month is normal, because setup produce
 
 ## Mix the two by phase
 
-The US government's [advice on contract types](https://techfarhub.usds.gov/solicitation/contract-design/) suggests moving hourly work to fixed prices once costs and the team's pace are known, and the UK note suggests paying by time for discovery. A sensible order for many projects:
+The US government's [advice on contract types](https://techfarhub.usds.gov/solicitation/contract-design/) suggests moving hourly work to fixed prices once costs and the team's pace are known, and the UK note suggests paying by time for discovery. A sensible order:
 
 1. **Discovery, two to six weeks.** Time and materials with a small limit. You get screens, a feature list, tests and a price, and you own all of it.
 2. **First release.** Fixed price, as short as possible.

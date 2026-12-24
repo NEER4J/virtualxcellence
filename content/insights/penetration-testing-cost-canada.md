@@ -7,7 +7,7 @@ query: penetration testing cost canada
 page: /services/cybersecurity
 image: server
 takeaways:
-  - Published Canadian prices for one web application or a small set of internet-facing systems mostly fall between C$5,000 and C$30,000.
+  - Published Canadian prices for one web application or a small set of internet-facing systems mostly fall between C$5,000 and C$30,000, and they come from firms that sell or list testing.
   - Ask every firm how many tester days are in the price. Published day rates run from about C$1,500 to C$3,000.
   - Send every bidder the same one-page scope, with user roles, input pages, API calls, addresses and retest terms filled in.
   - A scan is enough when nobody requires a test by name and you run no custom software that handles logins, money or personal data.
@@ -33,8 +33,8 @@ No regulator or trade body publishes a Canadian rate card that we could find. Th
 | Source | Web application | Internet-facing network | Day rate |
 | --- | --- | --- | --- |
 | [Testing firm's pricing guide](https://www.packetlabs.net/posts/penetration-testing-pricing/), which calls its figures illustrative | C$8,000 to C$25,000 | C$5,000 to C$15,000 | Not given |
-| [Canadian testing directory](https://getpentest.ca/penetration-testing-cost-canada) | C$5,000 to C$12,000 without a login; C$10,000 to C$30,000 with two or three roles | C$6,000 to C$15,000 for up to about 50 live systems | C$1,500 to C$2,800 |
-| [Second firm's 2026 guide](https://www.stingrai.io/blog/average-cost-of-pentest-canada-2026) | C$5,000 to C$12,000 for a small one with a single role; C$12,000 to C$25,000 with several roles | C$8,000 to C$15,000 for a small set of systems; C$15,000 to C$35,000 as standard | [C$1,800 to C$3,000](https://www.stingrai.io/blog/penetration-testing-cost-per-hour-2026), quoting another firm |
+| [Canadian testing directory](https://getpentest.ca/penetration-testing-cost-canada) that sells listings | C$5,000 to C$12,000 without a login; C$10,000 to C$30,000 with two or three roles | C$6,000 to C$15,000 for up to about 50 live systems | C$1,500 to C$2,800 |
+| [Second firm's 2026 guide](https://www.stingrai.io/blog/average-cost-of-pentest-canada-2026) | C$5,000 to C$12,000 for a small one with a single role; C$12,000 to C$25,000 with several roles; C$25,000 to C$40,000 or more for a large one | C$8,000 to C$15,000 for a small set of systems; C$15,000 to C$35,000 as standard | [C$1,800 to C$3,000](https://www.stingrai.io/blog/penetration-testing-cost-per-hour-2026), quoting another firm |
 
 The biggest cost may not be on any quote. The directory above puts the engineering time to fix what's found at C$8,000 to C$40,000. Reserve people as well as money.
 
@@ -111,13 +111,13 @@ Ask for a redacted sample report before signing. That one request answers most o
 
 ## What the report should contain
 
-[Card industry guidance](https://listings.pcisecuritystandards.org/documents/Penetration-Testing-Guidance-v1_1.pdf) suggests an outline that suits any industry. Put this in the contract:
+[Card industry guidance](https://listings.pcisecuritystandards.org/documents/Penetration-Testing-Guidance-v1_1.pdf) suggests a report outline that works in other industries too. This shorter list is adapted from it, with the fixes and dates we'd add. Put it in the contract:
 
 1. A one-page summary for executives.
 2. Scope, dates, and who tested.
 3. Method, and any limits such as restricted hours.
 4. Each finding, with proof, steps to repeat it, business effect and a fix.
-5. Attempts that failed, where they show a control working.
+5. Weaknesses the testers couldn't exploit but that still affect your security.
 6. Retest results, with dates.
 
 If an outside developer built the software, agree who pays to fix serious findings before the test. The place to settle that is [the acceptance terms in your development contract](/insights/software-acceptance-criteria-contract).

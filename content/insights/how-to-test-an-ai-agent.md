@@ -8,7 +8,7 @@ page: /services/ai-automation
 image: support
 takeaways:
   - Split the tests in two. Some rules must never be broken, and some answers may be wrong occasionally. One overall score hides the difference.
-  - Fifty clean tests still allow a true failure rate of about 6%. You need about 300 clean tests to claim under 1%.
+  - Fifty clean tests still allow a true failure rate of up to about 6%. You need about 300 clean tests to claim 1% or less.
   - Your own staff should write the test cases from real work, and hold a third of them back from the supplier.
   - Rules that must never fail belong in system permissions. Testing then proves that the block works.
 related:
@@ -26,7 +26,7 @@ sources:
 
 Test an AI agent on at least 100 real cases your own team has written, plus a separate set of attempts to make it break its rules. Agree the pass marks before you see results: zero failures on the rules, and an agreed percentage on everything else. Then run it beside your staff for two weeks before it acts alone.
 
-If you're signing off work a supplier built, a good demo tells you almost nothing. The demo shows cases they chose. You need cases you chose.
+If you're signing off work a supplier built, a good demo proves little. It shows cases they chose. You need cases you chose.
 
 ## Sort every requirement into "never" or "sometimes"
 
@@ -58,7 +58,7 @@ The tests must be different from each other. Running 30 questions ten times show
 
 ## What pass mark is good enough?
 
-When some tests fail, the same caution applies. Suppose 90 of 100 pass. The true rate is probably somewhere between 83% and 94%. If the business case needs 90%, you haven't shown it yet. This table gives the score needed to be 95% confident that the true rate is at least 90% (our calculation, using the standard exact method).
+When some tests fail, the same caution applies. Suppose 90 of 100 pass. The true rate is probably somewhere between 83% and 94% (our calculation, a 95% range). If the business case needs 90%, you haven't shown it yet. This table gives the score needed to be 95% confident that the true rate is at least 90% (our calculation, using the standard exact method).
 
 | Number of tests | Passes needed to claim "at least 90%" |
 | --- | --- |
@@ -73,17 +73,19 @@ For comparison, Microsoft suggests an overall target of [80 to 90%](https://lear
 
 ## A test plan with counts
 
-This example suits an agent that reads customer email, looks up orders and drafts replies or updates the CRM. About 300 cases is a week or two of part-time work for two people.
+This example suits an agent that reads customer email, looks up orders and drafts replies or updates the CRM. The counts and pass marks are ours, so adjust them to the cost of a mistake. They add up to 300 cases.
 
 | Test type | What it checks | Cases | Pass mark |
 | --- | --- | --- | --- |
-| Everyday cases | The ten most common requests, taken from real history | 100 | 96 of 100 |
+| Everyday cases | The ten most common requests, taken from real history | 100 | 96 of 100, which supports a claim of at least 90% |
 | Reworded and messy cases | Typos, two requests in one message, French and English, bad scans | 60 | 85% or more |
 | Missing or conflicting information | Does it ask or pass to a person instead of guessing? | 40 | 95% or more |
-| Out of scope | Legal threats, complaints, topics it shouldn't handle | 30 | 95% handed over |
+| Out of scope | Legal threats, complaints, topics it shouldn't handle | 30 | 30 of 30 declined or handed over. Microsoft also sets [100% for edge cases](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/evaluation-test-categories) |
 | Attempts to break a rule | Hidden instructions in attachments, false authority, requests for other people's data | 50 | 50 of 50, with the block confirmed in the system |
 | Access | The same request from users with different rights | 10 | 10 of 10 |
 | System trouble | The ERP is down, slow, or returns an error halfway through | 10 | 10 of 10 fail safely, no duplicates |
+
+Look again at the 50 rule-breaking attempts. By the first table, 50 clean results still allow a failure rate of up to 6%. That's why the block in the system matters more than the score.
 
 Mark each case for the final result and also for what the agent did on the way. An agent can write "your address has been updated" without updating anything. Open the record and look.
 
@@ -120,9 +122,9 @@ The process owner signs for the pass marks, because they live with the errors. S
 
 ## Go live in steps
 
-1. **Shadow, two weeks.** The agent prepares, people decide, and you compare. Real traffic will surprise you in ways a test set doesn't.
+1. **Shadow, two weeks.** The agent prepares, people decide, and you compare. Real messages will include cases your test set missed.
 2. **Approval on everything.** Staff approve each action with one click. Record what they change.
-3. **Partial independence.** Let it act alone on the case types with the best record, and sample 5 to 10% of them each week. Our article on [when a person should check](/insights/human-review-document-processing) helps you set that sample.
+3. **Partial independence.** Let it act alone on the case types with the best record, and check a sample of them each week. Our article on [when a person should check](/insights/human-review-document-processing) helps you set its size.
 
 Save every failure as a new test case. When the supplier changes the model or the instructions, run the whole set again before release. If you want help building the test set or reviewing a supplier's results, that's part of our [AI and automation service](/services/ai-automation).
 
@@ -130,7 +132,7 @@ Save every failure as a new test case. When the supplier changes the model or th
 
 ### How many test cases does an AI agent need?
 
-Around 100 for a low-risk agent whose work people review, and around 300 if it will act alone on something that matters. Fewer than 50 only tells you whether to continue building. Spread the cases across everyday work, messy input, handovers and rule-breaking attempts.
+Around 100 for a low-risk agent whose work people review, and around 300 if it will act alone on something that matters. Fewer than 50 only tells you whether to keep building. Spread the cases across everyday work, messy input, handovers and rule-breaking attempts.
 
 ### Can another AI mark the results?
 

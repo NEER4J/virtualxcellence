@@ -8,8 +8,8 @@ page: /services/ai-automation
 image: meeting
 takeaways:
   - Fifteen questions with evidence tell you more than a 100-line questionnaire with yes or no answers.
-  - Two answers should rule a vendor out whatever the total. They are no test on your own cases, and no written promise on training with your data.
-  - Agree who pays when the underlying AI model is retired. Notice can be as short as 60 days.
+  - Rule out a vendor, whatever its total score, if it won't test on your own cases or won't promise in writing not to train on your data.
+  - Agree who pays when the underlying AI model is retired. Notice can be as short as two months.
   - List what you keep when you leave, including corrected examples, prompts and test cases, before you sign.
 related:
   - vendor-scoring-matrix
@@ -25,6 +25,7 @@ sources:
   - Office of the Privacy Commissioner of Canada, processing data across borders | https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/
   - OWASP, prompt injection | https://genai.owasp.org/llm2026/llm012026-prompt-injection/
   - ISO, ISO/IEC 42001 | https://www.iso.org/standard/42001
+advice: legal
 ---
 Ask each vendor for proof on your own cases, a written promise about your data, the cost at double your volume, who pays when the AI model is retired, and what you keep when you leave. Those five carry the most weight in the 15 questions below. Each one comes with a good answer, a weak answer and what to do about it.
 
@@ -50,7 +51,7 @@ Question 3 matters because the public will hold you to what your system says. In
 | **7. Which other companies handle it?** | A current list, notice of changes and a right to object | "Leading cloud providers." Ask for names and countries |
 | **8. How do you handle instructions hidden in a document or email?** | Limits on what the agent can do, plus tests they'll show you | "The model ignores them." Assume it won't, and restrict its rights |
 
-"Not by default" can be true and still leave a gap. OpenAI, for example, says data sent to its API [isn't used for training unless you opt in](https://developers.openai.com/api/docs/guides/your-data), but it keeps abuse-monitoring logs for up to 30 days unless it has approved you for stricter controls. A vendor built on that service has to pass those facts on to you. In Canada, federal privacy law keeps [you accountable for personal information you send to a processor](https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/).
+"Not by default" can be true and still leave a gap. OpenAI, for example, says data sent to its API [isn't used for training unless you opt in](https://developers.openai.com/api/docs/guides/your-data), but it keeps abuse-monitoring logs for up to 30 days unless it has approved you for stricter controls. A vendor built on that service has to pass those facts on to you. In Canada, the federal private-sector privacy law keeps [you accountable for personal information you send to a processor](https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/).
 
 On question 8, the security body OWASP says of [prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/), where text in a web page, file or email steers the AI, that no reliable way to prevent it exists today. Be wary of a vendor who claims otherwise. Our [AI agent security checklist](/insights/ai-agent-security-checklist) covers the tests.
 
@@ -63,13 +64,15 @@ On question 8, the security body OWASP says of [prompt injection](https://genai.
 | **11. How will we find out if quality drops?** | A fixed set of test cases, rerun before every change and shared with you | "We monitor it continuously." Ask for last month's report |
 | **12. Who answers when it breaks, and can we switch it off?** | Named hours, response times and a stop control you hold | A shared mailbox. Agree the manual fallback first |
 
-## The question many lists skip: a retired model
+## The question to add: what happens when a model is retired
 
 Many AI products sit on a model from another company, and those models are withdrawn on a schedule the vendor doesn't control. As of December 2026:
 
-- **Microsoft** gives [at least 60 days' notice](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements) for generally available models. After retirement, every request returns an error.
-- **Anthropic** gives [at least 60 days](https://platform.claude.com/docs/en/about-claude/model-deprecations) for publicly released models.
-- **OpenAI's** policy is [at least six months for generally available models](https://developers.openai.com/api/docs/deprecations), and much less for previews. The same page lists GPT-4o and GPT-4.1 versions with notice on October 14, 2026 and shutdown on January 14, 2027, which is three months. Plan for the shorter gap.
+- **Anthropic** gives [at least 60 days' notice](https://platform.claude.com/docs/en/about-claude/model-deprecations) for publicly released models. One of them, Claude Sonnet 4.5, was given notice on September 30, 2026 and retired on November 30. Requests to a retired model fail. Some cloud platforms set their own dates for the same models.
+- **Microsoft's** main lifecycle page also gives [at least 60 days](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements) for generally available models. Other Microsoft pages show different periods, so ask which one covers your service.
+- **OpenAI's** policy is [at least six months for generally available models](https://developers.openai.com/api/docs/deprecations), and as little as two weeks for previews. Check the date listed for your exact version.
+
+Plan for two months, and ask whether the vendor uses any preview models.
 
 A replacement model can answer differently, so someone must retest prompts, thresholds and rules. Suggested wording, for your lawyer to adapt:
 
@@ -83,7 +86,7 @@ A replacement model can answer differently, so someone must retest prompts, thre
 | **14. What evidence supports your security claims?** | A current report with its scope and date, covering this product | A logo on a slide. Ask for the report under a confidentiality agreement |
 | **15. Can we speak to a customer who has renewed?** | Yes, with a similar volume and process | A case study. Ask why no one is available |
 
-Corrections deserve a line in the contract. Every time your staff fix an answer, they create an example that would help train or test the next system. Without a clause, you may leave with your documents and none of that work.
+Corrections deserve a line in the contract. Each answer your staff fix is an example that could test the next system. Without a clause, you may leave without any of that work.
 
 For question 14, know what a certificate covers. [ISO/IEC 42001](https://www.iso.org/standard/42001) is a standard for how an organization manages AI. It's a good sign, but it doesn't certify that a product is accurate.
 
@@ -115,7 +118,7 @@ Put the same 15 to us if you're considering our [AI and automation service](/ser
 
 ### How is an AI vendor different from any other software vendor?
 
-Its output can be wrong in ways nobody planned, its behaviour can change when the underlying model does, and it usually passes your data to another company. A standard questionnaire covers access control and uptime, but not test results on your cases, model changes or training use.
+Its output can be wrong in ways nobody planned, its behaviour can change when the underlying model does, and it may pass your data to another company. A standard questionnaire may not ask about test results on your cases, model changes or training use.
 
 ### How do we compare AI proposals that price things differently?
 

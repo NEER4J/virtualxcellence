@@ -22,7 +22,7 @@ sources:
   - US Department of Energy, Operations and Maintenance Best Practices Guide, Release 3.0 | https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf
 ---
 
-Yes, but usually for two or three machines and not the whole plant. Predictive maintenance pays when a machine holds up your output, fails in ways a sensor can notice, and loses enough money per hour to cover the yearly cost. A single division tells you which machines qualify, and many in a small plant won't.
+It can be, but decide machine by machine and not for the whole plant. Predictive maintenance pays when a machine holds up your output, fails in ways a sensor can notice, and loses enough money per hour to cover the yearly cost. A single division tells you which machines qualify, and some won't.
 
 ## The formula: hours you must save to break even
 
@@ -32,10 +32,11 @@ Yes, but usually for two or three machines and not the whole plant. Predictive m
 
 An example: sensors, software and someone's time cost $30,000 a year. The line loses $2,500 of contribution for each hour it's down. $30,000 / $2,500 = **12 hours**. If you can't point to 12 preventable hours a year, the answer is no.
 
-Two details decide whether the number is honest.
+Three details decide whether the number is honest.
 
 - **Is the machine a bottleneck?** If you can catch up on Saturday, an hour of downtime costs you the overtime and not the contribution.
 - **Is the yearly cost complete?** Include licences, sensors spread over their working life, installation, connection work, and the hours someone spends reading alerts.
+- **Will repairs get cheaper too?** A planned repair can avoid rush parts, call-out fees and scrap. If past invoices prove that saving, take it off the yearly cost.
 
 ## Not every hour of downtime can be saved
 
@@ -67,9 +68,9 @@ The pump passes, but look at the margin. If you catch 30% of the failures and no
 
 ## What the research supports, including the awkward part
 
-The most useful neutral source is the US National Institute of Standards and Technology (NIST), which surveyed American manufacturers. Among plants that already relied mostly on preventive or predictive maintenance, the half using predictive the most had [15% less downtime and an 87% lower defect rate](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-34.pdf). Vendors tend to quote that part.
+A useful neutral source is the US National Institute of Standards and Technology (NIST), which surveyed American manufacturers. Among plants that already relied mostly on preventive or predictive maintenance, the half using predictive the most had [15% less downtime and an 87% lower defect rate](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-34.pdf).
 
-The same report has a figure you'll see less often. Direct maintenance costs, relative to sales shipped, were [212.3% higher in that same half](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-34.pdf). The authors say this may be the cost of investing in predictive maintenance. In plain terms, these plants stopped less and spent roughly three times as much on maintenance for each dollar shipped.
+The same report has a less welcome figure. Direct maintenance costs, relative to sales shipped, were [212.3% higher in that same half](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-34.pdf). The authors say this may be the cost of investing in predictive maintenance. In plain terms, these plants stopped less and spent roughly three times as much on maintenance for each dollar shipped.
 
 Read both figures with care. They come from a survey and show what goes together, not what causes what. Better-run plants may buy more sensors and also have fewer defects.
 
@@ -77,7 +78,7 @@ As for promised savings, NIST's review of earlier studies found reported cuts in
 
 ## Predictive or preventive?
 
-Preventive maintenance follows a calendar or an hour meter. Predictive maintenance follows the machine's condition. The step up is smaller than many brochures suggest: the US Department of Energy's guide puts it at [8% to 12% saved compared with a preventive program alone](https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf). That guide is more than ten years old, so treat it as an order of magnitude.
+Preventive maintenance follows a calendar or an hour meter. Predictive maintenance follows the machine's condition. The step up is modest: the US Department of Energy's guide puts it at [8% to 12% saved compared with a preventive program alone](https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf). That guide is more than ten years old, so treat it as an order of magnitude.
 
 | Your situation | Do this first |
 | --- | --- |
@@ -88,7 +89,7 @@ Preventive maintenance follows a calendar or an hour meter. Predictive maintenan
 
 ## Fix your work orders first
 
-You can't calculate savable hours from records that say "fixed, running". NIST advises manufacturers with limited resources to collect [the smallest amount of data that answers their maintenance questions](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=927513). For this decision, that means eight fields on every stop:
+You can't calculate savable hours from records that say "fixed, running". NIST advises manufacturers with limited resources to collect [the smallest amount of data that answers their maintenance questions](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=927513). For this decision, we suggest eight fields on every stop:
 
 - Machine, from a fixed list
 - Time stopped and time running again
@@ -103,7 +104,7 @@ Three months of this gives you real figures for the table above. It may also sho
 
 ## Run a pilot that can fail
 
-Choose the machine with the largest gap between savable hours and break-even hours. Then plan for an awkward fact: failures are rare. If a machine breaks down three times a year at random, there's about a 47% chance it won't break down at all in a 90-day pilot. A quiet quarter proves nothing.
+Choose the machine with the largest gap between savable hours and break-even hours. Then plan for an awkward fact: failures are rare. If a machine breaks down three times a year at random, there's about a 48% chance it won't break down at all in a 90-day pilot. A quiet quarter proves nothing.
 
 Judge the pilot on things you can count:
 
@@ -124,7 +125,7 @@ Rank them by contribution lost per hour, then by unplanned hours with a detectab
 
 ### What data do we need to start?
 
-A year of stop records with causes, the contribution lost per hour, and one measurable sign of wear such as vibration, temperature or motor current. You don't need a history of sensor data for the first stage, because simple alarm limits and trends come before any trained model.
+At least three months of stop records with causes (a year is better, because failures are rare), the contribution lost per hour, and one measurable sign of wear such as vibration, temperature or motor current. You don't need a history of sensor data for the first stage, because simple alarm limits and trends come before any trained model.
 
 ### How long before it pays back?
 

@@ -51,7 +51,7 @@ If you're on ECC, keep the mapping in a layer between the two systems instead of
 | General integration platform | Subscription, often by volume, plus build | Needs someone trained on the platform | Your team or a partner |
 | Custom service | Build, hosting and upkeep | Every change needs a developer | Whoever holds the code |
 
-Public prices are scarce. As of December 2026, one Business One connector advertises [US$99 a month, billed annually](https://www.appseconnect.com/sap-business-one-zoho-crm-integration). Another is [free to download but needs a paid subscription](https://marketplace.zoho.com/app/crm/commercientsapb1-for-zoho-crm) behind it, quoted by sales. Treat a low headline price as the price of the standard fields, and get setup, extra records and support in writing.
+Public prices are scarce. As of December 2026, one Business One connector advertises [US$99 a month, billed annually](https://www.appseconnect.com/sap-business-one-zoho-crm-integration). Another is [free to download but needs a paid subscription](https://marketplace.zoho.com/app/crm/commercientsapb1-for-zoho-crm) behind it, quoted by sales. Both are the vendors' own listings and can change. Assume a low headline price covers standard fields only, and get setup, extra records and support in writing.
 
 Zoho Flow lists [Business One triggers and actions](https://www.zohoflow.com/apps/sap-business-one/integrations/), including new sales orders and business partners. That's enough for "create the customer in SAP when a deal is won". It's a poor fit for syncing a price list.
 
@@ -104,7 +104,7 @@ Customer records need finer detail than this. Our guide to [which system should 
 
 ## When not to connect them
 
-If finance enters fewer than about ten orders a day from Zoho and prices rarely change, a daily export and import may be enough for now. An integration also won't repair a customer list full of duplicates. It will copy them faster.
+As a rule of thumb, if finance enters fewer than ten orders a day from Zoho and prices rarely change, a daily export and import may be enough for now. An integration also won't repair a customer list full of duplicates. It will copy them faster.
 
 If you'd like a second opinion on the route, our [integration team](/services/integration-and-professional-services) can map your fields and price the options.
 
@@ -120,4 +120,4 @@ Only where an old value would lead to a wrong promise, such as stock or a credit
 
 ### Does Zoho make its own SAP connector?
 
-Zoho Flow lists SAP Business One and S/4HANA among its apps, so simple steps can be built without code. For large volumes, two-way updates or custom SAP fields, compare it with a specialist connector or a custom service before you commit.
+Partly. Zoho Flow, Zoho's own automation tool, [lists SAP Business One](https://www.zohoflow.com/apps/sap-business-one/integrations/) among its apps, so simple steps can be built without code. On any other SAP product, look for its exact name in Flow's app list first. For large volumes, two-way updates or custom SAP fields, compare Flow with a specialist connector or a custom service.

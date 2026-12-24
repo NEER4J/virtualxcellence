@@ -30,7 +30,7 @@ All the vendors, scores and prices here are invented. The formulas are ordinary 
 
 ## Gates come first, and they earn no points
 
-A gate is something you can't live without. A bid passes or it's out. Canada's federal Supply Manual, now archived, puts it the same way: mandatory criteria are [simple pass or fail](https://canadabuys.canada.ca/en/how-procurement-works/policies-and-guidelines/supply-manual/chapter-5), and only bids that meet all of them get scored.
+A gate is something you can't live without. A bid passes or it's out. An archived chapter of Canada's federal Supply Manual puts it the same way: mandatory criteria are [simple pass or fail](https://canadabuys.canada.ca/en/how-procurement-works/policies-and-guidelines/supply-manual/chapter-5), and only bids that meet all of them get scored.
 
 | Gate | Vendor A | Vendor B | Vendor C |
 | --- | --- | --- | --- |
@@ -97,9 +97,9 @@ Suppose a fourth vendor, D, bids CAD 150,000 with a weak quality score of 45. No
 | Total before D bids | 77.7 | 79.1 | **79.6** | |
 | Total after D bids | **70.4** | 70.2 | 68.2 | 67.0 |
 
-Vendor C falls from first to third because of a bid that came last. This is why UK guidance says to treat this kind of relative scoring [with caution](https://assets.publishing.service.gov.uk/media/60a387e48fa8f56a3e32fa9a/Bid_evaluation_guidance_note_May_2021.pdf), a warning repeated in its [newer guidance under the Procurement Act 2023](https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/assessing-competitive-tenders-html).
+Vendor C falls from first to third because of a bid that came last. This is why UK guidance says to treat this kind of relative scoring [with caution](https://assets.publishing.service.gov.uk/media/60a387e48fa8f56a3e32fa9a/Bid_evaluation_guidance_note_May_2021.pdf). Its [newer guidance under the Procurement Act 2023](https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/assessing-competitive-tenders-html) tells buyers to watch for the same harm to value for money.
 
-The older UK note offers a method that avoids it: set a minimum quality score, then divide price by quality. With a minimum of 70, Vendor C drops out at 66. A costs CAD 3,793 per quality point and B costs 3,375, so B wins, whoever else bids.
+The older UK note describes a method that avoids it: divide each price by its quality score, and the lowest result wins. A costs CAD 3,793 per quality point and B costs 3,375, and no later bid can change those two numbers. Pair it with a minimum quality score. Vendor C would win at 3,182 with no minimum, but drops out if you ask for at least 70. Set that minimum before you see the bids, because here it decides the result.
 
 ## The rule: if a small change flips it, buy more evidence
 

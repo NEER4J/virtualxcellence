@@ -7,7 +7,7 @@ query: ZATCA Phase 2 ERP integration
 page: /services/integration-and-professional-services
 image: riyadh-night
 takeaways:
-  - Wave 25 must be integrated with Fatoora by 1 February 2027 (as of December 2026).
+  - Businesses in Wave 25 must be connected to Fatoora by 1 February 2027 (as of December 2026).
   - Business invoices wait for clearance before the buyer gets them. Consumer invoices are reported within 24 hours.
   - Start with customer addresses and VAT numbers. That cleaning takes people, not software, and it can't be rushed at the end.
   - Test rejections and credit notes, not only invoices that pass.
@@ -28,7 +28,7 @@ sources:
 advice: legal
 ---
 
-ZATCA Phase 2 requires your ERP to send tax invoices, credit notes and debit notes to the authority's Fatoora platform as structured XML. Business invoices must be cleared before the buyer receives them, and consumer invoices reported within 24 hours. The work falls into seven stages. Customer data and rejected invoices are the two that most need finance as well as IT.
+ZATCA Phase 2 requires a business in scope to connect its invoicing system to the authority's Fatoora platform and send tax invoices, credit notes and debit notes as structured XML. Business invoices must be cleared before the buyer receives them, and consumer invoices reported within 24 hours. The work falls into seven stages. Customer data and rejected invoices need finance as much as IT.
 
 ## The date that applies now
 
@@ -38,7 +38,7 @@ ZATCA Phase 2 requires your ERP to send tax invoices, credit notes and debit not
 | Who is in it | Taxpayers whose [VAT-subject revenue passed SAR 187,500](https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx) in 2022, 2023, 2024 or 2025 |
 | Integrate by | 1 February 2027 |
 | How you're told | ZATCA notifies each taxpayer, at least six months ahead |
-| Wave 26 | No announcement found |
+| Wave 26 | We found no announcement. Check ZATCA's news page before you rely on this |
 
 This is the [first wave to count 2025 revenue](https://globaltaxnews.ey.com/news/2026-1705-saudi-arabia-announces-25th-wave-of-phase-2-e-invoicing-integration), so a business that was below the line before can now be in scope. The rules cover [resident taxable persons and anyone issuing invoices for them](https://zatca.gov.sa/en/E-Invoicing/Introduction/LawsAndRegulations/Documents/E-invoicing-Regulations.pdf), not non-residents. A foreign group should ask its tax adviser which of its Saudi registrations count as resident.
 
@@ -80,17 +80,17 @@ Record who holds the portal login, where the private keys are stored and when ea
 
 | Fatoora's answer | What your system should do |
 | --- | --- |
-| Accepted | Store the returned XML and release the invoice |
+| Accepted | Standard: store the returned XML and release the invoice. Simplified: store the confirmation |
 | [Accepted with warnings (202)](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/DEVELOPER-PORTAL-MANUAL.pdf) | Don't resend. Fix the cause for the next one |
 | Rejected (400) | Correct it and submit it as a new document |
 | [Clearance is switched off (303)](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf) | Send the same document through reporting |
 | Server error or too busy (500, 429) | Send the same document again, with a pause between tries |
 
-Fatoora [won't refuse a document because it was sent before](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf). Preventing duplicates is your system's job.
+Preventing duplicates is your system's job. Version 2 of ZATCA's technical guideline says Fatoora [won't refuse a document because it was sent before](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf). A guideline can lag behind the live service, so send the same invoice twice in simulation and see what comes back.
 
 ### 5. Rejections, corrections and credit notes
 
-A rejected standard invoice doesn't count as a valid tax invoice, so there's nothing to credit. Fix it and send it with [its own new counter value and hash](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf), and leave the rejected record untouched. The guideline says to update the date on a standard invoice and keep the original transaction date on a simplified one. Ask your tax adviser what to do when that crosses a VAT period, and whether the visible invoice number can be used again. We didn't find that last point settled in ZATCA's guidance.
+A rejected standard invoice doesn't count as a valid tax invoice, so there's nothing to credit. Fix it and send it with [its own new counter value and hash](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf), and leave the rejected record untouched. Two points aren't clear enough in ZATCA's guidance to build on without advice. One is the date. As we read it, a corrected standard invoice takes a new date and a simplified one keeps the original transaction date. The other is whether the visible invoice number can be used again. Get your tax adviser's answer to both in writing, including what happens when a correction crosses a VAT period.
 
 An invoice that was accepted [can't be changed or cancelled](https://zatca.gov.sa/en/E-Invoicing/Introduction/FAQ/Pages/FAQ_032.aspx). Correct it with a credit or debit note that names the original invoice and gives a reason. Make both fields compulsory in the ERP.
 
@@ -131,7 +131,7 @@ Starting now leaves five full working weeks. That's workable for one entity on a
 | 24 January | Production certificates in place. Archive and daily count checked |
 | 31 January | Live by Monday 1 February, with finance and IT on call |
 
-If the 10 January row slips by more than a few days, switch to a fallback: issue invoices from a ready-made e-invoicing product and post them to the ERP afterwards. You'll re-key for a while. For a company that issues only a few dozen invoices a month, that may be the right permanent answer, since a custom connection would cost more than it saves.
+If the 10 January row slips by more than a few days, switch to a fallback: issue invoices from a ready-made e-invoicing product and post them to the ERP afterwards. You'll re-key for a while. For a company that issues only a few dozen invoices a month, that may be the right permanent answer, because a custom connection could cost more than it saves.
 
 Our [integration service](/services/integration-and-professional-services) can build and monitor the ERP side. If your ERP can't exchange data at all, see [how to connect a system that has no API](/insights/integrate-legacy-system-without-api).
 
@@ -139,7 +139,7 @@ Our [integration service](/services/integration-and-professional-services) can b
 
 ### What happens if we miss the date?
 
-ZATCA's 2021 schedule starts fines for not issuing e-invoices [at SAR 5,000](https://zatca.gov.sa/en/MediaCenter/News/Pages/News_465.aspx). We found no published amount for late integration itself. Don't count on relief: the fines initiative [ends on 31 December 2026 and leaves out VAT Law Article 45 penalties](https://www.spa.gov.sa/en/N2624426), the article ZATCA [cites for e-invoicing violations](https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Exemption_of_Fines_Initiative_Simplified_EN.pdf).
+You risk a fine, but we found no published amount for late integration itself. ZATCA's 2021 announcement started fines for not issuing e-invoices [at SAR 5,000](https://zatca.gov.sa/en/MediaCenter/News/Pages/News_465.aspx). Ask your tax adviser for the schedule in force now. Don't count on relief: the current fines initiative is [due to end on 31 December 2026](https://www.spa.gov.sa/en/N2624426), and published summaries disagree on whether it covers e-invoicing.
 
 ### Do we have to stop invoicing if Fatoora is down?
 

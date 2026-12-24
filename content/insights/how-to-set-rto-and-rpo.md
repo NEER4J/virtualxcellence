@@ -23,6 +23,7 @@ sources:
   - Microsoft, Azure region pairs and nonpaired regions | https://learn.microsoft.com/en-us/azure/reliability/regions-paired
   - Microsoft, List of Azure regions | https://learn.microsoft.com/en-us/azure/reliability/regions-list
   - AWS, The Canada West (Calgary) Region is now available | https://aws.amazon.com/blogs/aws/the-aws-canada-west-calgary-region-is-now-available/
+  - AWS, Regions | https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
 ---
 
 Set each system's recovery time objective (RTO) by asking its business owner how long an outage they could survive, then subtracting the time needed to clear the backlog. Set its recovery point objective (RPO) by asking how much recent work staff could retype. Turn both into money, and buy the cheapest recovery option that meets the hard limits and saves more than it costs.
@@ -53,13 +54,13 @@ Use lost margin, not lost revenue, and count only sales that won't come back lat
 
 **Cost per hour = (idle staff x hourly cost x share of work stopped) + (sales per hour x margin x share lost for good) + penalties and overtime**
 
-Here is an invented example for an ordering system in working hours:
+Here is an invented example for an ordering system that takes orders around the clock:
 
 - 50 staff x C$45 x 70 percent stopped = C$1,575
 - C$10,000 sales x 30 percent margin x 60 percent lost = C$1,800
 - Penalties and overtime = C$625
 
-That comes to **C$4,000 an hour**. Do the sum again for a night and for your busiest week. If the figures differ widely, note when the RTO applies.
+That comes to **C$4,000 an hour**. If your business closes at night, count working hours only. Do the sum again for your busiest week, and if the figures differ widely, note when the RTO applies.
 
 ## Fill in the worksheet
 
@@ -79,9 +80,9 @@ The technical team doesn't get the whole RTO either. Take off the time to notice
 
 ## Group the systems into a few tiers
 
-Separate targets for 80 systems can't be run or tested. Sort them into four tiers, such as critical, high, medium and low, and give each tier one target.
+Separate targets for 80 systems are hard to run and harder to test. Sort them into a few tiers, such as critical, high, medium and low, and give each tier one target.
 
-There's no official table to copy. AWS publishes one set of [typical values](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-of-on-premises-applications-to-aws/business-impact-analysis-and-risk-assessment.html), which is useful as a sanity check.
+There's no official table to copy. One AWS paper gives a set of [typical values](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-of-on-premises-applications-to-aws/business-impact-analysis-and-risk-assessment.html). It is several years old, so use it as a sanity check and not as a standard.
 
 | Tier in the AWS paper | RTO | RPO |
 | --- | --- | --- |
@@ -122,8 +123,8 @@ One warning: averages hide disasters. If 24 hours down would finish the company,
 
 If your data should stay in Canada, Azure and AWS each offer two regions here, with a difference that matters.
 
-- **Azure** pairs Canada Central with Canada East. Pairing [doesn't give you automatic failover](https://learn.microsoft.com/en-us/azure/reliability/regions-paired), and Microsoft says not to depend on it as your main recovery plan. Canada Central has three separate zones and [Canada East has none](https://learn.microsoft.com/en-us/azure/reliability/regions-list).
-- **AWS** has a Montreal-area region and one in [Calgary](https://aws.amazon.com/blogs/aws/the-aws-canada-west-calgary-region-is-now-available/), each with three zones. Calgary must be switched on in your account, so do it before you need it.
+- **Azure** pairs Canada Central with Canada East. Pairing [doesn't give you automatic failover](https://learn.microsoft.com/en-us/azure/reliability/regions-paired), and Microsoft says not to make a failover run by Microsoft your main recovery plan. Canada Central has three separate zones and [Canada East has none](https://learn.microsoft.com/en-us/azure/reliability/regions-list).
+- **AWS** has a Montreal-area region and one in [Calgary](https://aws.amazon.com/blogs/aws/the-aws-canada-west-calgary-region-is-now-available/), each with three zones. Calgary [must be switched on in your account](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html), so do it before you need it.
 
 Check that every service you use exists in the second region. The questions in [Canadian data residency for AI models](/insights/canadian-data-residency-ai-models) apply to backups as well.
 
@@ -139,7 +140,7 @@ Backup, recovery and testing are part of our [cloud infrastructure service](/ser
 
 ### Can RTO and RPO both be zero?
 
-Not in practice. AWS describes zero downtime and zero data loss as often unachievable and always expensive. Even two live sites can copy a mistake or a corrupted record to each other within seconds. You still need backups from earlier points in time, and restoring those takes a while.
+Rarely. AWS describes zero downtime and zero data loss as [often unachievable and always expensive](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html). Even two live sites can copy a mistake or a corrupted record to each other within seconds. You still need backups from earlier points in time, and restoring those takes a while.
 
 ### How often should the targets be reviewed?
 

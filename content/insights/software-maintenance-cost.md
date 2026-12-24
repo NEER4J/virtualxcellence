@@ -7,7 +7,7 @@ query: software maintenance cost per year
 page: /services/development
 image: lead-poster
 takeaways:
-  - Use 15 to 20 percent of the build cost as a first guess only. In one firm's five projects the true figure ran from 6 to 40 percent.
+  - Use 15 to 20 percent of the build cost as a first guess only. In one agency's five client projects the figure ran from 6 to 40 percent.
   - Budget eight lines instead, from hosting and patches to incidents, forced upgrades and small changes.
   - Split the total into keeping the system running and improving it, so a cut to one doesn't quietly hit the other.
   - Set money aside every year for end-of-support dates. They are published years ahead, so they should never be a surprise.
@@ -30,7 +30,7 @@ For a first guess, set aside 15 to 20 percent of what the software cost to build
 
 ## The 15 to 20 percent rule is a habit, not a finding
 
-The rule is repeated widely, but we couldn't find a primary study behind it. The nearest thing to evidence is thin. One agency published [figures for five of its own projects](https://www.blueacornici.com/blog/how-many-hours-will-you-spend-maintaining-your-site): yearly maintenance came to 6, 12, roughly 15 to 20, 23 and 40 percent of the original build. The average was 19.6 percent, and the same post calls the average "a terrible way to estimate cost". The projects launched in 2014 and 2015, and five is a small sample.
+The rule is repeated widely, but we couldn't find a primary study behind it. The nearest thing to evidence is thin. One agency published [figures for five of its client projects](https://www.blueacornici.com/blog/how-many-hours-will-you-spend-maintaining-your-site): yearly maintenance came to 6, 12, roughly 15 to 20, 23 and 40 percent of the original build. The average was 19.6 percent, and the same post calls the average "a terrible way to estimate cost". The projects launched in 2014 and 2015, and five is a small sample.
 
 There is also a flaw in the arithmetic. Suppose a system needs C$54,000 of care a year. If you built it for C$240,000, that is 23 percent. If a cheaper team built the same thing for C$90,000, it is 60 percent. If it cost C$900,000, it is 6 percent. The work is identical in all three cases.
 
@@ -38,7 +38,7 @@ There is also a flaw in the arithmetic. Suppose a system needs C$54,000 of care 
 
 Finance teams often picture repairs. Repairs are only one part. A 1978 survey of maintenance managers put fault correction at 17 percent of effort and improvements at 60 percent. When researchers later [measured three products instead of asking managers](https://researchers.mq.edu.au/en/publications/determining-the-distribution-of-maintenance-categories-survey-ver/), fault correction was more than double the survey figure in every one.
 
-The lesson isn't which number is right. It is that opinion about where maintenance time goes tends to be wrong, so ask for the ticket log.
+The lesson isn't which number is right. It is that people's impressions of where maintenance time goes can be well off, so ask for the ticket log.
 
 A US government [guide to budgeting for custom software](https://guides.18f.gov/derisking/state-field-guide/budgeting-tech/) puts it another way: unlike a bridge, custom software is never "done", so plan to keep changing it. That makes it a yearly operating cost and not a one-time purchase with a small tail.
 
@@ -65,7 +65,7 @@ Two lines need evidence. Take the incident count from last year's tickets. Take 
 
 ## Treat end-of-support dates as a known bill
 
-Every system stands on parts that other people maintain: an operating system, a database, a programming framework. Each has a published date after which security fixes stop. In the space of six months, four common ones expire.
+Every system stands on parts that other people maintain: an operating system, a database, a programming framework. Each has a published date after which security fixes stop. The four entries below fall within six months of each other, and as of December 2026 the first two have already passed.
 
 | Component | Security fixes end |
 | --- | --- |
@@ -84,7 +84,7 @@ Skip the shortcut and use the eight lines if any of these is true.
 - **It connects to three or more other systems.** Each one can change without asking you. Integration upkeep grows with the number of connections, not with the build price.
 - **It holds regulated or sensitive data.** Access reviews, penetration tests and audit evidence are extra work that a build quote rarely mentions.
 - **The build was unusually cheap or dear.** Offshore rates, a fixed-price discount or an expensive rush will all distort the base.
-- **It's more than about seven years old.** The build price is out of date, and few people may still know the code. At that point, compare the yearly bill with the cost of change in [rewrite or modernize](/insights/rewrite-vs-modernize-legacy-application).
+- **The system is old.** After seven years or so, the build price is out of date and few people may still know the code. At that point, compare the yearly bill with the cost of change in [rewrite or modernize](/insights/rewrite-vs-modernize-legacy-application).
 
 ## Test a support quote with six questions
 

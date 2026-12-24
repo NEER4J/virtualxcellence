@@ -28,7 +28,7 @@ sources:
   - Makridakis and others, M5 accuracy competition results | https://www.sciencedirect.com/science/article/pii/S0169207021001874
 ---
 
-Two full years of clean monthly or weekly sales is enough to start for most products, and three is better. One year works only for steady items forecast a few months ahead, because a single year can't show which peaks repeat. New and slow-selling items need a different approach, however long your records go back.
+As a working rule, two full years of clean monthly or weekly sales is enough to start for most products, and three is better. One year works only for steady items forecast a few months ahead, because a single year can't show which peaks repeat. New and slow-selling items need a different approach, however long your records go back.
 
 ## What to use for each kind of product
 
@@ -55,7 +55,7 @@ Vendors publish minimums, but often as formulas. Here they are for monthly sales
 | [Microsoft Azure](https://learn.microsoft.com/en-ie/azure/machine-learning/how-to-auto-train-forecast?view=azureml-api-1) | 2 x forecast length + number of test rounds + longest look-back | 21 months, with 3 rounds and a 12-month look-back |
 | [Amazon](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-timeseries-forecasting.html) | 3 to 5 past points for each future point | 9 to 15 months |
 
-Amazon's figure is a floor for the software to run. Nine months can't teach any method what December looks like, and the same page tells you to supply enough data to capture seasonal patterns. The Azure formula comes from an older version of its documentation, so confirm it for the version you use.
+Treat Amazon's figure as a bare minimum. Nine months of sales may not include a single December, and the same page tells you to supply enough data to capture seasonal patterns. The Azure formula comes from an older version of its documentation, so confirm it for the version you use.
 
 There's a mathematical floor too. A standard seasonal model needs [at least 17 monthly figures](https://robjhyndman.com/papers/shortseasonal.pdf) before it can be calculated at all. The authors add that this holds only when sales barely fluctuate, and that many practical problems need far more.
 
@@ -76,9 +76,9 @@ Stock-outs do the most harm. Here is an example item that was out of stock for t
 
 40, 42, **0, 0**, 38, 44, 41, 39, **0**, 43, 40, 45
 
-Count the zeros as demand and the average is 31 a month. Leave them out and it's 41.3. The first number is 25% too low, so you order too little, run out again and record another zero. Amazon's documentation describes this trap: a zero for an item that wasn't available [doesn't mean customers weren't interested](https://docs.aws.amazon.com/forecast/latest/dg/howitworks-missing-values.html), and filling the gap with zeros pushes forecasts too low.
+Count the zeros as demand and the average is 31 a month. Leave them out and it's 41.3. The first number is 25% too low, so you order too little, run out again and record another zero. Amazon's documentation describes this trap: a zero for an item that wasn't available [doesn't mean customers weren't interested](https://docs.aws.amazon.com/forecast/latest/dg/howitworks-missing-values.html), and filling the gap with zeros can push forecasts too low.
 
-If your ERP doesn't keep past stock levels, start saving a daily snapshot now. It costs almost nothing and can't be rebuilt later.
+If your ERP doesn't keep past stock levels, start saving a daily snapshot now. It's cheap to store and very hard to rebuild later.
 
 ## Use WAPE, not MAPE
 
@@ -93,7 +93,7 @@ MAPE averages the percentage error of every item. WAPE adds up all the errors, t
 
 MAPE is the average of the last column: 58%. WAPE is 58 units of error divided by 527 sold: 11%. The first says the forecast failed and the second says it's useful, and both describe the same month. In a month with no sales, the percentage error [can't be calculated at all](https://arxiv.org/pdf/2203.10716).
 
-WAPE has a weakness of its own. On items that rarely sell, it can reward a forecast of zero. Judge those by stock results instead.
+WAPE has a weakness of its own. On items that rarely sell, [it can favour a forecast of zero](https://arxiv.org/pdf/2203.10716). Judge those by stock results instead.
 
 ## When a simple average is the honest choice
 
@@ -120,7 +120,7 @@ For items that sell a few times a month, more history won't fix the problem. Use
 
 ### Is one year of sales data enough?
 
-For steady items and a forecast of one to three months, usually yes. For seasonal items, no. Oracle's guidance says that with less than a year it's difficult or impossible to judge seasons and holidays, and with exactly one year you still can't tell a yearly peak from a one-time event. Use a simple average and keep collecting.
+For steady items and a forecast of one to three months, usually yes. For seasonal items, no. One year shows each month only once, so you can't tell a yearly peak from a one-time event. With less than a year, [Oracle says](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faurp/demand-plan-options-for-demand-or-replenishment-plans.html) seasons and holidays are difficult or impossible to judge. Use a simple average and keep collecting.
 
 ### Is machine learning better than a spreadsheet forecast?
 

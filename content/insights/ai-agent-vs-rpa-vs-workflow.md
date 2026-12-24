@@ -27,7 +27,7 @@ sources:
   - Gartner, press release of 25 June 2025 | https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
 ---
 
-Use a workflow when you can draw every step and your systems can talk to each other. Use RPA when a system can only be reached through its screens. Use an AI agent when the steps themselves change from case to case. Most real processes need a mix, so score each process, not the whole department, and start with the simplest type that passes.
+Use a workflow when you can draw every step and your systems can talk to each other. Use RPA when a system can only be reached through its screens. Use an AI agent when the steps themselves change from case to case. Score each process, not the whole department, start with the simplest type that passes, and expect to combine them.
 
 ## What each one does
 
@@ -37,7 +37,7 @@ Use a workflow when you can draw every step and your systems can talk to each ot
 
 There is a useful middle option: a workflow with one AI step, such as reading a PDF or sorting an email. The path stays fixed and only that step uses judgment. OpenAI's guide makes the same distinction: a [simple chatbot, a single model call or a classifier isn't an agent](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), because it doesn't control the workflow.
 
-The companies that sell agent technology advise restraint. Anthropic recommends [the simplest solution possible, adding complexity only when needed](https://www.anthropic.com/research/building-effective-agents). Microsoft's agent documentation says that if you can [write a function to handle the task, do that instead](https://learn.microsoft.com/en-us/agent-framework/overview/).
+Companies that sell agent technology advise restraint. Anthropic recommends [the simplest solution possible, adding complexity only when needed](https://www.anthropic.com/research/building-effective-agents). Microsoft's agent documentation says that if you can [write a function to handle the task, do that instead](https://learn.microsoft.com/en-us/agent-framework/overview/).
 
 ## Score the process on five questions
 
@@ -54,8 +54,8 @@ Give the process 0, 1 or 2 points on each line. The points are our suggestion, n
 Now read the result in three parts.
 
 1. **Add A and B. This is your need for AI.** At 0, you don't need any. At 1 or 2, keep a fixed workflow and add one AI step for the reading or the judgment. At 3 or 4, or whenever A alone scores 2, an agent is worth testing.
-2. **Add C and D. This is your risk.** At 0 or 1, an agent can act by itself within set limits. At 2 or more, it prepares the action and a person approves it, at least until you have months of results.
-3. **Use E to choose the hands.** Where there's an API, use it. Where there isn't, RPA does that one step. An agent doesn't solve this problem, because an agent also needs a way into the system.
+2. **Add C and D. This is your risk.** At 0 or 1, an agent can act by itself within set limits. At 2 or more, it prepares the action and a person approves it, at least until you have months of results. The exception is a score of 0 on C and 2 on D: mistakes are cheap and approving every case is not, so check a sample.
+3. **Use E to choose the hands.** Where there's an API, use it. Where there isn't, RPA does that one step. An agent doesn't remove this question, because it also needs a way in: an API, a bot or permission to work the screen itself.
 
 ## Five processes sorted
 
@@ -66,14 +66,14 @@ These are example scores for a mid-sized company. Yours will differ.
 | Web orders into the ERP | 0 | 0 | 1 | 1 | 0 | Workflow, no AI |
 | Statements from supplier portals with no API | 0 | 0 | 1 | 0 | 2 | RPA |
 | Supplier invoices arriving as PDFs | 1 | 1 | 1 | 1 | 0 | Workflow with an AI reading step, exceptions to a person |
-| Finding the cause of internal access problems | 2 | 2 | 0 | 0 | 0 | Agent that can look things up and suggest a fix |
+| Finding the cause of internal access problems | 2 | 2 | 0 | 0 | 0 | Agent that looks things up by itself and reports the cause |
 | Refund disputes outside policy | 2 | 2 | 2 | 1 | 1 | Agent gathers the facts and drafts, a person decides |
 
-The invoice line is where many teams overbuy. The steps are fixed: read, match, approve, post. Only the reading varies. Our article on [when a person should check what the AI read](/insights/human-review-document-processing) covers that hand-off.
+The invoice line is the easiest one to overbuy. The steps are fixed: read, match, approve, post. Only the reading varies. Our article on [when a person should check what the AI read](/insights/human-review-document-processing) covers that hand-off.
 
 ## What the licences cost
 
-Prices below are Microsoft's US list prices as of December 2026, used because they are published. They exclude tax, building work and support.
+Prices below are in US dollars from Microsoft's US site as of December 2026, used because they are published. The Power Automate prices assume you pay yearly, and Microsoft notes that [the prices it shows may differ from the actual list price](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing). They exclude tax, building work and support.
 
 | Type | Published price | 2,000 cases a month | 20,000 cases a month |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Prices below are Microsoft's US list prices as of December 2026, used because th
 | RPA, unattended | [Process, $150 per bot a month, or $215 with a hosted machine](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing) | $150 | $300 or more |
 | Agent | [5 credits per agent action](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management) at [$0.01 per credit](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/ai/CopilotCreditsGuide.pdf) | $400 | $4,000 |
 
-The agent line assumes four actions per case: 4 x 5 credits x $0.01 = $0.20. Longer reasoning and document reading add to it. The RPA line assumes three minutes per case, so 20,000 cases need 1,000 hours of bot time. One bot runs one job at a time and a month has about 730 hours, which means two bots at best.
+The agent line assumes four actions per case, as in [Microsoft's own order-processing example](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management): 4 x 5 credits x $0.01 = $0.20. Longer reasoning and document reading add to it. The RPA line assumes three minutes per case, so 20,000 cases need 1,000 hours of bot time. One bot runs one job at a time and a month has about 730 hours, so you'd need at least two.
 
 Look at the shape as well as the size. A workflow's licence barely moves as you grow, RPA goes up in steps, and an agent's bill rises with every case. We work through the full bill in [what an AI agent costs to run each month](/insights/ai-agent-running-cost).
 
@@ -118,7 +118,7 @@ If the score points to an agent, agree the pass mark before building and [test i
 
 ### Is RPA still worth it?
 
-Yes, for stable, repetitive work in systems that can't be reached any other way. It's a poor choice where an API exists, because screens change more often than APIs do. Treat each bot as a bridge with an end date: review it when the system behind it is upgraded or replaced.
+Yes, for stable, repetitive work in systems that can't be reached any other way. It's a poor choice where an API exists, because a screen can change without warning and stop the bot. Treat each bot as a bridge with an end date: review it when the system behind it is upgraded or replaced.
 
 ### Can RPA and AI agents work together?
 
@@ -126,7 +126,7 @@ Yes. A common split is that the agent works out what should happen, a workflow a
 
 ### Should we replace our RPA bots with AI agents?
 
-Not as a program. Replace a bot only when its upkeep is higher than its saving, and then choose the replacement by scoring the process again. Many broken bots were doing fixed-rule work, and that work needs a workflow, not an agent.
+Not as a program. Replace a bot only when its upkeep is higher than its saving, and then choose the replacement by scoring the process again. If the broken bot was doing fixed-rule work, a workflow is the better replacement wherever the system has an API.
 
 ### How is an agent different from automation rules?
 

@@ -23,6 +23,7 @@ sources:
   - Office of the Privacy Commissioner of Canada, Assessing third-party service providers (2026) | https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/appropriate-handling-of-personal-information/gd_third-party_202609/
   - Competition Bureau Canada, Wage-fixing and no-poaching guidelines | https://competition-bureau.canada.ca/en/how-we-foster-competition/education-and-outreach/enforcement-guidelines-wage-fixing-and-no-poaching-agreements
   - OSFI, Third-Party Risk Management Guideline (B-10) | https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/third-party-risk-management-guideline
+advice: legal
 ---
 
 Prepare for about three weeks before you tell the provider, then plan roughly thirteen more for hiring, handover and one full month-end run by your own team. Give notice only once you hold the procedures, the access list and a data extract you've tested. And check first that insourcing is the right answer, since a bad provider and a bad arrangement need different cures.
@@ -38,7 +39,7 @@ Prepare for about three weeks before you tell the provider, then plan roughly th
 
 If nobody can describe the process, none of the four will work yet. You'd be moving a muddle from one desk to another. Write it down first, then decide.
 
-The UK government published a useful test for this in June 2026. It asks two separate questions: is the service [a good candidate for insourcing, and is the organization ready](https://www.gov.uk/government/publications/ppn-024-the-public-interest-test-and-insourcing-strategy/insourcing-and-the-public-interest-test-guidance-note-html) to do it. The second covers funding for the move, whether the team can be built in time, and whether exit fees or ownership of materials stand in the way. A yes to the first isn't a yes to the second.
+The UK government published a useful test for this in June 2026. It's written for public bodies, but it asks two questions any buyer can use: is the service [a good candidate for insourcing, and is the organization ready](https://www.gov.uk/government/publications/ppn-024-the-public-interest-test-and-insourcing-strategy/insourcing-and-the-public-interest-test-guidance-note-html) to do it. The second covers funding for the move, whether the team can be built in time, and whether exit fees or ownership of materials stand in the way. A yes to the first isn't a yes to the second.
 
 ## Work out the payback before you announce anything
 
@@ -54,7 +55,7 @@ People compare the provider's fee with four salaries and stop there. An invented
 | **In-house total** | **31,000** |
 | **Monthly saving** | **7,000** |
 
-Then add the one-time cost: about 79,000 to pay your new team for the eleven weeks they overlap with the provider in the plan below, 20,000 for the provider's handover help, and 30,000 for hiring, setup and data work. That's 129,000.
+Then add the one-time cost: about 79,000 to run the in-house team for the eleven weeks it overlaps with the provider in the plan below (31,000 × 12 ÷ 52 × 11), 20,000 for the provider's handover help, and 30,000 for hiring, setup and data work. That's 129,000.
 
 **Payback = one-time cost ÷ monthly saving = 129,000 ÷ 7,000 = about 18 months**
 
@@ -76,7 +77,7 @@ Two Canadian points on records. The privacy commissioner's 2026 guidance says to
 
 ## A 16-week plan, as an example
 
-These weeks are our illustration for a team of about four doing monthly work. They aren't a benchmark. A long notice period or a hard-to-hire role will stretch them.
+These weeks are an illustration for a team of about four doing monthly work, not a benchmark. A long notice period or a hard-to-hire role will stretch them.
 
 | Weeks | What happens | Who does the work |
 | --- | --- | --- |
@@ -88,9 +89,9 @@ These weeks are our illustration for a team of about four doing monthly work. Th
 | 15 | Go or no-go meeting | Your team, provider on call |
 | 16 | Cut over; close the provider's access; final data extract; written confirmation of deletion | Your team |
 
-Can it go faster? A UK guide written for councils taking back leisure centres says [12 weeks is possible](https://www.local.gov.uk/publications/guide-emergency-insourcing-leisure-services) with a dedicated project manager, but doesn't guarantee the service will be ready to run. Treat that as the emergency version.
+Can it go faster? A 2021 UK guide for councils taking back leisure centres in an emergency says [12 weeks is possible](https://www.local.gov.uk/publications/guide-emergency-insourcing-leisure-services) with a dedicated project manager and committed department heads, but warns that this doesn't guarantee the service will be ready to run. Treat that as the emergency version.
 
-The joint plan in week 4 should name [activities, milestones, who is responsible, shared risks and the assets being transferred](https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/the-digital-data-and-technology-playbook), which is the list UK government buyers use for technology contracts.
+The joint plan in week 4 should name [activities, milestones, who is responsible, shared risks and the assets being transferred](https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/the-digital-data-and-technology-playbook), which is what the UK government's technology playbook asks buyers to cover in an exit plan.
 
 ## The go or no-go gate
 
@@ -108,12 +109,12 @@ Miss one and you extend the provider by a month. That's why the extension must b
 
 You can still have an orderly exit, but you'll probably pay for it. Try these in order.
 
-1. **Look elsewhere in the contract.** Confidentiality, data protection and "return of materials" clauses often oblige the provider to hand things back, even when nothing is titled "exit".
-2. **Offer a short paid agreement.** Set out the scope, named people, a daily rate and an end date. Most providers prefer paid work and a decent reference to a dispute.
+1. **Look elsewhere in the contract.** Confidentiality, data protection and "return of materials" clauses may oblige the provider to hand things back, even when nothing is titled "exit".
+2. **Offer a short paid agreement.** Set out the scope, named people, a daily rate and an end date. Many providers would rather have paid work and a decent reference than a dispute.
 3. **Rebuild what you can.** Your own emails, payment files and system logs show much of what the provider does.
 4. **Extend month by month** rather than cutting over blind.
 
-Don't withhold payment to force cooperation without legal advice. It can put you in breach. For your next contract, law firms advise writing in [cooperation with the successor](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2021/10/transition-out-obligations-in-service-agreements) and the handover price from the start. Federally regulated financial institutions are expected to have [exit plans for their riskier suppliers](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/third-party-risk-management-guideline), covering both planned and sudden exits, though a low-risk arrangement may not need one. It's a sound habit for anyone.
+Don't withhold payment to force cooperation without legal advice. It can put you in breach. For your next contract, write in [cooperation with the successor](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2021/10/transition-out-obligations-in-service-agreements) and the handover price from the start, as the law firm Morgan Lewis advises. Federally regulated financial institutions are expected to have [exit plans for their riskier suppliers](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/third-party-risk-management-guideline), covering both planned and sudden exits, though a low-risk arrangement may not need one. It's a sound habit for anyone.
 
 If you conclude that part of the work should stay outside, our [business process outsourcing service](/services/business-process-outsourcing) runs back-office work to agreed service levels. For that contract, or a renegotiated one, decide [how much of the fee to put at risk](/insights/bpo-service-credits). If the process runs on software the provider built, use the [software handover checklist](/insights/software-handover-checklist) alongside this plan.
 
@@ -121,11 +122,11 @@ If you conclude that part of the work should stay outside, our [business process
 
 ### Can we hire the provider's staff?
 
-Often, if the provider agrees. Many contracts forbid it for a period, so ask for a written release, and be ready for a fee. In Canada, promises between employers not to hire each other's staff have been a criminal matter since June 2023, but the Competition Bureau treats [a one-way restriction differently](https://competition-bureau.canada.ca/en/how-we-foster-competition/education-and-outreach/enforcement-guidelines-wage-fixing-and-no-poaching-agreements) and accepts that service contracts can justify some limits. Get advice before making offers.
+Often, if the provider agrees. Many contracts forbid it for a period, so ask for a written release, and be ready for a fee. In Canada, promises between employers not to hire each other's staff have been a criminal matter since June 2023, but the Competition Bureau treats [a one-way restriction differently](https://competition-bureau.canada.ca/en/how-we-foster-competition/education-and-outreach/enforcement-guidelines-wage-fixing-and-no-poaching-agreements) and accepts that some service contracts can justify limits that aren't broader than necessary. Get legal advice before making offers.
 
 ### How long does insourcing take?
 
-For a small monthly process, four months from first preparation to cut-over is a reasonable plan. The things that stretch it are the notice period, which can run [from 30 days to 12 months or longer](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2023/02/contract-corner-key-terms-when-it-comes-time-to-terminate), hiring, and tasks that only happen at quarter or year end.
+For a small monthly process, four months from first preparation to cut-over is a reasonable plan. It stretches with the notice period, which can run [from 30 days to 12 months or longer](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2023/02/contract-corner-key-terms-when-it-comes-time-to-terminate), with hiring, and with tasks that only happen at quarter or year end.
 
 ### What is a termination assistance clause?
 

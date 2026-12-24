@@ -10,13 +10,14 @@ takeaways:
   - Issue a physical security key to anyone without a phone, and make sure every person has two ways to sign in or a spare held at the help desk.
   - Microsoft stops delivering its own text and voice codes for most users from February 1, 2027, so desk phones and shared mobiles stop being a workaround.
   - A badge with a QR code and PIN is quick on shared tablets, but it doesn't count as multi-factor authentication.
-  - Offer the phone app as a choice, never as the only route. In British Columbia, the cost of using a personal phone for work falls on the employer.
+  - Offer the phone app as a choice, never as the only route. British Columbia's guidance puts the cost of using a personal phone for work on the employer.
 related:
   - cyber-insurance-requirements-canada
   - software-adoption-plan
   - ransomware-tabletop-exercise
 sources:
   - Microsoft, Passkeys by default and retirement of SMS and voice authentication | https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement
+  - Microsoft, What happens when Microsoft-provided SMS and voice retire | https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-experience
   - Microsoft, Plan a phishing-resistant passwordless deployment | https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication
   - Microsoft, QR code authentication method | https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-qr-code
   - Canadian Centre for Cyber Security, Multi-factor authentication (ITSAP.30.030) | https://www.cyber.gc.ca/en/guidance/secure-your-accounts-and-devices-multi-factor-authentication-itsap30030
@@ -24,15 +25,15 @@ sources:
   - Province of British Columbia, Employment Standards Act section 21 | https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-3-section-21
 ---
 
-Give each person without a phone a small USB or tap-to-sign-in security key that you buy and own, and keep a spare within reach of every shift. Use the same keys on shared computers. Leave the phone app as an option for people who prefer it. Don't build the plan on text messages or calls to a desk phone, because that route is closing.
+Give each person without a phone a small USB or tap-to-sign-in security key that you buy and own, and keep a spare within reach of every shift. Use the same keys on shared computers. Leave the phone app as an option for people who prefer it. Don't build the plan on texts or calls to a desk phone: Microsoft starts closing that route in February 2027.
 
 ## Check first whether February 2027 affects you
 
-Many plants and clinics solved this problem by sending codes to a supervisor's mobile or ringing a desk phone. If you use Microsoft 365, that has an end date. [Microsoft will retire its own text and voice delivery](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) from February 1, 2027 for all users except Global Administrators and external users, who follow on July 1, 2027.
+Perhaps your workaround is a code sent to a supervisor's mobile, or a call to a desk phone. If you use Microsoft 365, that has an end date. [Microsoft will retire its own text and voice delivery](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) from February 1, 2027 for all users except Global Administrators and external users, who follow from July 1, 2027. Those are the days the rollout starts. Microsoft says it can't tell each organization its exact date, so be ready by the first one.
 
 Anyone whose only second step is a text or call will be [stopped at sign-in until they register a passkey](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-experience), the login method that lives on a phone, computer or security key. Someone at a shared terminal with no phone and no key may have nowhere to put one. Ask IT this week for a list of accounts with text or voice as the only method.
 
-You can keep texts by contracting a telephony provider yourself, but you'd be paying to keep the weakest option. The US cyber agency says text and voice codes should be [a last resort](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf).
+You can keep texts and calls by [paying a telephony provider](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) through Microsoft's store, but you'd be paying to keep the weakest option. The US cyber agency says text and voice codes should be [a last resort](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf).
 
 ## Pick the method by type of worker
 
@@ -46,7 +47,7 @@ You can keep texts by contracting a telephony provider yourself, but you'd be pa
 
 Two details decide most of this table. Windows' built-in sign-in is tied to one machine and [supports at most 10 people per device](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/faq); above that, Microsoft recommends security keys. Its newer [passkeys saved on a Windows PC](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentication-entra-passkeys-on-windows) can suit a few people who always use the same terminal, but they don't follow anyone to another machine. Microsoft also advises that people have [at least two methods registered](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication), so losing one doesn't lock them out.
 
-Keys also work at scale. The US Department of Agriculture had seasonal workers who weren't eligible for its smart cards and lab staff whose cards couldn't survive decontamination. Its move to this family of methods had [about 40,000 people registered](https://www.cisa.gov/resources-tools/resources/phishing-resistant-multi-factor-authentication-mfa-success-story-usdas-fast-identity-online-fido) when the case study was published in 2024.
+This approach also works at scale. The US Department of Agriculture had seasonal workers who weren't eligible for its smart cards and lab staff whose cards couldn't survive decontamination. It moved to security keys and Windows' built-in sign-in, and had [about 40,000 people registered](https://www.cisa.gov/resources-tools/resources/phishing-resistant-multi-factor-authentication-mfa-success-story-usdas-fast-identity-online-fido) when the case study was published in 2024.
 
 ### Two alternatives that disappoint
 
@@ -85,10 +86,10 @@ Before ordering, plug a sample key into one of every terminal type. The usual bl
 2. **Week 2: test and write.** Try keys on each terminal. Write the lost-key steps on one page.
 3. **Week 3: administrators first.** Give them two keys each. Set up [two or more emergency accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) and lock their keys in separate places.
 4. **Week 4: one shift, one site.** Enrol at the start of a shift, and time it. Your real minutes replace the guess in the budget.
-5. **Week 5: everyone else.** Enrol in groups of six. In Microsoft's system, a [Temporary Access Pass](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass) gets a person in for the first time. If it's single-use, they have 10 minutes to register the key, so have the key in hand before you issue the pass.
+5. **Week 5: everyone else.** Enrol in groups of six. In Microsoft's system, a [Temporary Access Pass](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass) gets a person in for the first time. If it's single-use, they have 10 minutes from signing in with it to register the key, so have the key in hand first.
 6. **Week 6: enforce.** Remove text and voice, and give any exception an owner and an end date.
 
-Six weeks from today lands just after February 1. If you use Microsoft 365, move anyone who relies only on texts or calls to the front of the queue. For the habits side of the change, borrow from our [60-day plan for getting staff to use new software](/insights/software-adoption-plan).
+A six-week plan started on December 24, 2026 ends on February 4, 2027, after the change begins. If you use Microsoft 365, move anyone who relies only on texts or calls to the front of the queue. For the habits side of the change, borrow from our [60-day plan for getting staff to use new software](/insights/software-adoption-plan).
 
 ## Make the lost-key process hard to fool
 
@@ -101,7 +102,7 @@ In October 2026 the Canadian Centre for Cyber Security warned of [callers posing
 
 ## What to tell staff who won't use their own phone
 
-They may be right to object. British Columbia bars employers from making staff pay business costs, and provincial guidance says [the cost of using a cell phone for business is the employer's](https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-3-section-21). We haven't confirmed the position in other provinces, so check yours and any collective agreement. A free key avoids the argument. You can adapt this wording:
+They may have a point about cost. British Columbia bars employers from making staff pay business costs, and provincial guidance says [the cost of using a cell phone for business is the employer's](https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-3-section-21). That rule is about who pays, not whether you may ask someone to install an app. We haven't confirmed the position in other provinces, so check yours and any collective agreement. A free key avoids the argument. You can adapt this wording:
 
 > From [date] you'll need a second step to sign in. Pick one: a security key we give you at no cost, or the authenticator app on your own phone. Either is fine, and you don't have to give a reason. If you choose the app, we'll show you what it does and doesn't report to us. If you lose a key, tell your supervisor right away. You won't be charged for it.
 

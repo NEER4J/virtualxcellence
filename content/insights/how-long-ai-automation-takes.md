@@ -7,7 +7,7 @@ query: how long does it take to implement AI automation
 page: /services/ai-automation
 image: workshop
 takeaways:
-  - Expect five to eight months for one process that reads real documents and writes to an ERP.
+  - Plan on five to eight months for one process that reads real documents and writes to an ERP.
   - In the example plan, building takes six of 22 weeks. Approvals, sample data and the pilot take most of the rest.
   - Give the board a range now and a date for narrowing it. Add 54% before anything is proven and 10% near the end.
   - Ask for system access, a test environment and sample documents in week one.
@@ -21,13 +21,13 @@ sources:
   - Gartner, Lack of AI-Ready Data Puts AI Projects at Risk, February 2025 | https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk
   - HM Treasury, Optimism Bias guidance | https://assets.publishing.service.gov.uk/media/5a74dae740f0b65f61322c72/Optimism_bias.pdf
 ---
-Allow five to eight months to automate one process that reads real documents and posts to your ERP, counted from choosing the process to relying on the result. The plan below takes 22 weeks if nothing slips, and only six of those are building. A six-week promise is often an honest answer to a smaller question.
+Allow five to eight months to automate one process that reads real documents and posts to your ERP, counted from choosing the process to relying on the result. The low end is the 22-week example below with nothing going wrong. The high end adds contingency. Only six of those weeks are building, so a six-week promise may be an honest answer to a smaller question.
 
 ## What the surveys found
 
 Survey averages run to months, not weeks. A 2024 Gartner survey put generative AI projects at [29.3 weeks from idea to production](https://www.gartner.com/en/documents/6588202), with 7.2 of those weeks spent just vetting the idea. An earlier Gartner survey, covering AI projects in general, found [eight months from prototype to production](https://www.gartner.com/en/newsroom/press-releases/2024-05-07-gartner-survey-finds-generative-ai-is-now-the-most-frequently-deployed-ai-solution-in-organizations), and only 48% of projects got there at all.
 
-The two figures measure different things and both are about two years old. They're still a fair test for a proposal: if yours says six weeks, find out what the other 23 were for.
+The two figures measure different things and both date from 2024 or earlier. They're still a fair test for a proposal: if yours says six weeks, find out what the other 23 were for.
 
 ## A 22-week plan for one process
 
@@ -44,11 +44,11 @@ This example automates supplier invoices: read them, check them against purchase
 | 7. Decide and sign off | 19 | Sponsor, finance, security | The meeting isn't booked |
 | 8. Release in steps: one supplier group, then the rest | 20 to 22 | Process owner, support | New layouts, holidays |
 
-Stage 2 is the one most plans get wrong. It takes little effort and a lot of waiting, so it rarely appears as a line in a supplier's quote. It also depends entirely on your side.
+Stage 2 is the easiest one to leave out. It takes little effort and a lot of waiting, so check whether the supplier's quote mentions it. It also depends almost entirely on your side.
 
 ## Why the supplier's number is smaller
 
-Suppliers estimate what they control. A six-week figure often describes stage 4 alone, with clean samples, a working test system and someone available to answer questions. All three are your job.
+Suppliers estimate what they control. A six-week figure may describe stage 4 alone, with clean samples, a working test system and someone available to answer questions. All three are your job.
 
 Ask three things about any timeline:
 
@@ -56,7 +56,7 @@ Ask three things about any timeline:
 2. Which of the eight stages above does it include?
 3. What happens to the price if access arrives three weeks late?
 
-Sample data deserves its own warning. In a Gartner survey published in 2025, [63% of organizations lacked the right data practices for AI, or weren't sure they had them](https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk). For a document project, that usually means supplier records with duplicates, purchase orders closed late, or approval rules that live in one person's head.
+Sample data deserves its own warning. In a Gartner survey published in 2025, [63% of organizations lacked the right data practices for AI, or weren't sure they had them](https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk). For a document project, that can mean supplier records with duplicates, purchase orders closed late, or approval rules that live in one person's head.
 
 ## Add contingency, then take it away as you learn
 
@@ -84,7 +84,7 @@ None of them needs a signed design, and each can cost weeks later:
 - Get the ERP change calendar. Many finance teams freeze changes at year-end.
 - Put the go or stop meeting in everyone's calendar now.
 
-The [five decisions to settle before a pilot](/insights/before-you-start-an-ai-pilot) belong in the same week.
+The [decisions to settle before a pilot](/insights/before-you-start-an-ai-pilot) belong in the same week.
 
 ## How to go faster without fooling yourself
 

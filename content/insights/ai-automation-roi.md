@@ -9,7 +9,7 @@ image: planning
 takeaways:
   - Use the ordinary formula: benefits minus costs, divided by costs, over three years. The argument is always about what goes in.
   - Count an hour as money only when a post isn't filled, overtime stops or an outside bill falls.
-  - One example project showed a 348% return in the vendor's version and 2% in the version finance would sign.
+  - In the invented example here, the vendor's version shows a 348% return and the version finance would sign shows 2%.
   - Turn the case into one break-even number, such as minutes saved per order, and test it in the pilot.
 related:
   - invoice-processing-automation-cost
@@ -20,7 +20,7 @@ sources:
   - UK Digital and Data Benefits Framework, 2026 | https://www.gov.uk/government/publications/digital-and-data-benefits-framework/digital-and-data-benefits-framework
   - Brynjolfsson, Li and Raymond, Generative AI at Work, Quarterly Journal of Economics | https://academic.oup.com/qje/article/140/2/889/7990658
   - METR, early-2025 AI and experienced developers | https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
-  - METR, February 2026 update to that experiment | https://metr.org/blog/2026-02-24-uplift-update/
+  - METR, February 2026 update on that research | https://metr.org/blog/2026-02-24-uplift-update/
 ---
 ROI on AI automation is the money it saves or earns, minus everything it costs, divided by everything it costs. Use three years. What decides the answer is which hours you count as money, how much of the work really goes through the system, and whether you've added back checking time, internal effort and a contingency.
 
@@ -69,15 +69,15 @@ In the example, 1,260 hours a year land in the third group. At $42 they'd be wor
 
 ## Take your savings figure from a stopwatch
 
-People misjudge how much AI helps them. In [a 2025 trial of 16 experienced software developers](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), tasks took 19% longer with AI tools, yet the developers believed afterwards that they'd been 20% faster. The researchers have since found [some evidence of a speed-up with newer tools](https://metr.org/blog/2026-02-24-uplift-update/), so don't quote the 19% as a law. The gap between feeling and measurement is the part to remember.
+People misjudge how much AI helps them. In [a 2025 trial of 16 experienced software developers](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), tasks took 19% longer with AI tools, yet the developers believed afterwards that they'd been 20% faster. The researchers now say that result is out of date: newer tools [probably do speed developers up, but they can't say reliably by how much](https://metr.org/blog/2026-02-24-uplift-update/). So don't quote the 19%. The gap between feeling and measurement is the part to remember.
 
-Averages mislead too. A study of 5,172 customer support agents found AI help raised [issues resolved per hour by 15% on average](https://academic.oup.com/qje/article/140/2/889/7990658). Most of the gain went to newer and less skilled staff, and the most skilled saw no significant change. If your team is experienced, a published average is too generous.
+Averages mislead too. A study of 5,172 customer support agents found AI help raised [issues resolved per hour by 15% on average](https://academic.oup.com/qje/article/140/2/889/7990658). Newer staff gained most and experienced staff gained little. If your team is experienced, a published average is probably too generous.
 
 ## Add a contingency you can defend
 
-"We added 30%" sounds arbitrary until you can say where it came from. The UK's 2026 [Digital and Data Benefits Framework](https://www.gov.uk/government/publications/digital-and-data-benefits-framework/digital-and-data-benefits-framework) asks teams without solid data from past projects to start by raising costs by 200% and cutting benefits by 54%, then to reduce both adjustments as risks are dealt with. In its worked example, the adjustments end at 28.6% on costs and 7% on benefits.
+"We added 30%" sounds arbitrary until you can say where it came from. The UK's 2026 [Digital and Data Benefits Framework](https://www.gov.uk/government/publications/digital-and-data-benefits-framework/digital-and-data-benefits-framework) starts from upper limits of 200% added to costs and 54% taken off benefits, then reduces both as risks are dealt with. In its worked example, the adjustments end at 28.6% on costs and 7% on benefits.
 
-So 30% on cost is where a well-managed project might finish, not a pessimist's number. If you have no process owner, no sample data and no quote for the ERP connection, use more.
+So 30% on cost is close to where that example finishes, after its risks have been managed. It isn't a pessimist's number. If you have no process owner, no sample data and no quote for the ERP connection, use more.
 
 ## Set the point where you'd stop
 

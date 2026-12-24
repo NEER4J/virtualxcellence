@@ -8,7 +8,7 @@ page: /services/business-process-outsourcing
 image: support
 takeaways:
   - Start with 10% to 15% of the monthly fee at risk. Less won't be noticed, and much more tends to come back as a higher price.
-  - Let five to eight metrics carry money and report the rest. With 65 equal targets, one miss on a CAD 60,000 invoice pays about CAD 92.
+  - Let five to eight metrics carry money and report the rest. With 65 equal targets and 10% at risk, one miss on a CAD 60,000 invoice pays about CAD 92.
   - Let the weights add up to 200% while the cap stays at 100%. Each miss then matters, and the most the provider can lose stays the same.
   - Credits are a nudge, not compensation. Keep the right to claim damages and to leave after repeated failure.
 related:
@@ -17,12 +17,13 @@ related:
   - software-acceptance-criteria-contract
   - invoice-processing-automation-cost
 sources:
+  - Deloitte, Guiding principles to service level agreements (2014) | https://www2.deloitte.com/content/dam/Deloitte/us/Documents/process-and-operations/us-service-level-agreements-BPO-121214.PDF
   - Mayer Brown, Service levels for SaaS (2015) | https://www.mayerbrown.com/-/media/files/perspectives-events/publications/2015/10/service-levels-for-saas/files/servicelevelssaas_bts_review-i22_fall-2015_v14-3/fileattachment/servicelevelssaas_bts_review-i22_fall-2015_v14-3.pdf
   - Akin Gump, Market assessment 2014 | https://www.lexology.com/library/detail.aspx?g=f80f7bd4-f7bf-4eea-92ce-21b2dfc655f4
   - CIO, 10 do's and don'ts for crafting more effective SLAs | https://www.cio.com/article/221712/10-dos-and-donts-for-crafting-more-effective-slas.html
-  - UK Government, Model Services Contract buyer guidance v2.2A (September 2025) | https://assets.publishing.service.gov.uk/media/68af2474960e2d135b4c8eb2/Buyer_Guidance_-_MSC_v2.2A_2025.pdf
+  - UK Government, Model Services Contract schedules v2.2A (2025) | https://assets.publishing.service.gov.uk/media/68af2675960e2d135b4c8eb6/MSC_-_Consolidated_Schedules_-_E_W_-_Word_v2.2A_2025.docx
   - Pillsbury, When credits aren't enough (2026) | https://www.pillsburylaw.com/en/news-and-insights/sla-remedies.html
-  - Deloitte, Service level agreements in business process outsourcing | https://www2.deloitte.com/us/en/pages/operations/articles/service-level-agreements-in-business-process-outsourcing.html
+advice: legal
 ---
 
 For a back-office contract, put 10% to 15% of the monthly fee at risk, spread it over five to eight measures, and weight them so that one serious miss costs the provider at least 3% of that month's invoice. The percentage gets all the attention in negotiations, but the weights decide what you're paid. A generous 15% spread over dozens of targets is worth almost nothing.
@@ -33,14 +34,14 @@ The **at-risk amount** is the most a provider can lose in service credits in one
 
 | Source | Date | Share of monthly fees at risk |
 | --- | --- | --- |
+| [Deloitte](https://www2.deloitte.com/content/dam/Deloitte/us/Documents/process-and-operations/us-service-level-agreements-BPO-121214.PDF), on finance and accounting outsourcing | 2014 | Usually 12% to 15% |
 | [Mayer Brown](https://www.mayerbrown.com/-/media/files/perspectives-events/publications/2015/10/service-levels-for-saas/files/servicelevelssaas_bts_review-i22_fall-2015_v14-3/fileattachment/servicelevelssaas_bts_review-i22_fall-2015_v14-3.pdf), on traditional outsourcing | 2015 | 10% to 15% |
 | [Akin Gump](https://www.lexology.com/library/detail.aspx?g=f80f7bd4-f7bf-4eea-92ce-21b2dfc655f4), on IT deals | 2014 | 10% to 15%, with business process deals "slightly lower" |
 | [Pillsbury](https://www.pillsburylaw.com/a/web/2264/FE092031D7FDDDCDD719D4F173FE39CB.pdf), on outsourcing in general | Undated, older | 5% to 15% |
-| [A UK government contract schedule](https://www.contractsfinder.service.gov.uk/Notice/Attachment/7df5296a-d05e-4d3c-89b0-f8ef6a6fe460) | 2024 | Capped at 10% of the first year's estimated charges |
 
-Read these as a negotiating range, not as market data. The first three are lawyers' observations and they're old. As of December 2026 we found no current public survey of back-office contracts.
+Read these as a negotiating range, not as market data. They're the observations of one consultancy and three law firms, and all of them are old. As of December 2026 we found no current public survey of back-office contracts.
 
-There's logic behind the ceiling. The pool is often sized to [match the provider's profit margin](https://www.cio.com/article/274740/outsourcing-sla-definitions-and-solutions.html), so a very bad month wipes out the profit but not the payroll. Ask for much more and the provider may [build the extra risk into the price](https://www.cio.com/article/221712/10-dos-and-donts-for-crafting-more-effective-slas.html). Go to 15% where a miss does lasting harm, such as payroll. Accept 10% where errors are cheap to fix.
+There's logic behind the ceiling. CIO magazine says the pool is typically [equal to the provider's profit margin](https://www.cio.com/article/274740/outsourcing-sla-definitions-and-solutions.html), so a very bad month wipes out the profit but not the payroll. Ask for much more and the provider may [build the extra risk into the price](https://www.cio.com/article/221712/10-dos-and-donts-for-crafting-more-effective-slas.html). Go to 15% where a miss does lasting harm, such as payroll. Accept 10% where errors are cheap to fix.
 
 ## One invoice, worked through
 
@@ -65,7 +66,7 @@ The weights add up to 200% on purpose. If they added up to 100%, every credit in
 
 ## The dilution trap
 
-CIO magazine gives the classic case: with [65 targets and 10% at risk](https://www.cio.com/article/221712/10-dos-and-donts-for-crafting-more-effective-slas.html), one breach pays 1/65 of 10% of the fee. On our CAD 60,000 invoice the pool would be 6,000. Here is what a single miss pays when all targets count equally:
+Take a contract with 65 equal targets and 10% at risk, a case CIO magazine has used to make this point. One breach pays 1/65 of 10% of the fee. On the CAD 60,000 invoice above, the pool would be 6,000. Here is what a single miss pays when all targets count equally:
 
 | Targets carrying money | One miss pays |
 | --- | --- |
@@ -74,7 +75,7 @@ CIO magazine gives the classic case: with [65 targets and 10% at risk](https://w
 | 20 | CAD 300 |
 | 65 | CAD 92 |
 
-Nobody at the provider will change a rota over CAD 92. So use this rule: **five to eight metrics carry money, everything else is report-only.** Keep a clause that lets you swap a report-only metric in, with 60 or 90 days' notice, when it starts to matter.
+Nobody at the provider will change a staffing schedule over CAD 92. So use this rule: **five to eight metrics carry money, everything else is report-only.** Keep a clause that lets you swap a report-only metric in, with 60 or 90 days' notice, when it starts to matter.
 
 ## Eight back-office metrics you can use
 
@@ -97,7 +98,7 @@ For most companies the first three and the two payroll metrics carry money. Leav
 
 Suppose the target is 99% accuracy and you check 100 invoices a month, allowing one error. A provider whose true accuracy is only 98% will still pass in about 40% of months, by luck. Check 300, allowing three errors, and that falls to about 15%.
 
-So sample at least 300 items, or judge accuracy by the quarter. For small counts, drop percentages altogether. With 150 payslips a month, "no more than one correction" is clearer than "99.3%".
+So sample at least 300 items, or judge accuracy by the quarter. The luck runs both ways, though: a provider running at exactly 99% would still fail the 300-item test in about 35% of months. Expect them to ask for a wider margin, and agree one before the first credit is due. For small counts, drop percentages altogether. With 150 payslips a month, "no more than one correction" is clearer than "99.3%".
 
 ## Clauses to add around the numbers
 
@@ -105,7 +106,7 @@ So sample at least 300 items, or judge accuracy by the quarter. For small counts
 - **Repeat misses cost more.** Double the credit when the same metric fails twice in three months. Deloitte's guidance also calls for [severe disincentives for recurring failures](https://www2.deloitte.com/us/en/pages/operations/articles/service-level-agreements-in-business-process-outsourcing.html).
 - **No report means a miss.** Otherwise the easiest way to avoid a credit is to stop measuring.
 - **Automatic credits.** They come off the next invoice without you having to claim.
-- **A way out.** If credits hit the cap in two months out of six, you can terminate without a fee. The UK government's model contract uses a similar trigger, stepping in when credits [reach 75% of the cap](https://assets.publishing.service.gov.uk/media/68af2675960e2d135b4c8eb6/MSC_-_Consolidated_Schedules_-_E_W_-_Word_v2.2A_2025.docx).
+- **A way out.** If credits hit the cap in two months out of six, you can terminate without a fee. The UK government's model contract sets a similar warning line: credits that [reach 75% of the cap](https://assets.publishing.service.gov.uk/media/68af2675960e2d135b4c8eb6/MSC_-_Consolidated_Schedules_-_E_W_-_Word_v2.2A_2025.docx) count as an "intervention trigger event".
 
 Agree what happens after termination at the same time. Our [insourcing transition plan](/insights/bring-outsourced-process-in-house) shows what you'd need the provider to hand over. When comparing bids, treat willingness to accept these clauses as a line in your [vendor scoring matrix](/insights/vendor-scoring-matrix).
 
@@ -119,7 +120,7 @@ Only if the contract says so, and providers often ask for that. Pillsbury's 2026
 
 ### What is an earn-back clause?
 
-It lets the provider cancel a credit by performing well afterwards, for example by beating the target for the next three months. Customers [increasingly refuse it](https://www.cio.com/article/221712/10-dos-and-donts-for-crafting-more-effective-slas.html), because later good work doesn't undo a missed payroll. If you concede one, limit it to a single minor metric and never let it cover repeat failures.
+It lets the provider cancel a credit by performing well afterwards, for example by beating the target for the next three months. CIO magazine says these clauses are [falling out of favour](https://www.cio.com/article/221712/10-dos-and-donts-for-crafting-more-effective-slas.html), because doing well later doesn't undo the earlier failure. If you concede one, limit it to a single minor metric and never let it cover repeat failures.
 
 ### Should we pay a bonus for beating the targets?
 

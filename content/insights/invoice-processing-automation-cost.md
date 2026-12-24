@@ -9,7 +9,7 @@ image: paperwork
 takeaways:
   - Reading the page costs ten cents or less at published prices. Staff time on checks and exceptions costs far more.
   - Compare the same scope. A benchmark of about US$6 per invoice covers all of accounts payable, not only data entry.
-  - Halving the exception rate saved seven times as much as halving the page price in our example.
+  - In the worked example, halving the exception rate saves seven times as much as halving the page price.
   - Below roughly 800 invoices a month, the example doesn't pay for itself.
 related:
   - ai-automation-roi
@@ -19,7 +19,7 @@ sources:
   - APQC, What Is the Average Cost to Process an Invoice? | https://www.apqc.org/What-Is-the-Average-Cost-to-Process-an-Invoice
   - APQC, total cost to process accounts payable per invoice | https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/total-cost-perform-process-process-19
   - APQC, invoices processed without any manual intervention | https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/percentage-invoices-processed-without
-  - CFO, Metric of the Month: Accounts Payable Cost (February 2018) | https://www.cfo.com/news/metric-of-the-month-accounts-payable-cost/659393/
+  - CFO, Metric of the Month: Accounts Payable Cost, older APQC data | https://www.cfo.com/news/metric-of-the-month-accounts-payable-cost/659393/
   - Amazon Web Services, Textract pricing | https://aws.amazon.com/textract/pricing/
   - Google Cloud, Document AI pricing | https://cloud.google.com/document-ai/pricing
   - US Bureau of Labor Statistics, bookkeeping and accounting clerks | https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm
@@ -35,7 +35,7 @@ A *review* is a quick look at a field the system wasn't sure about. An *exceptio
 
 | Part | Where to get your number |
 | --- | --- |
-| Reading fee | Published price or quote. [Amazon Textract](https://aws.amazon.com/textract/pricing/) lists $0.01 a page for the first million pages a month in its Oregon region. [Google's invoice parser](https://cloud.google.com/document-ai/pricing) lists $0.10 for a document of up to 10 pages. |
+| Reading fee | Published price or quote. [Amazon Textract](https://aws.amazon.com/textract/pricing/) lists $0.01 a page for its invoice service, for the first million pages a month in its Oregon region. [Google's invoice parser](https://cloud.google.com/document-ai/pricing) lists $0.10 for a document of up to 10 pages. |
 | Review and exception rates | A test on your own invoices. Never the vendor's average. |
 | Minutes | Time 50 of each with a stopwatch. |
 | Wage per minute | Pay plus benefits, divided by 60. |
@@ -46,7 +46,7 @@ Prices above are US dollars, as of December 2026.
 
 ## The same process at three volumes
 
-These are example numbers, not a benchmark. The wage is $35 an hour. US accounting clerks earned [a median of $24.36 an hour in May 2025](https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm), and benefits make up [30% of private employers' compensation costs](https://www.bls.gov/news.release/ecec.nr0.htm), which brings the full cost close to $35.
+These are example numbers, not a benchmark. The wage is $35 an hour. US accounting clerks earned [a median of $24.36 an hour in May 2025](https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm), and benefits made up [30% of private employers' compensation costs in September 2026](https://www.bls.gov/news.release/ecec.nr0.htm), which brings the full cost close to $35.
 
 We assumed 40% of invoices get a two-minute review and 10% become 12-minute exceptions. Build costs $30,000, $60,000 and $100,000 at the three volumes, with 20% of that a year for upkeep.
 
@@ -83,7 +83,7 @@ Ask what share of invoices the vendor assumes will pass untouched. [APQC's media
 
 Two things go wrong with the "before" figure.
 
-**It's too high.** APQC, an independent benchmarking body, puts the median at [$6.00 per invoice across 5,846 organizations](https://www.apqc.org/What-Is-the-Average-Cost-to-Process-an-Invoice). Its separate [measure page](https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/total-cost-perform-process-process-19) shows $6.50 from a larger sample. In [an older APQC data set reported by CFO in 2018](https://www.cfo.com/news/metric-of-the-month-accounts-payable-cost/659393/), $10 or more was the most expensive quarter of companies, and the best quarter paid $2.07 or less. If a proposal starts from $10 to $15, ask whose invoices those were.
+**It's too high.** APQC, an independent benchmarking body, puts the median at [$6.00 per invoice across 5,846 organizations](https://www.apqc.org/What-Is-the-Average-Cost-to-Process-an-Invoice). Its separate [measure page](https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/total-cost-perform-process-process-19) shows $6.50 from 6,546, and doesn't explain the difference. In [an older APQC data set of 1,485 organizations, reported by CFO](https://www.cfo.com/news/metric-of-the-month-accounts-payable-cost/659393/) around 2018, only the most expensive quarter spent $10 or more, and the best quarter spent $2.07 or less. If a proposal starts from $10 to $15, ask whose invoices those were.
 
 **It covers more work than the software replaces.** APQC's figure includes staff, systems, overhead and outsourcing for the whole of accounts payable. Approving, paying and answering supplier calls mostly continue after you automate data entry. Subtracting $2.30 from $6.00 therefore overstates the saving. Time only the steps that will disappear, as we did with the seven minutes above.
 
@@ -103,7 +103,7 @@ To see how the pieces respond, change the rules in the invoice agent and enter y
 
 ### How much does it cost to process an invoice manually?
 
-APQC's cross-industry median is US$6.00 per invoice for the whole accounts payable process, including systems and overhead. Data entry, coding and matching are only part of that. For a comparison with automation, time those steps on 50 of your own invoices and multiply by the full hourly cost of the people doing them.
+APQC's median of US$6.00 per invoice covers the whole accounts payable process, including systems and overhead, at companies with and without automation. It isn't a manual-only figure, and data entry, coding and matching are only part of it. For a comparison with automation, time those steps on 50 of your own invoices and multiply by the full hourly cost of the people doing them.
 
 ### Is AI extraction charged per page or per invoice?
 

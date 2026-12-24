@@ -25,7 +25,7 @@ sources:
   - CISA, Tabletop exercise package documents | https://www.cisa.gov/resources-tools/resources/ctep-package-documents
 ---
 
-Put your executives around a table, read them a ransomware story in five parts, and make them decide what to do after each one. The script below takes two hours, including the debrief, and works without a security team. NIST puts a typical tabletop exercise at [two to eight hours](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-84.pdf), so this is the short form, meant for a first attempt.
+Put your executives around a table, read them a ransomware story in five parts, and make them decide what to do after each one. The script below is timed for two hours, including the debrief, and needs no security team. NIST puts a typical tabletop exercise at [two to eight hours](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-84.pdf), so this is the short form, meant for a first attempt.
 
 ## Set it up a week ahead
 
@@ -80,7 +80,7 @@ For each event, read for one minute, discuss for 12, and spend three on the note
 
 - **Legal or privacy:** Which regulators do we tell, and when does the clock start?
 - **HR:** What do we tell the 30 employees, and today or tomorrow?
-- **Listen for:** federal reporting [as soon as feasible](https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/privacy-breaches-at-your-business/gd_pb_201810/) where there's a real risk of significant harm. Quebec and Alberta each have their own regulator. Nobody proposes to wait for a full investigation. [The duties by province](/insights/data-breach-notification-canada) are worth printing for this event.
+- **Listen for:** federal reporting [as soon as feasible](https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/privacy-breaches-at-your-business/gd_pb_201810/) where there's a real risk of significant harm. Quebec and Alberta each have their own regulator. Someone points out that staff files can fall under different rules from customer files. Nobody proposes to wait for a full investigation. [The duties by province](/insights/data-breach-notification-canada) are worth printing for this event.
 
 ### 0:58 Event 4: Tuesday, 9:00 a.m.
 

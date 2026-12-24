@@ -71,9 +71,9 @@ You'll pay for both environments while the work is under way. Multiplying one mo
 
 **Parallel running = (monthly cloud cost x migration months ÷ 2) + (monthly cost of the old site x months it stays after the last move)**
 
-In the middle case that is C$38,000 x 6 ÷ 2 = C$114,000, plus C$40,000 x 2 = C$80,000. The total is C$194,000.
+In the middle case that is C$38,000 x 6 ÷ 2 = C$114,000, plus C$40,000 x 2 = C$80,000. The total is C$194,000. The low case allows four months of moves and one month after them. The high case allows nine and four.
 
-The second half is the part to manage. Each month the old site lingers costs C$40,000, twice as much as a month added to the migration itself. Look up the notice period on your data centre contract before setting the start date.
+The second half is the part to manage. Each month the old site lingers costs C$40,000. A month added to the migration adds C$19,000 to this line, about half as much. Look up the notice period on your data centre contract before setting the start date.
 
 Windows licences can set a limit as well. Under Azure Hybrid Benefit, a Windows Server Standard licence may be used in both places [once, for up to 180 days](https://learn.microsoft.com/en-us/windows-server/get-started/azure-hybrid-benefit), while the same work is being moved. Datacenter edition has looser terms. Check yours if the overlap could run past six months.
 
@@ -91,7 +91,7 @@ Allow for slippage. In a McKinsey survey of nearly 450 technology leaders, publi
 
 ## Hosting savings alone won't pay for it
 
-Look again at the example. The cloud saves C$2,000 a month, or C$24,000 a year. Against C$690,000, that would never pay back.
+Look again at the example. The cloud saves C$2,000 a month, or C$24,000 a year. Against C$690,000, that would take almost 29 years to pay back.
 
 This isn't unusual at 50 servers. AWS's own guide says portfolios normally show a positive case on infrastructure savings alone at [more than 400 servers over three years, or 250 over five](https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html). Below about 50 servers, it suggests valuing other benefits as well, such as resilience. Put a value on these before you decide:
 
@@ -101,7 +101,7 @@ This isn't unusual at 50 servers. AWS's own guide says portfolios normally show 
 - Paid extended support for old operating systems, such as [Windows Server 2016](/insights/windows-server-2016-end-of-support)
 - Servers you can retire instead of moving
 
-The last one is worth the most effort. Every simple server retired in discovery removes work from every line below it. Do that before you negotiate rates.
+The last one is worth the most effort. Every server retired in discovery removes work from almost every line below it. Do that before you negotiate rates.
 
 If the total still doesn't justify the move, don't make it all. Shift the systems with a real reason, and leave the rest until their hardware is due.
 

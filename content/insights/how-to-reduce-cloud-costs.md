@@ -41,15 +41,13 @@ Then regroup by account or project and give every line above 1% of the bill a na
 
 ## Week 2: delete, but stop and copy first
 
-This is the quickest saving, but a deleted disk doesn't come back, so put a waiting period in front of it. Tag the item, stop or detach it, take a snapshot, and wait 14 days. If nobody shouts, remove it. What you tag in week 2 is off the bill by day 30.
+This is the quickest saving, but [deleting a disk can't be undone](https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations), so put a waiting period in front of it. Tag the item, stop or detach it, take a snapshot, and wait 14 days. If nobody shouts, remove it. What you tag in week 2 is off the bill by day 30.
 
 Look for these first:
 
 - **Disks left behind by deleted servers.** Microsoft warns that when a virtual machine goes, its [managed disks may stay and keep costing money](https://learn.microsoft.com/en-us/cloud-computing/finops/best-practices/storage).
 - **Logs with no end date.** On AWS, CloudWatch logs are [kept indefinitely by default](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html). Set a retention period that your auditors and security team agree with.
 - **Old snapshots, idle load balancers and abandoned test environments.**
-
-Microsoft's own cost advice carries the warning that matters here: [deleting a disk can't be undone](https://learn.microsoft.com/en-us/azure/advisor/advisor-reference-cost-recommendations), so take a snapshot and confirm the data isn't needed.
 
 ## Week 3: switch off test systems outside office hours
 
@@ -60,7 +58,7 @@ A week has 168 hours. A test server that runs ten hours a day, five days a week,
 AWS uses [the same 50-hour example and the same 70%](https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-right-sizing/tips-for-right-sizing-your-workloads.html). Three details decide whether you really get it:
 
 1. **Disks still bill.** The 70% applies to the server, not to storage attached to it.
-2. **On Azure, "off" has two meanings.** A machine shut down from inside Windows shows as Stopped and is [still billed for](https://learn.microsoft.com/en-us/answers/questions/574969/whats-the-difference-between-deallocated-and-stopp). It has to show as "Stopped (deallocated)".
+2. **On Azure, "off" has two meanings.** An answer on Microsoft's support forum explains the trap: a machine shut down from inside Windows shows as Stopped and is [still billed for](https://learn.microsoft.com/en-us/answers/questions/574969/whats-the-difference-between-deallocated-and-stopp). It has to show as "Stopped (deallocated)".
 3. **Some databases wake themselves.** Amazon RDS lets you stop a database for [seven days at most](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html), then starts it again. Use a schedule that repeats, not a one-time stop.
 
 Give developers a button that turns a system back on for two hours. Without one, somebody will disable the schedule the first time they work late, and it won't come back.
@@ -71,7 +69,7 @@ Pull four weeks of processor and memory use, not one, so that a month-end peak i
 
 ## What the four weeks are worth: an example
 
-These are invented figures for a company spending CAD 40,000 a month. Replace them with yours.
+These are invented figures for a company spending CAD 40,000 a month, with savings rounded to the nearest hundred. Replace them with yours.
 
 | Step | Working | Monthly saving |
 | --- | --- | --- |
@@ -81,7 +79,7 @@ These are invented figures for a company spending CAD 40,000 a month. Replace th
 | **Bill at day 30** | 40,000 − 9,400 | **30,600** |
 | Commit, later | 70% of the remaining 13,000 of production servers, at 28% off | 2,500 |
 
-Suppose this company had bought first and covered all CAD 16,000 of production servers for three years. It would pay 11,520 a month for them whatever happened. After resizing, it needs only 13,000 worth, which would cost 9,360 at the same discount. Unless other servers can use the surplus, that's CAD 2,160 a month for nothing, or close to CAD 78,000 over the term.
+Suppose this company had bought first and covered all CAD 16,000 of production servers for three years at 28% off. It would pay 11,520 a month for them whatever happened. After resizing, it needs only 13,000 worth, which would cost 9,360 at the same discount. Unless other servers can use the surplus, that's CAD 2,160 a month for nothing, or close to CAD 78,000 over the term.
 
 ## After day 30: commit only to what never moves
 
@@ -102,8 +100,8 @@ AWS suggests waiting until your hourly spend has [held steady for 30 to 60 days]
 
 Check the exit before you sign. As of December 2026:
 
-- AWS Savings Plans [can't be cancelled](https://docs.aws.amazon.com/pdfs/savingsplans/latest/userguide/savingsplans.pdf), apart from a [seven-day return window](https://aws.amazon.com/about-aws/whats-new/2024/03/aws-7-day-window-return-savings-plans/) for commitments of USD 100 an hour or less.
-- Azure savings plans [can't be cancelled or refunded](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-overview). Azure reservations can, up to [USD 50,000 in any 12 months](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/exchange-and-refund-azure-reservations).
+- AWS Savings Plans [can't be cancelled](https://docs.aws.amazon.com/pdfs/savingsplans/latest/userguide/savingsplans.pdf), with one exception. A plan of USD 100 an hour or less can be [returned within seven days](https://aws.amazon.com/about-aws/whats-new/2024/03/aws-7-day-window-return-savings-plans/), but only in the calendar month you bought it, and the number of returns is limited.
+- Azure savings plans [can't be cancelled or refunded](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-overview). Azure reservations can, up to [USD 50,000 in any 12 months](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/exchange-and-refund-azure-reservations). Microsoft charges no early termination fee for this at present but says it might later.
 - Google Cloud commitments [can't be cancelled after purchase](https://docs.cloud.google.com/compute/docs/instances/signing-up-committed-use-discounts).
 
 ## Give each step one owner
@@ -118,7 +116,7 @@ Check the exit before you sign. As of December 2026:
 
 ## Leave these alone
 
-Some things look like waste and aren't. Standby systems for disaster recovery are idle on purpose, so check them against your [recovery time targets](/insights/how-to-set-rto-and-rpo) before you touch them. Month-end and year-end servers look asleep for three weeks out of four. Backups, audit logs and licence servers cost little and hurt a lot when they vanish. And an old server that's about to be replaced, such as one caught by the [Windows Server 2016 deadline](/insights/windows-server-2016-end-of-support), isn't worth resizing twice.
+Some things look like waste and aren't. Standby systems for disaster recovery are idle on purpose, so check them against your [recovery time targets](/insights/how-to-set-rto-and-rpo) before you touch them. Month-end servers look asleep for three weeks out of four, and year-end ones for most of the year. Backups, audit logs and licence servers cost little and hurt a lot when they vanish. And an old server that's about to be replaced, such as one caught by the [Windows Server 2016 deadline](/insights/windows-server-2016-end-of-support), isn't worth resizing twice.
 
 If you'd rather have someone work through the list with your team, that's part of our [cloud infrastructure service](/services/cloud-infrastructure).
 

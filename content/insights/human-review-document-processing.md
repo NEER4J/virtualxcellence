@@ -51,7 +51,7 @@ Your own costs will differ. Ask the people who fix the mistakes how long each ki
 
 ## Bank details need a different control
 
-The formula breaks down for bank accounts because one mistake can be so expensive. The FBI's 2025 figures show [24,768 complaints of business email compromise and US$3.05 billion in reported losses](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), about $123,000 a complaint. One common version is a convincing invoice or email with new payment details, and the AI will read a fraudster's account number perfectly.
+The formula breaks down for bank accounts because one mistake can be so expensive. The FBI's 2025 figures show [24,768 complaints of business email compromise and US$3.05 billion in reported losses](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf). Dividing one by the other gives about $123,000 a complaint. One version is a convincing invoice or email with new payment details, and the AI can read a fraudster's account number perfectly.
 
 So don't take the account from the invoice at all. Compare it with the supplier record. If they differ, stop the payment and follow the Canadian Anti-Fraud Centre's advice: [contact the supplier on a phone number you already trust](https://antifraudcentre-centreantifraude.ca/news-nouvelles/2025/2025-07-24-eng.htm), not one in the message.
 
@@ -94,15 +94,15 @@ Take 8,000 documents a month, 35% with a 90-second review and 8% that need 10 mi
 
 Then plan for the peak. If 40% of the month's documents arrive in one week, that week needs about 71 hours, or more than two people. A queue that's too long for the team leads to approving without reading.
 
-These hours usually decide the business case, as the [full cost of an automated invoice](/insights/invoice-processing-automation-cost) shows.
+These hours can decide the business case, as the [full cost of an automated invoice](/insights/invoice-processing-automation-cost) shows.
 
 ## Keep reviewers awake
 
-People tend to agree with an answer that's already filled in. The EU's AI Act names this [automation bias](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) and requires that people overseeing high-risk systems can stay aware of it. Three habits help:
+People tend to agree with an answer that's already filled in. The EU's AI Act names this [automation bias](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) and says people overseeing high-risk systems must be able to stay aware of it. The Act applies in stages, so check whether and from when that duty covers you. Three habits help in any case:
 
 - Show the reviewer the piece of the page the value came from, next to the value.
 - Slip in a few documents with known mistakes each week and record how many are caught. That replaces our 90% assumption with your number.
-- Leave the confidence score off the review screen. It tells people what to conclude before they've looked.
+- Leave the confidence score off the review screen. It can tell people what to conclude before they've looked.
 
 ## When to loosen the rule, and when to tighten it
 
@@ -110,8 +110,8 @@ Keep checking a random sample of the documents that pass untouched, for example 
 
 Loosen one field by one step when all three are true:
 
-- The sample is large enough for the shortcut above. Three clean months of 100 supports "under 1%".
-- Mistakes found in it are below that field's break-even chance.
+- The sample is large enough for that field, using the shortcut above. Three clean months of 100 supports "under 1%". That covers the invoice number, but not the invoice total or the claim amount.
+- The error rate in the sample is below that field's break-even chance.
 - The model, the document layouts and the supplier mix haven't changed in that time.
 
 Tighten immediately, without waiting for a meeting, when the model version changes, a new layout appears, or one expensive mistake gets through. A change of model means running the [same acceptance tests](/insights/how-to-test-an-ai-agent) again.

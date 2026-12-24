@@ -8,7 +8,7 @@ page: /lab
 image: datacentre
 takeaways:
   - Access must be checked before any text reaches the model. An instruction telling the model to keep secrets isn't a control.
-  - An AI search works from a copy of your permissions, so there is always a delay after someone loses access. Agree the maximum as a number.
+  - An AI search usually works from a copy of your permissions, so there's a delay after someone loses access. Agree the maximum as a number.
   - Unsupported links and nested groups usually hide files wrongly. Out-of-date copies show them wrongly. Test for both.
   - A correct system will still show a badly shared file to everyone. Fix oversharing before launch.
 related:
@@ -26,8 +26,6 @@ sources:
 ---
 
 Keep the original access list attached to every piece of every document, and check it against the signed-in person before any text reaches the AI model. Then test with two accounts, agree how quickly a removed person must lose access, and clean up files that were shared too widely. Skip any one of those and a salary sheet can appear in somebody's answer.
-
-This is written for the person who will be asked "how did they see that?" It covers access only.
 
 ## Why an AI search can forget who may see what
 
@@ -62,8 +60,8 @@ Some failures leak. Others hide documents from people who should have them. Leak
 | --- | --- | --- | --- |
 | Access revoked | The old grant stays in the index [until the next ingestion run](https://devblogs.microsoft.com/ise/sharepoint-doc-level-access/) | Leaks | A stated maximum delay, and a way to force an update |
 | Permission changed on a whole site or library | Azure's indexer picks up item changes, but site and library changes need a [separate permission resync](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists) | Leaks | A scheduled resync, plus one after any restructure |
-| "Anyone" and company-wide links | [Not carried over](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists) by Azure's indexer | Hides | Replace links with named groups |
-| Groups inside groups | Directory groups placed inside a SharePoint group [don't grant access](https://learn.microsoft.com/en-us/azure/search/search-how-to-index-sharepoint-online) | Hides | List your nested groups and test one of each kind |
+| "Anyone" and "people in your organization" links | [Not carried over](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists) by Azure's indexer | Hides | Replace links with named groups |
+| Groups inside groups | In Azure's indexer, directory groups placed inside a SharePoint group [don't grant access](https://learn.microsoft.com/en-us/azure/search/search-how-to-index-sharepoint-online) | Hides | List your nested groups and test one of each kind |
 | Copied extracts | Someone pastes a restricted table into an open file. The copy has the open file's permissions | Leaks | No tool fixes this. Use labels, owner reviews and staff guidance |
 | Cached answers | A saved answer for a manager is served to a clerk who asks the same thing | Leaks | Cache per person or per identical access rights, or not at all |
 | Deleted documents | The file is gone but its passages remain searchable | Leaks | Deletion must reach the index, the cache and any derived copies |
@@ -77,6 +75,8 @@ Ask "is it real time?" and you'll get a yes. Ask for the parts and add them up i
 
 **Longest delay = time between permission syncs + time a sync takes + time answers are cached + time a sign-in stays valid**
 
+This assumes every sync succeeds. A missed run adds its own wait.
+
 An example, with invented figures except the last:
 
 | Part | Minutes |
@@ -87,13 +87,15 @@ An example, with invented figures except the last:
 | Sign-in token, if group membership is read from it. Microsoft's default is [60 to 90 minutes](https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens) | 90 |
 | **Longest delay** | **200** |
 
+Ask about that last line in particular. Where the app and the service both support Microsoft's continuous access evaluation, a sign-in can stay valid for [up to 28 hours](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation), and only certain events, such as disabling the account, cut it short.
+
 Three hours and twenty minutes may be fine for a policy library. It isn't fine for a disciplinary file. Set two limits: a normal one, such as four hours, and an emergency one, such as fifteen minutes, met by a manual "cut off this person now" step that someone has practised.
 
 Be wary of the shortest setting on the brochure. Azure lets an indexer run every five minutes, but Microsoft says that interval [isn't a promise about when access is revoked](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists), since runs can be delayed or skipped. AWS says changes typically take effect [within about two minutes](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-sharepoint-acl.html), yet its documentation also mentions sign-in credentials [cached for up to an hour](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-acl.html). Measure your own.
 
 ## The ten-step test with two accounts
 
-You need two ordinary test accounts, not administrators. Call them Finance and Warehouse. Allow two hours.
+You need two ordinary test accounts, not administrators. Call them Finance and Warehouse.
 
 1. Put a file in a folder only Finance can open. Include a made-up phrase such as "Project Copper Lantern, budget 418,220".
 2. Wait for one sync. As Finance, ask about Copper Lantern. You should get the answer with a link to the file.
@@ -110,7 +112,7 @@ Write down the expected result before each step, and keep the record. Repeat the
 
 ## The control can be perfect and the file still wrong
 
-If a contract was shared with everyone three years ago, a correct AI search will show it to everyone. Before, nobody knew where to look. Now they only have to ask.
+If a contract was shared with everyone three years ago, a correct AI search can show it to everyone. Before, nobody knew where to look. Now they only have to ask.
 
 So review sharing first. In Microsoft 365, the [data access governance reports and site access reviews](https://learn.microsoft.com/en-us/sharepoint/get-ready-copilot-sharepoint-advanced-management) in SharePoint Advanced Management help find sites opened to the whole company. Start with HR, finance, legal and board material. If you can't finish in time, leave those sites out of the index. A smaller safe launch beats a complete risky one.
 
@@ -122,7 +124,7 @@ You can see check A at work in our [Innovation Lab](/lab): switch roles in the k
 
 ### Can AI show staff documents they shouldn't see?
 
-Yes, in two ways. The system can lose or ignore the original permissions, which is a build fault. Or it can follow permissions that were already too generous, which is a housekeeping fault. The second is common, and buying a better tool doesn't solve it.
+Yes, in two ways. The system can lose or ignore the original permissions, which is a build fault. Or it can follow permissions that were already too generous, which is a housekeeping fault. Buying a better tool doesn't solve the second one.
 
 ### Can't we tell the AI not to reveal confidential files?
 

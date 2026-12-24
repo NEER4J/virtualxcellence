@@ -7,7 +7,7 @@ query: how long does it take to recover from ransomware
 page: /solutions/cybersecurity-resilience
 image: datacentre
 takeaways:
-  - Plan for three weeks of disruption. About half of organizations report being back within a week, but the average is 2.8 weeks and the slow cases run past six.
+  - Plan for three weeks of disruption. Just over half of organizations report being back within a week, but the average is 2.8 weeks and the slow cases run past six.
   - Restore in this order. Logins and admin accounts, then the network, then payroll, finance and orders, then everything else.
   - Your own estimate is data size divided by the restore speed you have tested, plus rebuild time, plus checking time.
   - Prepare manual versions of payroll, orders and supplier payments now, and keep them somewhere that doesn't need your network.
@@ -25,7 +25,7 @@ sources:
   - British Library, Learning lessons from the cyber-attack (March 2024) | https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf/
 ---
 
-Plan for three weeks before the business runs normally, with the first critical systems back in the second week. In a 2026 survey, 55% of organizations said they recovered within a week, yet the average was 2.8 weeks. In one vendor's own cases, more than a quarter took over six. Size your cash, staffing and manual workarounds for three weeks, then ask what would break at six.
+Plan for three weeks before the business runs normally, with the first critical systems back in the second week. In [a 2026 survey](https://www.sophos.com/en-us/press/press-releases/2026/07/79-percent-ransomware-attacks-originate-from-compromised-identities), 55% of organizations said they recovered within a week, yet the average was 2.8 weeks. In [one vendor's own cases](https://zerolabs.rubrik.com/blog/november-threat-rundown-autonomous-incursions-hypervisor-subversion-and-6b-heist), more than a quarter took over six. Size your cash, staffing and manual workarounds for three weeks, then ask what would break at six.
 
 ## Why the published numbers disagree
 
@@ -82,7 +82,7 @@ The table also shows where money helps. A faster network shortens the file share
 
 ## Why it takes longer than the plan says
 
-- **The backups were hit too.** Attackers look for them. In a Veeam survey, [89% of organizations said their backup storage was targeted](https://www.veeam.com/blog/proactive-cybersecurity-posture-cyberattack-defense.html). Rubrik, counting something narrower, saw attempts to log in to the backup console in [at least 7% of its cases](https://zerolabs.rubrik.com/blog/november-threat-rundown-autonomous-incursions-hypervisor-subversion-and-6b-heist). Both sell backup products. Either way, keep one copy that can't be changed or reached from the network.
+- **The backups were hit too.** Attackers look for them. Veeam reports that [89% of organizations had their backup storage targeted](https://www.veeam.com/blog/proactive-cybersecurity-posture-cyberattack-defense.html), though its pages differ on the exact share and on who was counted. Rubrik, counting something narrower, saw attempts to log in to the backup console in [at least 7% of its cases](https://zerolabs.rubrik.com/blog/november-threat-rundown-autonomous-incursions-hypervisor-subversion-and-6b-heist). Both sell backup products. Either way, keep one copy that can't be changed or reached from the network.
 - **There's nowhere safe to restore to.** The British Library had secure copies of its collections. What it [lacked was working infrastructure](https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf/) to put them on.
 - **The machines are evidence.** Your insurer or investigator may need them untouched for days. Check what your policy requires before you wipe anything, and see [what insurers ask for](/insights/cyber-insurance-requirements-canada).
 - **Nobody timed a restore.** People test that a file comes back, not that a whole system does.

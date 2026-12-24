@@ -9,7 +9,7 @@ image: warehouse-poster
 takeaways:
   - Sort every product by the gap between sales and the variation in order size. Only smooth items suit the usual safety stock formula.
   - For slow items, forecast how much and how often separately, then set stock from a table of chances and not from a bell curve.
-  - Take single large orders out of the history. They push up stock for years and rarely repeat.
+  - Take one-off large orders out of the history. In our example, one project order nearly triples the stock the usual formula asks for.
   - Stop forecasting when an item averages less than half a sale per delivery period. Decide between one unit, two units and buying to order.
 related:
   - demand-forecasting-data-needed
@@ -31,9 +31,9 @@ Don't forecast a slow seller month by month. Work out how often it sells and how
 
 The common safety stock formula multiplies the variation in demand by a factor from the bell curve, such as 1.65 for 95%. That fits a product that sells around 40 units every month.
 
-A product that sells nothing in seven months out of twelve doesn't follow a bell curve. Most months are zero and a few are not. The formula reads those zeros as wild variation and tells you to hold too much, and one large order makes it worse.
+A product that sells nothing in seven months out of twelve doesn't follow a bell curve. Most months are zero and a few are not. The formula squeezes those zeros and spikes into one variation figure, so its answer can land too high or too low without any warning, and one large order distorts it badly.
 
-Large planning systems switch methods for this reason. Oracle's replenishment software uses [a Poisson formula when demand is intermittent and a normal formula when it isn't](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faurp/how-safety-stock-is-calculated-in-oracle-replenishment-planning.html). [SAP's supply chain documentation](https://help.sap.com/doc/saphelp_scm700_ehp02/7.0.2/en-US/8e/2bc95360267614e10000000a174cb4/content.htm?no_cache=true) draws the same line. Poisson is a way of counting rare events, and any spreadsheet has it built in.
+Large planning systems switch methods for this reason. Oracle's replenishment software uses [a Poisson formula when demand is intermittent and a normal formula when it isn't](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faurp/how-safety-stock-is-calculated-in-oracle-replenishment-planning.html). [SAP's supply chain documentation](https://help.sap.com/doc/saphelp_scm700_ehp02/7.0.2/en-US/8e/2bc95360267614e10000000a174cb4/content.htm?no_cache=true), in an older release, draws the same line. Poisson is a way of counting rare events, and any spreadsheet has it built in.
 
 ## Sort your products with two numbers
 
@@ -49,7 +49,7 @@ Enter a zero in months with no sales, because blank cells aren't counted. If the
 | **Gap under 1.32** | Smooth: sells most months, similar amounts | Erratic: sells most months, uneven amounts |
 | **Gap 1.32 or more** | Intermittent: sells now and then, similar amounts | Lumpy: sells now and then, uneven amounts |
 
-The cut-offs come from a 2005 study by Syntetos, Boylan and Croston, tested on [3,000 products from the automotive industry](https://eprints.lancs.ac.uk/id/eprint/73095). They mark where one forecasting method starts to beat another, not where business risk changes. A later paper showed [the true boundary is a slanted line](https://robjhyndman.com/papers/idcat.pdf), so an item at 1.30 and one at 1.35 are practically the same. Before you rely on the groups, check 20 products you know well and see if they land where you'd expect.
+The cut-offs come from a 2005 study by Syntetos, Boylan and Croston, tested on [3,000 demand histories from the automotive industry](https://eprints.lancs.ac.uk/id/eprint/73095). They mark where one forecasting method starts to beat another, not where business risk changes. A later paper worked out the exact boundary and found that [a slanted line fits it better than four boxes](https://robjhyndman.com/papers/idcat.pdf). So treat an item at 1.30 and one at 1.35 as practically the same. Before you rely on the groups, check 20 products you know well and see if they land where you'd expect.
 
 ## Which method for which group
 
@@ -85,7 +85,7 @@ Both products are invented. Delivery takes two months.
 
 For the steady product, the formula suggests reordering at 90 and the busiest two months took 87. That's sensible.
 
-For the slow one, it suggests 7 when no two months together ever needed more than 4. Three extra units of one product hardly matter. Across 2,000 slow products, that's 6,000 units you paid for and don't need.
+For the slow one, it suggests 7, though no two months in a row needed more than 4. Neither number settles it. Customers order two to four units or nothing, which isn't a smooth spread around an average, and five orders are a thin history. Count orders instead. Five a year is 0.83 per delivery period, which means about a 20% chance that two or more arrive before the next delivery. Whether to hold stock for that second order is a cost decision, and the next section lets you make it.
 
 Now suppose the order in month 10 was 20 units for a single project. Size variation jumps from 0.05 to 1.04, the product becomes lumpy, and the formula asks for 19. You'd hold 19 units for customers who buy three or four at a time, and still run short if the project buyer came back for 20. Take that order out and handle it by quotation.
 
@@ -103,7 +103,15 @@ Use this table when customers usually buy one unit at a time and you reorder eac
 
 To fill in other values: `=POISSON.DIST(units-1, average, TRUE)`.
 
-If customers buy several at a time, use orders per delivery period instead of units and multiply the answer by the usual order size. This assumes sales arrive independently. If one customer buys on a schedule, ask for the schedule.
+If customers buy several at a time, use orders per delivery period instead of units and multiply the answer by the usual order size. For the slow product above, at 0.83 orders and 3.2 units an order:
+
+| Stock for | Units, rounded up | Share of orders served |
+| --- | --- | --- |
+| One order | 4 | 43% |
+| Two orders | 7 | 80% |
+| Three orders | 10 | 95% |
+
+This assumes sales arrive independently. If one customer buys on a schedule, ask for the schedule.
 
 For expensive items where a mistake matters, simulate instead: draw delivery periods at random from your own history a few thousand times and count how often each stock level runs out. A [2017 conference paper](https://www.informs-sim.org/wsc17papers/includes/files/318.pdf) found simulation much more accurate than the standard calculation, though it studied only three products.
 

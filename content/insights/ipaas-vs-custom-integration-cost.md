@@ -7,7 +7,7 @@ query: iPaaS vs custom integration cost
 page: /services/integration-and-professional-services
 image: hero-team
 takeaways:
-  - Work out the most a licence is worth to you before you ask for a quote. It equals the hours the platform saves each year, times your hourly rate.
+  - Work out the most a licence is worth to you before you ask for a quote. It's the hours the platform saves in a year times your hourly rate, plus the hosting you no longer pay for.
   - With our example hours, that ceiling is about US$21,000 a year for 5 connections, $35,000 for 10 and $63,000 for 20.
   - Per-message and per-action pricing can turn one busy connection into the biggest line on the bill.
   - A mix is often the cheapest answer. Put standard links on a platform and build the one or two busiest by hand.
@@ -28,7 +28,7 @@ sources:
   - MuleSoft, Mule Credits usage and rates | https://docs.mulesoft.com/general/mule-credits-usage-and-rates
 ---
 
-A platform wins when its yearly licence costs less than the developer hours it saves you. In the example below, that ceiling is about US$21,000 a year for 5 connections, $35,000 for 10 and $63,000 for 20. Few platform vendors publish full prices, so knowing your own ceiling is the most useful number to take into a sales call.
+A platform wins when its yearly licence costs less than the developer hours and hosting it saves you. In the example below, that ceiling is about US$21,000 a year for 5 connections, $35,000 for 10 and $63,000 for 20. Few platform vendors publish full prices, so knowing your own ceiling is the most useful number to take into a sales call.
 
 iPaaS stands for integration platform as a service: a subscription that supplies ready-made connectors, a visual builder and monitoring. Custom integration means developers write and host the links themselves.
 
@@ -66,10 +66,10 @@ Turn the table around and you don't need a vendor's price to start:
 
 | | 5 connections | 10 connections | 20 connections |
 | --- | --- | --- | --- |
-| Ceiling if the platform halves your hours | $21,400 | $35,200 | $62,700 |
-| Ceiling if it saves only a quarter | $14,500 | $21,400 | $35,200 |
+| Ceiling if the platform halves the hours per connection | $21,400 | $35,200 | $62,700 |
+| Ceiling if it saves only a quarter of them | $14,500 | $21,400 | $35,200 |
 
-The second row matters more than the first. A platform halves the hours when both systems have ready-made connectors and simple data. With an old ERP, unusual fields or heavy logic, expect a quarter or less. Have the vendor build one of your awkward connections in a trial and count the hours.
+The second row matters more than the first. Halving the hours is plausible when both systems have ready-made connectors and simple data. With an old ERP, unusual fields or heavy logic, plan on a quarter or less. Have the vendor build one of your awkward connections in a trial and count the hours.
 
 Use a rate that reflects real cost. For your own staff, that's salary and benefits divided by the hours they can give to this work, not the hourly wage.
 
@@ -94,7 +94,7 @@ The pricing model isn't good or bad. It fits a volume. Before any demo, list eac
 
 ## Overage is a contract term, so negotiate it
 
-Vendors handle going over in different ways. Zapier's pricing page lists [1.25 times the base task cost](https://zapier.com/pricing), and new runs are held once you reach [three times the plan's limit](https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier). MuleSoft's credit model sends [a monthly overage invoice at the contracted rate](https://docs.mulesoft.com/general/mule-credits-usage-and-rates). Ask four things and get the answers into the order form:
+Vendors handle going over in different ways. Zapier's pricing page lists [1.25 times the base task cost](https://zapier.com/pricing), which you should confirm for your own plan, and new runs are held once you reach [three times the plan's limit](https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier). MuleSoft's credit model sends [a monthly overage invoice at the contracted rate](https://docs.mulesoft.com/general/mule-credits-usage-and-rates). Ask four things and get the answers into the order form:
 
 1. What is the rate above the limit?
 2. Is there a cap, and do flows stop when we reach it?
@@ -112,6 +112,8 @@ A one-page mapping record per connection, kept outside the tool, is the cheapest
 
 ## The rule for choosing
 
+The connection counts here are a rule of thumb, not a published finding. Your own ceiling overrides them.
+
 - **Pick a platform** when you have eight or more connections, most are to well-known cloud systems, they change often, and a named person will be trained to run it.
 - **Pick custom** when you have four or fewer, the volume is high, the logic is unusual or the platform lacks a connector for your main system.
 - **Pick both** when one or two links carry most of the traffic. Build those and put the rest on a small plan.
@@ -125,7 +127,7 @@ If you'd rather have someone else run the numbers, our [integration service](/se
 
 ### Is middleware worth it for a mid-sized company?
 
-Often, once you pass about eight connections. Below that, there are fewer hours to save, so even a small licence can cost more than it returns. The exception is a company with no developers: a platform that one trained analyst can run may be worth more than the arithmetic shows.
+Often, once you pass about eight connections. With fewer, there are fewer hours to save, so the licence has to be small to pay for itself. The exception is a company with no developers: a platform that one trained analyst can run may be worth more than the arithmetic shows.
 
 ### How much does it cost to maintain custom integrations?
 

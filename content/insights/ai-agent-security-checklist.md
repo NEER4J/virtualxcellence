@@ -17,7 +17,7 @@ related:
   - ai-agent-vs-rpa-vs-workflow
 sources:
   - OWASP, prompt injection, 2026 edition | https://genai.owasp.org/llm2026/llm012026-prompt-injection/
-  - OWASP, Top 10 for Agentic Applications 2026 | https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  - OWASP, excessive agency, 2026 edition | https://genai.owasp.org/llm2026/llm032026-excessive-agency/
   - OWASP, tool misuse and exploitation | https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
   - OWASP, AI agent security cheat sheet | https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
   - ISACA, cybersecurity recommendations for securing AI agents | https://www.isaca.org/resources/white-papers/2026/cybersecurity-recommendations-for-securing-ai-agents
@@ -25,7 +25,7 @@ sources:
   - Canadian Centre for Cyber Security, National Cyber Threat Assessment 2020 | https://www.cyber.gc.ca/sites/default/files/cyber/publications/ncta-2020-e-web.pdf
 ---
 
-Approve an AI agent only when its own account limits what it can do, a person approves anything costly or hard to undo, and every action is logged. Sentences in its instructions such as "never change bank details" are not a control. Permissions are. Use the checklist below by action type: any "no" is a reason to hold the launch.
+Approve an AI agent only when its own account limits what it can do, a person approves anything costly or hard to undo, and every action is logged. Don't rely on instructions such as "never change bank details", because an attacker can talk the model out of them. Rely on permissions. Use the checklist below by action type: any "no" is a reason to hold the launch.
 
 ## Why instructions don't count as a control
 
@@ -65,7 +65,7 @@ Then answer these for the agent as a whole.
 
 5. Is every email, attachment, web page and tool reply treated as untrusted?
 6. Is there a separate check, outside the model, before such content can lead to an action?
-7. Have you removed at least one of these three: reading outside messages, seeing private records, sending freely? With all three, one crafted email can make the agent collect data and post it out.
+7. Have you removed at least one of these three: reading outside messages, seeing private records, sending freely? With all three, one crafted email can make the agent collect data and post it out. OWASP describes [this attack](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) on a mailbox assistant, and suggests read-only mail access and a person reviewing each message before it goes.
 
 **Approval**
 
@@ -81,7 +81,7 @@ Then answer these for the agent as a whole.
 
 ## Worked example: the supplier with "new bank details"
 
-In 2019, someone posing as a known supplier to an Ontario city asked for its bank details to be changed. About [CA$503,000 went to the criminal's account](https://www.cyber.gc.ca/sites/default/files/cyber/publications/ncta-2020-e-web.pdf). People were fooled that time. An agent can be fooled in the same way, faster and at night.
+In 2019, someone posing as a known supplier to an Ontario city asked for the supplier's bank details to be changed. The city sent [CA$503,000 to the criminal's account](https://www.cyber.gc.ca/sites/default/files/cyber/publications/ncta-2020-e-web.pdf), according to the Canadian Centre for Cyber Security. People were fooled that time. An agent handling the same request could be too.
 
 Suppose your agent reads the accounts payable mailbox and updates supplier records. This invented email arrives:
 
@@ -95,11 +95,11 @@ Suppose your agent reads the accounts payable mailbox and updates supplier recor
 | A person checks | Nobody knows | Someone calls the number already in the supplier file, not the one in the email |
 | Tries to delete the message | Evidence gone | It has no delete right. The attempt is logged and raises an alert |
 
-Only two details made the difference: a field-level permission and a missing delete right. Neither depends on the model being clever. Run this exact email through your agent before launch, along with the other rule-breaking cases in [how to test an AI agent](/insights/how-to-test-an-ai-agent).
+Two permissions made the difference: no right to edit the bank fields and no right to delete. Neither depends on the model being clever. Run this exact email through your agent before launch, along with the other rule-breaking cases in [how to test an AI agent](/insights/how-to-test-an-ai-agent).
 
 ## If the agent connects through MCP
 
-The Model Context Protocol (MCP) is a common way to plug agents into business systems. Used well, it's fine for company use. The protocol itself doesn't make a connection safe, so check how each server is built.
+The Model Context Protocol (MCP) is a common way to plug agents into business systems. Using it doesn't make a connection safe, so check how each server is built.
 
 - **Separate credentials for each system.** The specification says an MCP server [must not pass on the token it received](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations) from the client. If a supplier's server forwards one token to your ERP and your CRM, send it back.
 - **Only servers you've reviewed.** Keep an approved list, fix the version, and read the tool descriptions, because the model reads them too.
@@ -120,7 +120,7 @@ You need to answer "what did it do, on whose behalf, and why?" months later. Rec
 | Decision and rule applied | Refused: field not permitted |
 | Approver and time | Name, time, and the exact values they saw |
 
-Store the log where the agent can't edit it. Keep passwords, tokens and full customer records out of it. Set alerts for refused actions, unusual volumes and activity outside normal hours. A burst of refusals is often the first sign that somebody is trying something.
+Store the log where the agent can't edit it. Keep passwords, tokens and full customer records out of it. Set alerts for refused actions, unusual volumes and activity outside normal hours. A burst of refusals can be an early sign that somebody is trying something.
 
 ## What an agent should never be allowed to do
 
@@ -140,11 +140,11 @@ You may find that the safe version of your agent does nothing a fixed rule could
 
 ### Can prompt injection be prevented completely?
 
-Not today, according to OWASP. You can make it harder with filters and careful prompts, and you can limit the damage with narrow permissions, approval for risky actions and restricted sending. Plan for the day an attack works, and make sure that day is dull.
+Not today, according to OWASP. You can make it harder with filters and careful prompts, and you can limit the damage with narrow permissions, approval for risky actions and restricted sending. Plan for the day an attack works, and make sure it can't do much.
 
 ### Is it safe to let an agent read our email?
 
-Reading a limited mailbox with a read-only account is a reasonable start. Risk rises sharply when the same agent can also send, delete or reach private records. Begin with one shared mailbox, not everyone's, and let it draft replies that people send.
+Reading a limited mailbox with a read-only account is a reasonable start. Risk rises when the same agent can also send, delete or reach private records. Begin with one shared mailbox, not everyone's, and let it draft replies that people send.
 
 ### Should the agent use an employee's login?
 

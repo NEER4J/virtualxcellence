@@ -10,7 +10,7 @@ takeaways:
   - Judge each rule by the fraud that only it catches. A rule whose catches are all found by other rules adds work and no protection.
   - Set different limits for different customers. One limit for business and personal accounts floods the team with normal business payments.
   - Run every new rule silently first, and wait until fraud reports have had time to arrive before you judge it.
-  - Canada's new bank fraud duties were passed in 2026 but weren't in force on 24 December 2026.
+  - Canada's new bank fraud duties were passed in 2026 but were still listed as not in force on 24 December 2026.
 related:
   - open-banking-canada
   - human-review-document-processing
@@ -23,6 +23,9 @@ sources:
   - Canada Gazette, Part I, 27 June 2026, proposed regulations | https://gazette.gc.ca/rp-pr/p1/2026/2026-06-27/html/reg2-eng.html
   - Government of Canada, Budget 2026, chapter 5 | https://budget.canada.ca/2026/report-rapport/chap5-en.html
   - Justice Laws, Bank Act, definitions | https://laws-lois.justice.gc.ca/eng/acts/b-1.01/page-1.html
+  - Parliament of Canada, LEGISinfo, Bill C-43 | https://www.parl.ca/legisinfo/en/bill/45-1/c-43
+  - BC Financial Services Authority, notice on scams and fraud | https://www.bcfsa.ca/about-us/news/news-release/increased-vigilance-required-scams-and-fraud-grow-more-sophisticated
+advice: legal
 ---
 
 Work rule by rule. Remove the ones that never catch fraud by themselves, give business and personal customers separate limits, then spend some of the hours you saved on a rule that finds more. Test every change silently on live payments before it affects anyone. In the example below, this cuts false alerts by 30% and catches more fraud than before.
@@ -40,7 +43,7 @@ Export three to six months of alerts with the rule names and the final outcome. 
 
 The figures are invented: 100,000 payments, of which 200 were fraud. The rules raised 2,000 alerts and caught 140 of the 200.
 
-| Rule | Alerts | Fraud caught | Alerts only this rule raised | Fraud only this rule caught | Share of its own alerts that were fraud |
+| Rule | Alerts | Fraud caught | Alerts only this rule raised | Fraud only this rule caught | Fraud share of the alerts only it raised |
 | --- | --- | --- | --- | --- | --- |
 | A. Amount over $1,000 | 700 | 45 | 600 | 12 | 2.0% |
 | B. New payee, over $500 | 400 | 62 | 330 | 35 | 10.6% |
@@ -50,7 +53,7 @@ The figures are invented: 100,000 payments, of which 200 were fraud. The rules r
 
 Rule C looks useful in a monthly report, because it "caught" nine frauds. All nine also set off another rule. Remove C and you lose nothing.
 
-Old rule sets often carry this kind of weight. In a 2020 study using past payments from two online merchants, researchers [switched off about half the rules in one and about 80% in the other](https://arxiv.org/abs/2002.06075) while roughly keeping the original performance.
+Old rule sets can carry a lot of this weight. In a 2020 study using past payments from two online merchants, researchers [switched off about half the rules in one and about 80% in the other](https://arxiv.org/abs/2002.06075) while roughly keeping the original performance.
 
 Check the sample size before you delete anything. If 1% of a rule's alerts were really fraud, you'd still see none in the first 100 alerts 37% of the time. After 380 alerts with none, that chance falls to about 2%.
 
@@ -86,7 +89,7 @@ Accept lower precision where a loss is hard to recover, such as wire transfers, 
 
 ## Split limits by customer, not by feeling
 
-A limit suits a group whose normal behaviour is similar. These splits usually earn their keep:
+A limit suits a group whose normal behaviour is similar. Try these splits first:
 
 | Split by | Because |
 | --- | --- |
@@ -100,7 +103,7 @@ Stop at three or four groups. With more, each one has too few fraud cases to tel
 ## Change rules without a bad surprise
 
 1. **Test on history.** Apply the new rule to past payments and record alerts, catches and misses.
-2. **Run it silently.** The rule records what it would have done and does nothing. Many systems support this. In Stripe, for example, you [set the rule's traffic allocation to 0%](https://docs.stripe.com/radar/rules). Four weeks covers a pay cycle and a month end.
+2. **Run it silently.** The rule records what it would have done and does nothing. Many systems support this. In Stripe, for example, you [set the rule's traffic allocation to 0%](https://docs.stripe.com/radar/rules). Five weeks always includes a month end and at least two biweekly pay days.
 3. **Wait for the truth.** Fraud is reported late. Look at how many days it took for 90% of last year's cases to be reported, and wait that long before you judge.
 4. **Switch it on for some customers**, then all of them, with one named person able to turn it off.
 5. **Check again after 30 and 90 days.** Fraudsters adjust.
@@ -111,7 +114,7 @@ Keep a one-line record of each change: rule, old limit, new limit, reason, test 
 
 ## When to use machine learning
 
-A model scores a payment on many signals at once, so it can see that a large night-time payment is normal for one customer and odd for another. It's worth considering when you have cleaned up the rules, have at least several hundred confirmed cases with consistent labels, and still can't get precision up.
+A model scores a payment on many signals at once, so it can see that a large night-time payment is normal for one customer and odd for another. It's worth considering when you have cleaned up the rules, have a good number of confirmed cases with consistent labels (several hundred is our rough guide), and still can't get precision up.
 
 It isn't a cure for poor records. If investigators close alerts as "OK" without saying why, a model learns their habits, not fraud. Keep firm rules for legal limits and known scams, and ask for the main reasons behind each score so staff can explain a decision. The approach in [when a person should check what the AI read](/insights/human-review-document-processing) works for payments too: set the score above which a person decides.
 
@@ -119,13 +122,13 @@ It isn't a cure for poor records. If investigators close alerts as "OK" without 
 
 | Measure | Status |
 | --- | --- |
-| Bank Act changes: policies to detect and prevent consumer-targeted fraud, staff training, consent before certain account features are switched on, a yearly report | Passed, [not in force](https://laws-lois.justice.gc.ca/eng/acts/b-1.01/nifnev.html) |
-| Regulations: [first report due 15 May 2029](https://gazette.gc.ca/rp-pr/p1/2026/2026-06-27/html/reg2-eng.html) for data from 1 January 2028. A customer's higher limit applies at once if identity is verified, otherwise the next business day | Proposed 27 June 2026. We found no final version |
-| [Consumer liability capped at $0](https://budget.canada.ca/2026/report-rapport/chap5-en.html) when someone gains unauthorized access to a bank account, unless the consumer was grossly negligent | Proposed in Budget 2026 |
+| Bank Act changes: policies to detect and prevent consumer-targeted fraud, staff training, consent before certain account features are switched on, a yearly report | Passed, [listed as not in force](https://laws-lois.justice.gc.ca/eng/acts/b-1.01/nifnev.html) |
+| Regulations: [first report due 15 May 2029](https://gazette.gc.ca/rp-pr/p1/2026/2026-06-27/html/reg2-eng.html), covering 2028. When a customer asks for a higher limit, it applies at once if the bank has verified who is asking, otherwise the next business day | Proposed 27 June 2026. We found no final version |
+| [Consumer liability capped at $0](https://budget.canada.ca/2026/report-rapport/chap5-en.html) when someone gains unauthorized access to a bank account, unless the consumer was grossly negligent | Proposed in Budget 2026. We couldn't confirm that it's in [Bill C-43](https://www.parl.ca/legisinfo/en/bill/45-1/c-43), the budget bill at House committee in December 2026 |
 
-These rules cover banks. A [federal credit union counts as a bank](https://laws-lois.justice.gc.ca/eng/acts/b-1.01/page-1.html) under the Act, but a provincial credit union doesn't. We found no matching provincial rule in our search, so ask your provincial regulator before assuming there isn't one.
+These rules cover banks. A [federal credit union counts as a bank](https://laws-lois.justice.gc.ca/eng/acts/b-1.01/page-1.html) under the Act, but a provincial credit union doesn't. We found no matching provincial rule, though a search can miss one. Regulators may still expect controls: in an older notice, British Columbia's told credit unions to [keep strengthening fraud prevention, staff training and member awareness](https://www.bcfsa.ca/about-us/news/news-release/increased-vigilance-required-scams-and-fraud-grow-more-sophisticated). Ask yours.
 
-The direction is clear enough to act on. If more of the loss moves to the institution, your average loss per case rises, the lowest acceptable precision falls, and some rules you'd drop today become worth keeping. Recording outcomes properly now also gives you the data a yearly report would need. Our article on [open banking in Canada](/insights/open-banking-canada) covers the related changes to data sharing.
+The $0 cap is about someone else getting into the account. As described in the budget, it doesn't clearly cover a customer who was tricked into sending the money. If more of the loss does move to the institution, your average loss per case rises, the lowest acceptable precision falls, and some rules you'd drop today become worth keeping. Recording outcomes properly now also gives you the data a yearly report would need. Our article on [open banking in Canada](/insights/open-banking-canada) covers the related changes to data sharing.
 
 For help with rule reviews or scoring, see our [finance page](/industries/finance).
 

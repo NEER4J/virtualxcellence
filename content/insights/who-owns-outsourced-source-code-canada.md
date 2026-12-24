@@ -20,7 +20,7 @@ sources:
   - Government of Canada, Copyright Act, section 14.1 (moral rights) | https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.1.html
   - Government of Canada, Copyright Act, section 57 (registering an assignment) | https://laws-lois.justice.gc.ca/eng/acts/C-42/section-57.html
   - Canadian Intellectual Property Office, Turning ideas into money | https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/turning-ideas-money-commercialize-your-ip-html-version
-  - Stikeman Elliott, Intellectual property clause Q&A for Canada | https://stikeman.com/-/media/files/kh-general/intellectual-property-clause-employment-qa-canada.ashx
+  - Stikeman Elliott, Intellectual property clause Q&A for Canada (employment) | https://stikeman.com/-/media/files/kh-general/intellectual-property-clause-employment-qa-canada.ashx
   - Supreme Court of Canada, Netupsky v. Dominion Bridge | https://www.canlii.org/en/ca/scc/doc/1971/1971canlii172/1971canlii172.html
   - Canadian Intellectual Property Office, Complete list of fees for copyrights | https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/complete-list-fees-copyrights
   - Government of Canada, What we heard report on copyright and generative AI | https://ised-isde.canada.ca/site/strategic-policy-sector/en/marketplace-framework-policy/consultation-copyright-age-generative-artificial-intelligence-what-we-heard-report
@@ -39,25 +39,27 @@ In Canada, the freelancer or agency that wrote your software owns the code until
 | --- | --- | --- |
 | Your employee, as part of the job | You | A moral rights waiver in the employment agreement |
 | A freelancer | The freelancer | Assignment and moral rights waiver, both signed by the freelancer |
-| Staff of a Canadian agency | The agency | Assignment from the agency, plus waivers from the staff who wrote it |
+| Employees of a Canadian agency | The agency | Assignment from the agency, plus waivers from the staff who wrote it |
 | A subcontractor of the agency | The subcontractor | Subcontractor assigns to the agency, then the agency to you |
 | Staff of an agency abroad | Depends on local law and their contracts | The same papers, plus the wording for that country |
 
-The fourth row causes the most trouble. An agency can only give you what it holds. If it used a freelancer for the payment module and never got that person's signature, your contract with the agency can't give you the payment module, however well it's written.
+An agency can only give you what it holds. If it used a freelancer for the payment module and never got that person's signature, your contract with the agency can't give you that module.
 
 ### What you do have without an assignment
 
 Canadian courts can find an implied permission to use work you paid for. In a 1971 building case, [the Supreme Court of Canada held](https://www.canlii.org/en/ca/scc/doc/1971/1971canlii172/1971canlii172.html) that paid-for engineering plans came with implied consent to copy and change them as needed to finish that building.
 
-Treat that as a fallback argument. It concerned plans for one structure, not software you want to extend for years, hand to another developer, license to customers or sell with the company.
+Treat that as a fallback argument. It concerned plans for one structure, not software you want to extend for years, hand to another developer or sell with the company.
 
 ## The four papers that settle it
 
-**1. A signed assignment.** Under section 13 an assignment is valid only if it's in writing and signed by the owner of the right or their authorized agent. [Stikeman Elliott's guidance](https://stikeman.com/-/media/files/kh-general/intellectual-property-clause-employment-qa-canada.ashx) notes that Canadian courts separate a present transfer ("hereby assigns") from a promise to transfer later ("will assign"). It adds that higher courts haven't expressly ruled on assigning work that doesn't exist yet. The practical answer is to use present wording in the contract and then have a short confirmation signed at each release, once the code exists.
+**1. A signed assignment.** Under section 13 an assignment is valid only if it's in writing and signed by the owner of the right or their authorized agent. [Stikeman Elliott's guidance](https://stikeman.com/-/media/files/kh-general/intellectual-property-clause-employment-qa-canada.ashx), written mainly about employment contracts, notes that Canadian courts separate a present transfer ("hereby assigns") from a promise to transfer later ("will assign").
+
+Assigning code that doesn't exist yet is unsettled. The same guidance says higher courts haven't expressly ruled on it, and that lower courts have enforced such clauses but may treat them as passing less than full legal title. So use present wording in the contract, then have a short confirmation signed at each release, once the code exists.
 
 **2. Moral rights waivers.** These are the author's personal rights to be credited and to object to certain changes. They [can't be assigned, only waived](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.1.html), and assigning copyright doesn't waive them. The waiver has to come from the individuals who wrote the code, so an agency can't give it on their behalf unless it has already collected it.
 
-**3. A licence to background code.** Agencies reuse their own login modules, templates and tools. They'll rarely hand over ownership, and they don't need to. Ask for a permanent, worldwide, transferable licence to use, change and have others change that code as part of your software, with no further fees. Have it listed by name.
+**3. A licence to background code.** Agencies reuse their own login modules, templates and tools. You rarely need to own those. Ask for a permanent, worldwide, transferable licence to use, change and have others change that code as part of your software, with no further fees. Have it listed by name.
 
 **4. An open-source list.** Business software usually includes free packages written by strangers. Your supplier can't assign those to you, because their authors keep the rights and set the terms. Get a list with each package, version and licence, and a promise that nothing was added whose licence would force you to publish your own code.
 
@@ -71,7 +73,7 @@ This one line decides how strong you are in a dispute. Take an example project o
 | When each invoice is paid | The code covered by the first four invoices |
 | On final payment | None of it |
 
-Suppliers don't want to give away work that's never paid for, and that's fair. Passing ownership invoice by invoice is a reasonable middle. Add a licence to use all delivered code in the meantime, and say that a dispute over one invoice doesn't hold back the rest.
+Suppliers fairly don't want to give away work that's never paid for, so passing ownership invoice by invoice is a reasonable middle. Add a licence to use all delivered code in the meantime, and say that a dispute over one invoice doesn't hold back the rest.
 
 Ownership is of little use if you can't reach the code. Have the work done in a repository on your own account from the first day.
 
@@ -91,13 +93,13 @@ A starting point for your lawyer, not for signature as it stands:
 
 ### Extra wording when the team is in India
 
-India's law also makes the employer the first owner of staff work, but its rules on assignments contain traps. Under [section 19 of India's Copyright Act](https://www.indiacode.nic.in/bitstream/123456789/1367/1/A195714.pdf), an assignment with no stated period is treated as lasting five years, one with no stated territory is presumed to cover India only, and rights not used within a year lapse unless the assignment says otherwise. Which country's rules apply can itself be argued, so state the period, the territory and that non-use doesn't end the assignment. The tax and cost side is in our [worked cost of offshore development from Canada](/insights/offshore-software-development-cost-canada).
+India's law also makes the employer the first owner of staff work, but its rules on assignments contain traps. Under [section 19 of India's Copyright Act](https://www.indiacode.nic.in/bitstream/123456789/1367/1/A195714.pdf), an assignment with no stated period is treated as lasting five years, one with no stated territory is presumed to cover India only, and rights not used within a year lapse unless the assignment says otherwise. It isn't always clear which country's rules decide ownership, so ask your lawyer, and state the period, the territory and that non-use doesn't end the assignment. For tax and cost, see our [worked cost of offshore development from Canada](/insights/offshore-software-development-cost-canada).
 
 ## How to fix it after the fact
 
-1. **List the authors.** In the repository, run `git shortlog -sne --all`. It prints everyone who committed code.
+1. **List the authors.** In the repository, run `git shortlog -sne --all`. It prints every author recorded in the history.
 2. **Match each name to a paper.** Employee, agency staff or subcontractor? Look for a signed assignment and a waiver.
-3. **Ask for a confirming assignment.** Identify the work by repository name, date and version, and refer to the original contract. Ask while you're still a customer or still owe money. It's much harder afterwards.
+3. **Ask for a confirming assignment.** Identify the work by repository name, date and version, and refer to the original contract. Ask while you're still a customer or still owe money.
 4. **Register it if the code is valuable.** Under [section 57](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-57.html), an unregistered assignment can lose to a later buyer who paid, didn't know about yours and registered first. The [federal fee was $81](https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/complete-list-fees-copyrights) as of December 2026.
 5. **If someone refuses,** price three options: pay for the assignment, accept a broad licence, or rewrite that part.
 
@@ -121,7 +123,7 @@ Canada's Copyright Act has a rule for employees, not a general rule for commissi
 
 ### Do you need source code escrow?
 
-Usually not, if you own the code and it already sits in a repository you control. Escrow, where a third party holds the code and releases it if the supplier fails, suits licensed products whose source you can't see. Check that someone tests the deposit, because an incomplete copy is no help.
+Usually not, if you own the code and it already sits in a repository you control. Escrow, where a third party holds the code and releases it if the supplier fails, suits licensed products whose source you can't see. Check that someone tests the deposit.
 
 ### Can an agency reuse my code for another client?
 

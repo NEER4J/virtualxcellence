@@ -17,14 +17,14 @@ related:
   - how-to-test-an-ai-agent
 sources:
   - UK Government, Call-Off Schedule 13, Implementation Plan and Testing | https://assets.publishing.service.gov.uk/media/68357d44e9440506ee953ad7/Call-Off_Schedule_13_-_Implementation_Plan_and_Testing_v1.0_PA.pdf
-  - Public Services and Procurement Canada, Supplemental general conditions 4002 (archived) | https://canadabuys.canada.ca/en/standard-acquisition-clauses-and-conditions-manual-4?saccid=4002
+  - Public Services and Procurement Canada, Supplemental general conditions 4002 (archived, 2008 text) | https://canadabuys.canada.ca/en/standard-acquisition-clauses-and-conditions-manual-4?saccid=4002
   - 18F, Sample Quality Assurance Surveillance Plan | https://guides.18f.gov/derisking-government-tech/resources/quality-indicators/
   - Government of Ontario, Sale of Goods Act, sections 33 and 34 | https://www.ontario.ca/laws/statute/90s01
   - TechFAR Hub, VA mobile applications case study | https://techfarhub.cio.gov/learning-center/case-studies/VA-mobile-apps-cloud-migration
 advice: legal
 ---
 
-Your contract should fix five things: the tests the software must pass, how serious a fault must be to block sign-off, how many days you have to test, who signs, and what happens if you're late. A workable opening position is no open critical or high faults, no more than five medium ones with repair dates, and payment due only against a signed certificate.
+Your contract should fix five things: the tests the software must pass, how serious a fault must be to block sign-off, how long you have to test, who signs, and what happens if you're late. A workable opening position is no open critical or high faults, no more than five medium ones with repair dates, and payment due only against a signed certificate.
 
 ## Write tests two people would judge the same way
 
@@ -49,7 +49,7 @@ Here is a full test case for one rule, laid out so you can copy it:
 | Also check | Invoice 502, for exactly $10,000.00, is approved after A alone |
 | Evidence | Screenshot of each status, and an audit log entry with both names and times |
 
-The last two rows do the most work. The boundary case settles whether "over $10,000" includes $10,000, and naming the evidence stops a debate about what somebody saw.
+The boundary case settles whether "over $10,000" includes $10,000, and naming the evidence stops a debate about what somebody saw.
 
 ### Add the checks nobody asks for until it's too late
 
@@ -68,17 +68,17 @@ Some qualities never appear in a feature list. A US government guide has [a samp
 
 The caps are examples, so set yours by the size of the release. The structure follows the [testing schedule in UK government contracts](https://assets.publishing.service.gov.uk/media/68357d44e9440506ee953ad7/Call-Off_Schedule_13_-_Implementation_Plan_and_Testing_v1.0_PA.pdf). There, any fault in the top two levels means the certificate must be refused, and lower levels are capped at a number set in the test plan. If only the cap is exceeded, the buyer may issue a conditional certificate tied to a repair plan.
 
-Say who decides the level. In that schedule it's the buyer, acting reasonably. Give each level an example, and send disagreements to two named people for a decision within three working days.
+Say who decides the level. In that schedule it's the buyer, acting reasonably, who judges whether there's a practical way around a fault. Give each level an example, and send disagreements to two named people for a decision within three working days.
 
 ## Work out the testing window instead of guessing it
 
-If the draft contract offers five or ten days, check it with your own arithmetic:
+Check any period in the draft contract with your own arithmetic:
 
 **Window = (days to run every test × 2) + days to fix**
 
 The doubling allows for running everything again after repairs, because a fix can break something that worked. Suppose you have 120 tests at 20 minutes each. That's 40 hours. Two testers who can spare four hours a day need five days. Five times two, plus five for fixing, gives **15 business days**.
 
-For comparison, [an archived Canadian federal clause for software work](https://canadabuys.canada.ca/en/standard-acquisition-clauses-and-conditions-manual-4?saccid=4002) allowed 40 days when the contract set no other period, then ten days for the buyer to describe the faults and ten for the supplier to fix them.
+For comparison, [a 2008 Canadian federal clause for software work](https://canadabuys.canada.ca/en/standard-acquisition-clauses-and-conditions-manual-4?saccid=4002), now archived, allowed 40 days when the contract set no other period, then ten days for the buyer to describe the faults and ten for the supplier to fix them.
 
 Start the clock only when all of these are true:
 
@@ -89,9 +89,9 @@ Start the clock only when all of these are true:
 
 ## Agree what happens when you're the late one
 
-Testers go on holiday, and a supplier can't wait forever for its money. So contracts often say that silence or live use counts as acceptance. This is called deemed acceptance, and it can leave you paying for software that nobody tested.
+A supplier can't wait forever for its money, so contracts often say that silence or live use counts as acceptance. This is called deemed acceptance, and it can leave you paying for software that nobody tested.
 
-Sales law has a similar idea. Ontario's [Sale of Goods Act](https://www.ontario.ca/laws/statute/90s01) treats a buyer as having accepted goods after keeping them for a reasonable time without rejecting them, although it also gives the buyer a reasonable chance to examine them. Whether custom software counts as "goods" is a question for your lawyer, so don't leave the point silent.
+Sales law has a similar idea. Ontario's [Sale of Goods Act](https://www.ontario.ca/laws/statute/90s01) treats a buyer as having accepted goods after keeping them for a reasonable time without rejecting them, or after acting as their owner. It also gives the buyer a reasonable chance to examine them first. Whether custom software counts as "goods" is a question for your lawyer, so don't leave the contract silent.
 
 A fairer version has three parts:
 
@@ -117,7 +117,7 @@ This is a starting point and needs legal review before you use it.
 >
 > **6. Use.** Live use of a Release is not acceptance unless the Customer says so in writing.
 
-Under a time and materials agreement you're buying hours, so clause 4 will need a different remedy. The choice between the two is covered in [fixed price or time and materials](/insights/fixed-price-vs-time-and-materials).
+Under a time and materials agreement you're buying hours, so clauses 3 and 4 will need different remedies. See [fixed price or time and materials](/insights/fixed-price-vs-time-and-materials).
 
 ## Link the money to the certificate
 
@@ -131,15 +131,15 @@ Split the price so that each payment follows a signature. For an example contrac
 | Final release accepted | 30% | $60,000 |
 | End of 90-day warranty | 10% | $20,000 |
 
-Holding part of each payment is an alternative. In [one US government project](https://techfarhub.cio.gov/learning-center/case-studies/VA-mobile-apps-cloud-migration) the supplier earned 75% of each accepted two-week stage, and the other 25% was kept until the first usable version was accepted.
+Holding part of each payment is an alternative. Under [one US government contract](https://techfarhub.cio.gov/learning-center/case-studies/VA-mobile-apps-cloud-migration), each accepted two-week stage paid 75% of its fixed price. The other 25% was released only if the first usable version was accepted within three months.
 
-Don't push too much to the end. A supplier that carries most of the cost will add the risk to its price or stop when cash runs short.
+Don't push too much to the end, or the supplier will price in the risk or stop when cash runs short.
 
 ### A one-page sign-off form
 
-The certificate needs only these lines: release name and version, date testing started and ended, tests run and passed, open faults by level with repair dates, decision (accepted, accepted with conditions, rejected), payment released, name, role, signature and date. If you ever need to [change vendors](/insights/software-handover-checklist), it's the record of what was delivered.
+The certificate needs these lines: release name and version, date testing started and ended, tests run and passed, open faults by level with repair dates, decision (accepted, accepted with conditions, rejected), payment released, name, role, signature and date. If you ever need to [change vendors](/insights/software-handover-checklist), it's the record of what was delivered.
 
-If part of the system uses AI, fixed expected results won't be enough, because the same question can get two different answers. Use a scored sample instead, as described in [how to test an AI agent](/insights/how-to-test-an-ai-agent). When you ask for quotes on [custom software](/services/development), send the severity table and testing window with the brief so every bidder prices the same standard.
+If part of the system uses AI, fixed expected results won't be enough, because the same question can get two different answers. Use a scored sample instead, as in [how to test an AI agent](/insights/how-to-test-an-ai-agent). When you ask for quotes on [custom software](/services/development), send the severity table and testing window with the brief so every bidder prices the same standard.
 
 ## Common questions
 

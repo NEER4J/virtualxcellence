@@ -23,17 +23,18 @@ sources:
   - CIRA, Support for .CA domains | https://www.cira.ca/en/support/
   - Apple, App transfer criteria | https://developer.apple.com/help/app-store-connect/transfer-an-app/app-transfer-criteria/
   - Google, Transfer apps to a different developer account | https://support.google.com/googleplay/android-developer/answer/6230247?hl=en
-  - Government of Canada, Bankruptcy and Insolvency Act | https://laws-lois.justice.gc.ca/eng/acts/b-3/FullText.html
+  - Government of Canada, Bankruptcy and Insolvency Act, section 72.1 | https://laws-lois.justice.gc.ca/eng/acts/b-3/FullText.html
   - Virginia IT Agency, Guidance on source code escrow | https://www.vita.virginia.gov/media/vitavirginiagov/supply-chain/pdf/Guidance-on-Source-Code-Escrow-2025-02-27.pdf
+advice: legal
 ---
 
-A software handover is finished when a developer who has never spoken to your old vendor can build, test and deploy the system from the repository and documents alone. Secure the accounts that could lock you out first, then signed ownership papers, code, data and secrets, and leave know-how for last. Allow four weeks, and hold back a payment until that test passes.
+A software handover is finished when a developer who has never spoken to your old vendor can build, test and deploy the system from the repository and documents alone. Secure the accounts that could lock you out first, then signed ownership papers, code, data and secrets, and leave know-how for last. Allow four weeks and, if your contract lets you, hold back a payment until that test passes.
 
 ## Before you give notice, find out what you control
 
 Do this quietly, ideally a week before the conversation. For each account below, answer one question: if the vendor stopped replying tomorrow, could someone on your payroll sign in and reset the password?
 
-Log in yourself. "It's all in your name" isn't evidence. Where the answer is no, move that item before anything else, while everyone is still on good terms.
+Log in yourself. "It's all in your name" isn't evidence. Where the answer is no, move that item first, while everyone is on good terms.
 
 ## The checklist, in order of risk
 
@@ -92,7 +93,7 @@ Give a developer from the new team a clean laptop, access to the repository and 
 7. Restore last night's backup into a separate database.
 8. Point to where an error from step 5 would have been logged.
 
-Any step that needs a message to the old vendor is a fail for that step. Fix the document, not just the problem, and run the step again. If the whole test takes more than two working days, the documents aren't good enough yet. If it can't be passed at all, you have a different decision to make: [whether to rewrite or modernize the application](/insights/rewrite-vs-modernize-legacy-application).
+Any step that needs a message to the old vendor is a fail for that step. Fix the document, not just the problem, and run the step again. If the whole test takes more than two working days, the documents aren't good enough yet. If it can't be passed at all, decide [whether to rewrite or modernize the application](/insights/rewrite-vs-modernize-legacy-application).
 
 ## A four-week overlap
 
@@ -103,11 +104,11 @@ Any step that needs a message to the old vendor is a fail for that step. Fix the
 | 3 | Fixes gaps, records walk-throughs | Makes a small live release while the old vendor watches | Approve the release |
 | 4 | Answers questions only | Repeats the test alone, takes support calls | Sign off, rotate secrets, release the holdback |
 
-Avoid new features during these weeks. For a small website, two weeks can do. For a system with several integrations or no automated tests, plan six to eight. Use the final week to agree the [yearly maintenance budget](/insights/software-maintenance-cost) with the new team, now that they've seen the code.
+Avoid new features during these weeks. For a small website, two weeks can do. For a system with several integrations or no automated tests, plan six to eight. In the final week, agree the [yearly maintenance budget](/insights/software-maintenance-cost) with the new team.
 
 ## Which passwords and keys to change
 
-GitHub says webhooks, secrets and deploy keys [stay with a repository after a transfer](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository), and that a deploy key [stays active even when the person who created it is removed](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys). So moving a repository doesn't close the door, and neither does changing personal passwords.
+If your code is on GitHub, webhooks, secrets and deploy keys [stay with a repository after a transfer](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository), and a deploy key [stays active even when the person who created it is removed](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys). So moving a repository doesn't close the door, and neither does changing personal passwords.
 
 Change these on the last day, in this order. If the parting is hostile, do it as soon as you have copies of everything.
 
@@ -132,9 +133,9 @@ For your next contract, ask for the handover duty, the price of exit help and th
 
 **Hostile.** Copy everything you can lawfully reach, today: code, database, files, tickets and email. Don't use logins you weren't given, since that can put you in the wrong. Then write to a director, not the project manager, with a short dated list and an offer to pay for the time. If there's no reply within a week, bring in a lawyer. Have the new team check whether the live system can be rebuilt from what you hold.
 
-**Insolvent.** Contact the trustee or receiver in writing straight away, with your contract and a list of what's yours. Canada's [Bankruptcy and Insolvency Act](https://laws-lois.justice.gc.ca/eng/acts/b-3/FullText.html) lets a licensee keep using licensed intellectual property after a trustee disclaims the agreement or sells the rights, as long as the licensee keeps meeting its own obligations. That protects your right to use the software. It doesn't put the source code in your hands, which is why the first table matters.
+**Insolvent.** Contact the trustee or receiver in writing straight away, with your contract and a list of what's yours. In a bankruptcy, section 72.1 of Canada's [Bankruptcy and Insolvency Act](https://laws-lois.justice.gc.ca/eng/acts/b-3/FullText.html) lets a licensee keep using licensed intellectual property after a trustee disclaims the agreement or sells the rights, as long as the licensee keeps meeting its own obligations. That protects a right to use the software. It doesn't put the source code in your hands, which is why the first table matters. Get a lawyer involved early.
 
-If the product is licensed rather than owned, look for an escrow clause. One US example, [Virginia's state guidance](https://www.vita.virginia.gov/media/vitavirginiagov/supply-chain/pdf/Guidance-on-Source-Code-Escrow-2025-02-27.pdf), suggests releasing the code after 60 days of missed support or on bankruptcy, and testing that the deposit compiles.
+If the product is licensed rather than owned, look for an escrow clause. One US example, [Virginia's state guidance](https://www.vita.virginia.gov/media/vitavirginiagov/supply-chain/pdf/Guidance-on-Source-Code-Escrow-2025-02-27.pdf), suggests having the code released after 60 days of missed support or on bankruptcy, and testing that the deposit compiles.
 
 ## Common questions
 
@@ -152,4 +153,4 @@ No standing access. If you've agreed to a few weeks of questions by email, that 
 
 ### What if there are no documents at all?
 
-Have the vendor record screen walk-throughs of setup, deployment, routine jobs and the riskiest code while they're still paid to help. Then ask the new team to write the documents from those recordings and correct them during the test. It shows what the new team has understood.
+Have the vendor record screen walk-throughs of setup, deployment, routine jobs and the riskiest code while they're still paid to help. Then ask the new team to write the documents from those recordings and correct them during the test.

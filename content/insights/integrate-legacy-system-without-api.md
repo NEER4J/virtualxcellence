@@ -28,7 +28,7 @@ sources:
   - Apache Camel, FTP component | https://camel.apache.org/ftp.html
 ---
 
-Work through five options in this order: the vendor's own export, a read-only copy of the database, a scheduled file, a small wrapper service, and screen automation last. Each one is worth trying only when the one before it falls short. If you need a third connection to the same old system, stop and price its replacement.
+Work through five options in this order: the vendor's own export, a read-only copy of the database, a scheduled file, a small wrapper service, and screen automation last. Each one is worth trying only when the one before it falls short. As a rule of thumb, if you need a third connection to the same old system, price its replacement first.
 
 ## Three questions that cut the list down
 
@@ -59,14 +59,14 @@ Effort figures are planning estimates for one connection by an experienced team,
 > 4. Can you send a description of the tables?
 > 5. What will change in your next two releases?
 
-Question 3 surprises people. Business software is often sold with a restricted database licence. SAP's terms, for example, say that reaching the information in a bundled database [may require a full licence for that database](https://assets.cdn.sap.com/agreements/product-use-and-support-terms/sur/sap-software-use-rights-english-v7-2024.pdf).
+Question 3 surprises people. Business software is often sold with a restricted database licence. SAP's July 2024 terms, for example, say that reaching the information in a bundled database [may require a full licence for that database](https://assets.cdn.sap.com/agreements/product-use-and-support-terms/sur/sap-software-use-rights-english-v7-2024.pdf).
 
 ## 2. Read a copy of the database, not the original
 
 A heavy query on the live system can slow down the people using it. There are two safer ways:
 
 - **Restore last night's backup on another server and read that.** It's simple, it works for most databases, and it proves every day that your backup restores.
-- **Read from a live secondary copy.** On SQL Server, the lag is [often only a few seconds](https://learn.microsoft.com/en-us/sql/database-engine/availability-groups/windows/active-secondaries-readable-secondary-replicas-always-on-availability-groups?view=sql-server-ver17).
+- **Read from a live secondary copy.** Check first that your edition and licence allow a readable one. On SQL Server, the lag is [often only a few seconds](https://learn.microsoft.com/en-us/sql/database-engine/availability-groups/windows/active-secondaries-readable-secondary-replicas-always-on-availability-groups?view=sql-server-ver17).
 
 Use an account that can only read. Put views on top, so "CUSTMAST.CM_FLG3" becomes "credit hold" in one place. To pick up only what changed, look for a reliable modified date, or use a built-in feature such as SQL Server's [change tracking](https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-tracking-sql-server?view=sql-server-ver17), which records which rows changed. Turning that on alters the live database, so clear it with the vendor first.
 
@@ -81,7 +81,7 @@ A file dropped in a folder every hour is an old method and a good one. Most fail
 
 ## 4. Put a wrapper in front
 
-A wrapper is a small service that speaks a modern API to the outside and whatever the old system understands on the inside: an import folder, a stored procedure, a command-line tool. Architects call it an anti-corruption layer. New systems never learn how the old one works, so you can replace it later without touching them. Microsoft's guidance is plain about the price: the layer [adds delay and one more service to maintain](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig). Keep business rules out of it.
+A wrapper is a small service that speaks a modern API to the outside and whatever the old system understands on the inside: an import folder, a stored procedure, a command-line tool. Architects call it an anti-corruption layer. New systems never learn how the old one works, so you can later [replace it a piece at a time](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) without touching them. The price is a little delay and one more service to look after. Keep business rules out of it.
 
 An example cost, at C$130 an hour:
 
@@ -130,7 +130,7 @@ Compare three years of each path. This example uses invented figures in Canadian
 | Setup and data migration | 0 | 70,000 |
 | **Total** | **111,200** | **168,000** |
 
-Keeping it wins, for now. Add a second connection at C$25,000 and a forced server upgrade at C$30,000, and the gap almost disappears: C$166,200 against C$168,000. So use this rule: **bridge the first connection, wrap the second, and price a replacement at the third.** Go straight to replacement if the vendor has closed or the system no longer gets security fixes. Our guide on whether to [rewrite or modernize](/insights/rewrite-vs-modernize-legacy-application) covers that decision.
+The upkeep line is 60 hours a year at C$130. Keeping the old system wins, for now. Add a second connection that costs C$25,000 more than it would on the new product, plus a forced server upgrade at C$30,000, and the gap almost disappears: C$166,200 against C$168,000. That's the reasoning behind our rule of thumb: **bridge the first connection, wrap the second, and price a replacement at the third.** Go straight to replacement if the vendor has closed or the system no longer gets security fixes. Our guide on whether to [rewrite or modernize](/insights/rewrite-vs-modernize-legacy-application) covers that decision.
 
 If you'd like help choosing, our [integration service](/services/integration-and-professional-services) starts with the vendor questions above.
 
@@ -146,4 +146,4 @@ It's good as a stopgap and for screens that never change. It's a poor base for a
 
 ### What if the vendor has gone out of business?
 
-You can still read the data, so start by copying it somewhere safe and documenting the tables. Avoid building anything that writes back. Without a vendor, nobody can fix the system if a connection damages it, which makes replacement the better use of the money.
+You can usually still read the data, so start by copying it somewhere safe and documenting the tables. Avoid building anything that writes back. Without a vendor, nobody can fix the system if a connection damages it, which makes replacement the better use of the money.

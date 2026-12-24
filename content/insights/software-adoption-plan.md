@@ -43,7 +43,7 @@ Work through the causes in the order shown. Enforcing a broken process is worse 
 
 ## Why "book more training" is usually the wrong first move
 
-Canada's federal pay system is one of the best-documented examples. In 2018 the Auditor General reported that departments found the training [inadequate, generic and incomplete](https://www2.oag-bvg.gc.ca/internet/English/parl_oag_201805_01_e_43033.html), delivered through presentations when a practice version of the software would have served better. A separate review for the Treasury Board said lessons built on paper and screenshots were [too far from the real system to be of value](https://www.canada.ca/en/treasury-board-secretariat/corporate/reports/lessons-learned-transformation-pay-administration-initiative.html).
+Canada's federal pay system is one of the best-documented examples. In 2018 the Auditor General reported that departments found the training [inadequate, generic and incomplete](https://www2.oag-bvg.gc.ca/internet/English/parl_oag_201805_01_e_43033.html), delivered through classroom or web presentations instead of a demonstration version of the software. A separate review for the Treasury Board said much of the training was built on paper and screenshots, which was [too far from the real system to be of value](https://www.canada.ca/en/treasury-board-secretariat/corporate/reports/lessons-learned-transformation-pay-administration-initiative.html).
 
 But training wasn't the main lesson. The Auditor General's 2026 report says what the government learned was to [simplify the pay rules before launching a new system](https://www.canada.ca/en/auditor-general/our-work/audit-reports/auditor-general-report-2026-modernizing-pay-system.html). That's cause one in the table, and no course can fix it.
 
@@ -85,7 +85,7 @@ Super users make or break days 21 to 30. Choose the person colleagues already as
 
 ## A rule for closing the old system
 
-Close it when all five of these are true. Four out of five means wait.
+Close it when all five of these are true. Four out of five means wait. The numbers are a rule of thumb, not a published standard, so tighten them for anything that pays people or bills customers.
 
 1. At least 95% of work has gone through the new system for two weeks running.
 2. One full month-end has closed without anyone opening the old one.
@@ -105,7 +105,7 @@ If the software can't do something the supplier promised, that isn't an adoption
 
 ### Should we run both systems side by side?
 
-Only for a fixed period with a printed end date. Running both doubles the work, so people quietly choose one, and it's usually the one they know. Keep the overlap to one month-end where you can. Payroll is an exception, because a wrong payslip hurts people directly.
+Only for a fixed period with a printed end date. Running both doubles the work, so people quietly choose one, and it's usually the one they know. Keep the overlap to one month-end where you can. Payroll is the exception: run both and compare the results until they match, because a wrong payslip hurts people directly.
 
 ### How many super users do we need?
 

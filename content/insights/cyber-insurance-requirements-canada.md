@@ -11,7 +11,7 @@ takeaways:
   - No national standard exists. Each insurer writes its own form, but the same five controls come up again and again.
   - Say yes only if it's true for every system the question names, on the day you sign, and you can show it.
   - A half-finished control needs a written note with what's covered, what isn't, and the date you'll finish.
-  - Start 90 days out. The restore test and the last administrator accounts are what usually run late.
+  - Start 90 days out, so there's time for a real restore test and for the last few administrator accounts.
 related:
   - mfa-for-employees-without-phones
   - ransomware-tabletop-exercise
@@ -20,6 +20,7 @@ related:
 sources:
   - Insurance Bureau of Canada, The Canadian Cyber Insurance Market (2026) | https://assets.ibc.ca/f/339220/x/18b488bdaf/the-canadian-cyber-insurance-market-2026.pdf
   - Beazley, Canadian information security application form | https://www.beazley.com/globalassets/product-documents/application/beazley-cyber-infosec-app-ca.pdf
+  - Markel, Canadian cyber proposal form | https://content.markel.com/api/public/content/Markel-cyber-360-canada-proposal-form
   - Coalition, Information needed to quote a policy (US and Canada) | https://help.coalitioninc.com/hc/en-us/articles/7665931229851-Our-Application-What-information-do-I-need-to-quote-a-policy-with-Coalition
   - Civil Code of Québec, articles 2408 to 2411 and 2466 | https://www.legisquebec.gouv.qc.ca/en/pdf/cs/CCQ-1991.pdf
   - Canadian Centre for Cyber Security, Baseline controls for small and medium organizations | https://www.cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations
@@ -30,7 +31,7 @@ Canada has no single list of cyber insurance requirements. Each insurer sets its
 
 ## What each question is really asking
 
-The left column paraphrases questions that appear on real forms, including [one insurer's Canadian application](https://www.beazley.com/globalassets/product-documents/application/beazley-cyber-infosec-app-ca.pdf), [another's list for US and Canadian applicants](https://help.coalitioninc.com/hc/en-us/articles/7665931229851-Our-Application-What-information-do-I-need-to-quote-a-policy-with-Coalition) and [a US state's collection of underwriting questions](https://www.in.gov/cybersecurity/education/cyber-law-and-insurance/cyber-insurance-toolkit/underwriting-security-controls-questions-resources/). Yours will be worded differently, so match by meaning.
+The left column paraphrases questions that appear on real forms, including Canadian applications from [one insurer](https://www.beazley.com/globalassets/product-documents/application/beazley-cyber-infosec-app-ca.pdf) and [another](https://content.markel.com/api/public/content/Markel-cyber-360-canada-proposal-form), [a third's list for US and Canadian applicants](https://help.coalitioninc.com/hc/en-us/articles/7665931229851-Our-Application-What-information-do-I-need-to-quote-a-policy-with-Coalition) and [a US state's collection of underwriting questions](https://www.in.gov/cybersecurity/education/cyber-law-and-insurance/cyber-insurance-toolkit/underwriting-security-controls-questions-resources/). Yours will be worded differently, so match by meaning.
 
 | The question | What it's really asking | Proof to keep, with a date on it | Who holds it |
 | --- | --- | --- | --- |
@@ -45,7 +46,7 @@ The left column paraphrases questions that appear on real forms, including [one 
 | Do you verify payment changes? | Does someone call a known number before bank details change? | Written procedure and two recent call-back records | Finance |
 | Do you run unsupported software? | Which systems no longer get fixes, and what surrounds them? | Inventory with end-of-support dates and how each is isolated | IT |
 
-Two of those forms show how specific this gets. One asks whether you've restored key servers from backup in the last six months. The other asks whether you confirm transfer requests over US$25,000 through a second channel.
+Two of those lists show how specific this gets. One asks whether you've tested restoring key servers from backup in the last six months. Another asks whether you confirm transfer requests over $25,000 through a second channel, without saying in which currency.
 
 A gap that's easy to miss in the MFA rows is staff who share terminals or have no phone. There are [workable methods for them](/insights/mfa-for-employees-without-phones), so don't write them off as an exception.
 
@@ -63,7 +64,7 @@ Send notes through your broker and ask for written confirmation that the insurer
 
 ### Why precision matters
 
-In a 2022 US case, a company answered yes to requiring MFA for administrative access. After a ransomware attack, its insurer said servers weren't covered by MFA and asked a court to cancel the US$1 million policy. The two sides [agreed to cancel it](https://www.insurancejournal.com/news/national/2022/08/30/682564.htm), so no judge ruled on the point. The company was left without cover for that attack.
+In a 2022 US case, a company answered yes to requiring MFA for administrative access. After a ransomware attack, its insurer said servers weren't covered by MFA and asked a court to cancel the US$1 million policy. The two sides [agreed to cancel it](https://www.insurancejournal.com/news/national/2022/08/30/682564.htm), with no cover left for past, present or future claims, according to press reports. No judge ruled on the point.
 
 Quebec writes the duty into law. The Civil Code requires a client to [disclose known facts](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/CCQ-1991.pdf) that could materially affect the premium, the assessment of the risk or the decision to insure (article 2408). A misstatement can let the insurer seek to void the contract (2410). For property and liability cover, it may pay only part of a claim instead, unless the client acted in bad faith or the insurer proves it would never have taken the risk (2411). Other provinces have their own statutes and case law, so ask your broker or lawyer which rules apply to you.
 
@@ -81,7 +82,7 @@ Quebec writes the duty into law. The Civil Code requires a client to [disclose k
 4. Endpoint detection on servers, then on everything else.
 5. A short incident plan and [a two-hour rehearsal](/insights/ransomware-tabletop-exercise).
 
-The first two limit damage the most and usually cost more attention than money. New tools bought in the last month rarely cover every machine in time, so describe them as in progress.
+The first two are often changes to systems you already own rather than new purchases. If a new tool won't reach every machine before you sign, describe it as in progress.
 
 **Days 30 to 14: submit.** Send answers, notes and a short cover letter on what improved this year. Ask your broker to approach more than one insurer. The Insurance Bureau's report describes a [more stable market](https://www.ibc.ca/news-insights/in-focus/canada-s-cyber-insurance-market-stabilizes-as-ai-enabled-risks-grow-more-complex) in which terms are tied more closely to the strength of your controls, so good evidence is worth showing around.
 
@@ -99,7 +100,7 @@ Don't delay the application to look better, and don't let cover lapse while you 
 
 ### Is MFA required for cyber insurance in Canada?
 
-No law requires it for a policy, as far as we could find. In practice insurers usually expect it, and some won't quote without it on email, remote access and administrator accounts. Ask your broker which insurers will consider a dated plan if yours isn't finished.
+We found no law that requires it for a policy. In practice insurers [typically expect it](https://assets.ibc.ca/f/339220/x/18b488bdaf/the-canadian-cyber-insurance-market-2026.pdf), and the forms above ask about email, remote access and administrator accounts separately. Ask your broker which insurers will consider a dated plan if yours isn't finished.
 
 ### Can a claim be denied over a wrong answer?
 
@@ -111,4 +112,4 @@ An officer who can bind the company, after reading each answer with the person w
 
 ### Does the insurer choose who helps us after an attack?
 
-Often there's an approved list of lawyers and investigators, and work by anyone else may not be paid for. Check before renewal. If you want your existing provider approved, ask then, and write the claims number in your incident plan.
+It depends on the policy, so ask before renewal. Does it limit which lawyers and investigators it will pay for, and do you need consent before hiring one? If you want your existing provider approved, ask then, and write the claims number in your incident plan.

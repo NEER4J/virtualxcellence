@@ -53,7 +53,7 @@ Two rows deserve a comment.
 
 **Billing address.** Salespeople will object, because they hear about moves first. Give them a "request a change" button that sends the new address to finance. Don't give them the field.
 
-**Marketing consent.** Never let an overnight copy bring back a "yes" that someone withdrew. In Canada, an unsubscribe request must be honoured [within 10 business days](https://crtc.gc.ca/eng/com500/faq500.htm), and the sender has to be able to prove consent.
+**Marketing consent.** Never let an overnight copy bring back a "yes" that someone withdrew. In Canada, an unsubscribe request must be honoured [within 10 business days at the latest](https://crtc.gc.ca/eng/com500/faq500.htm), and the sender has to be able to prove consent.
 
 ### When does a prospect enter the ERP?
 
@@ -82,7 +82,7 @@ Compare cleaned copies, not raw text. Use lower case, remove punctuation, drop e
 - **Under 50:** leave them separate.
 - **Two different tax numbers:** never link automatically, whatever the score.
 
-These points are a starting set. Test them on 200 pairs you've checked by hand, then adjust.
+These points are our suggested starting set, not a published standard. Test them on 200 pairs you've checked by hand, then adjust.
 
 ### A worked duplicate
 
@@ -100,7 +100,7 @@ After linking, decide which value survives in each field. Oracle's guidance sepa
 
 ### Built-in matching has limits
 
-- Salesforce's standard account rule relies on the [name plus a city or postal code](https://help.salesforce.com/s/articleView?language=en_US&id=sales.matching_rules_standard_account_rule.htm&type=5). Without one of those, [exact duplicates can get through](https://help.salesforce.com/s/articleView?id=000386375&language=en_US&type=1).
+- Salesforce's standard account rule finds candidates mainly by [name plus a city or postal code](https://help.salesforce.com/s/articleView?language=en_US&id=sales.matching_rules_standard_account_rule.htm&type=5). Without one of those, [exact duplicates can get through](https://help.salesforce.com/s/articleView?id=000386375&language=en_US&type=1).
 - Its fuzzy matching [handles Latin characters only](https://help.salesforce.com/s/articleView?id=sf.matching_rules_matching_methods.htm&language=en_US&type=5). For Arabic names, match on the tax number.
 - Zoho's create-or-update call checks accounts [by account name unless you name another field](https://www.zoho.com/crm/developer/docs/api/v8/upsert-records.html). Store the ERP customer number as a unique field and match on that.
 
@@ -129,7 +129,7 @@ Real-time costs more to build and fails in front of users, so use it for a short
 
 Set one more rule for the mapping: a blank never overwrites a value. Many clean-ups are undone by an empty field that syncs overnight.
 
-With two systems, this table is all the "master data" tooling you need. A separate master data product makes sense when four or more systems create customers. If your CRM is Zoho and your ERP is SAP, the [connection options and limits](/insights/zoho-crm-sap-integration) come next. Saudi entities should fix addresses and VAT numbers first, since [ZATCA's invoice rules](/insights/zatca-phase-2-erp-integration) depend on them. We can run the matching and build the sync as part of our [integration service](/services/integration-and-professional-services).
+With two systems, this table usually does the job of a master data product. Consider buying one when four or more systems create customers. If your CRM is Zoho and your ERP is SAP, the [connection options and limits](/insights/zoho-crm-sap-integration) come next. Saudi entities should fix addresses and VAT numbers first, since [ZATCA's invoice rules](/insights/zatca-phase-2-erp-integration) depend on them. We can run the matching and build the sync as part of our [integration service](/services/integration-and-professional-services).
 
 ## Common questions
 

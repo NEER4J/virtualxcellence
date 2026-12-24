@@ -27,13 +27,13 @@ sources:
   - Schneider Electric, Open-circuited current transformer hazards | https://www.se.com/us/en/faqs/FA125574/
 ---
 
-You don't have to replace an old machine, or its controls, to know when it runs. If it has a modern controller, read the data the controller already offers. If it has only a PLC, read that through a gateway. If it has neither, clip a sensor to its power cable or signal light. The hardware is the easy part. Agreeing what "running" means takes longer.
+You don't have to replace an old machine, or its controls, to know when it runs. If it has a modern controller, read the data the controller already offers. If it has only a PLC, read that through a gateway. If it has neither, clip a sensor to its power cable or signal light. The hardware is often the easy part. Agree early on what "running" means.
 
 ## Find the route for each machine
 
 Walk the floor with this list and stop at the first yes.
 
-1. **Does the controller offer MTConnect or OPC UA?** Look in the manual or on the options page of the control. Use it. Some makers sell this as an option, so ask for the price of switching it on.
+1. **Does the controller offer MTConnect or OPC UA?** If so, use it. Some makers sell this as an option, so ask for the price of switching it on.
 2. **Is there a PLC with a network or serial port?** A PLC is the small industrial computer that runs the machine's logic. Use a gateway, a box that reads values from the PLC and passes them on in a standard format.
 3. **Is there a signal light, or a motor that works harder when the machine is producing?** Read the light, or clamp a current sensor around one power cable.
 4. **None of these?** Use a proximity sensor or light beam to count parts or strokes, or a button panel for the operator. For a machine used twice a week, a paper log is fine.
@@ -51,13 +51,13 @@ A fifth option, replacing the control system, is a different project. Do that be
 | Proximity sensor or light beam | Count and cycle time | Good or bad parts | No |
 | Operator buttons | Reasons for stops | Short stops, which people forget to enter | No |
 
-Two cheap methods together often beat one expensive one. A clamp plus four reason buttons (waiting for material, set-up, breakdown, no operator) answers most of the questions a plant manager asks in the first year.
+Two cheap methods together often beat one expensive one. A clamp plus four reason buttons (waiting for material, set-up, breakdown, no operator) answers the first two questions: how long did it run, and why did it stop?
 
 Check colours with the operators. There's no guarantee that yellow means the same on two machines of different ages.
 
 ### MTConnect or OPC UA?
 
-MTConnect was made for machine tools and gives data a common vocabulary. Its interface is [read-only and has no effect on the equipment](https://docs.mtconnect.org/MBSD_MTConnect_Part_1_2-5-0.pdf), which makes the safety conversation easier. The standard also allows for an *adapter*, hardware or software that translates an older machine's data. The US test bed run by NIST connected its machines this way, with [adapters on the controller or on a separate computer](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.200-2.pdf).
+MTConnect was made for machine tools and gives data a common vocabulary. Its interface is [read-only and has no effect on the equipment](https://docs.mtconnect.org/MBSD_MTConnect_Part_1_2-5-0.pdf), which makes the safety conversation easier. The standard also allows for an *adapter*, hardware or software that translates a machine's own data into the standard form, which is how older machines usually join. The US test bed run by NIST connected its machines this way, with [adapters on the controller or on a separate computer](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.200-2.pdf).
 
 OPC UA covers all kinds of equipment, not only machine tools. It can also write values and run commands if the server allows it. So if you use it, ask for an account that can only read. If both are available on a machine tool, choose the one your monitoring software already supports.
 
@@ -95,7 +95,7 @@ Old controllers were built for a closed room. Many have weak passwords or none, 
 3. **No route from the internet.** The first item on the US cybersecurity agency's list for industrial equipment is to [remove its connections to the public internet](https://www.cisa.gov/resources-tools/resources/primary-mitigations-reduce-cyber-threats-operational-technology). That includes the cellular modem a supplier installed years ago.
 4. **Plan the change.** Canada's Cyber Centre warns that older plant networks are often flat, and [dividing them can disrupt production](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-non-state-activity-targeting-canadian-operational-technology). Do it during a shutdown, with a way back.
 
-Clamps, light sensors and proximity sensors have an advantage here. They aren't connected to the controls at all, so a problem with the monitoring system can't reach the machine. For a machine with an old, fragile controller, that can be reason enough to choose them.
+Clamps, light sensors and proximity sensors have an advantage here. They aren't connected to the controls at all, so a problem with the monitoring system can't reach the machine.
 
 ## Cost worksheet to fill in
 
@@ -114,15 +114,15 @@ We haven't listed prices, because we couldn't find a published figure that would
 | Software and storage, per year | ____ | ____ | ____ |
 | Support and spare parts, per year | ____ | ____ | ____ |
 
-Get the price for one machine of each type first. Installing the first is slow and the fifth is quick, so a per-machine average taken from a pilot will be too high for the rest.
+Get the price for one machine of each type first. The first installation is usually the slowest, so an average taken from a pilot will probably be too high for the rest.
 
 ## Prove the numbers before you publish them
 
 Start with three machines, one of each type. For two weeks, ask operators to write down every stop longer than five minutes. Then compare the sensor's running hours with the written log, day by day.
 
-Accept a machine when the two agree within 5% on eight days out of ten. If they don't, look for the usual causes: warm-up counted as work, a second motor on the same cable, clocks that disagree, or breaks not in the shift plan. People stop trusting a dashboard after one wrong figure in a meeting, so this fortnight is worth the wait.
+A reasonable test, which you can tighten, is to accept a machine when the two agree within 5% on eight working days out of ten. If they don't, look for the usual causes: many stops too short to be written down, warm-up counted as work, a second motor on the same cable, clocks that disagree, or breaks not in the shift plan. One wrong figure in a meeting can cost a dashboard its credibility, so the two weeks are worth the wait.
 
-Once run time is reliable, decide what it's for. If the aim is fewer breakdowns, check first whether [predictive maintenance would pay on that machine](/insights/predictive-maintenance-roi). If the aim is feeding an old production system with no API, see [how to connect a legacy system](/insights/integrate-legacy-system-without-api). Our [manufacturing page](/industries/manufacturing) starts from the same place: sensors or gateways on what you have, before any talk of replacement.
+Once run time is reliable, decide what it's for. If the aim is fewer breakdowns, check first whether [predictive maintenance would pay on that machine](/insights/predictive-maintenance-roi). If the aim is feeding an old production system with no API, see [how to connect a legacy system](/insights/integrate-legacy-system-without-api). Our [manufacturing page](/industries/manufacturing) starts from the same idea: add a sensor before you buy a new machine.
 
 ## Common questions
 

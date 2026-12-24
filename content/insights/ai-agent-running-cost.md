@@ -7,8 +7,8 @@ query: AI agent running cost per month
 page: /services/ai-automation
 image: tower
 takeaways:
-  - A 3,000-request service desk agent comes to about US$6,400 a month in our example, between a best case of $2,600 and a bad case of $14,650.
-  - The AI model was 3% of the likely bill. People checking and correcting its work were 39%.
+  - A 3,000-request service desk agent comes to about US$6,400 a month in this invented example, between a best case of $2,600 and a bad case of $14,650.
+  - The AI model is 3% of the likely bill. People checking and correcting its work are 39%.
   - The same 3,000 requests cost from $810 to $6,000 a month in platform fees, depending on the pricing unit.
   - Cap total monthly spend and the number of steps per request. A low unit price won't limit the bill.
 related:
@@ -25,6 +25,7 @@ sources:
   - Intercom, Fin pricing by outcome | https://fin.ai/help/en/articles/13975800-fin-pricing-outcomes
   - Anthropic, Claude API pricing | https://platform.claude.com/docs/en/about-claude/pricing
   - Gartner, agentic AI project forecast, June 2025 | https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
+advice: legal
 ---
 A service desk agent that handles 3,000 requests a month costs about US$6,400 a month to run in the example below: roughly $2,600 if it goes well and $14,650 if it goes badly. The AI model itself is the smallest line. Most of the bill is people, either checking the agent's work or keeping it working.
 
@@ -65,13 +66,19 @@ Count only the extra time the agent creates in the review line. If a person woul
 
 One request isn't one call. The agent may call the model to understand the question, again to search, again to act and again to reply. It sends its instructions and the conversation so far each time, which is why input grows quickly.
 
-The likely case has four calls of 6,000 input and 400 output tokens. We used a mid-range model at [$2 per million input tokens and $10 per million output](https://platform.claude.com/docs/en/about-claude/pricing), as listed in December 2026. That's 6.4 cents a request. The bad case has ten calls of 15,000 tokens, because the agent retries and reads long documents, and costs 35 cents.
+We used a mid-range model at [$2 per million input tokens and $10 per million output](https://platform.claude.com/docs/en/about-claude/pricing), as listed by Anthropic in December 2026, and ignored its discounts for repeated text.
+
+| Case | Calls per request | Input tokens per call | Output tokens per call | Cost per request |
+| --- | --- | --- | --- | --- |
+| Best | 3 | 4,000 | 300 | 3.3 cents |
+| Likely | 4 | 6,000 | 400 | 6.4 cents |
+| Bad: the agent retries and reads long documents | 10 | 15,000 | 500 | 35 cents |
 
 The same provider's small model costs about a twentieth as much. Switching would save about $180 a month here. If it also raised the review rate from 25% to 30%, it would add $500. Judge a cheaper model by its effect on review. [Running your own model](/insights/private-llm-vs-api-cost) is a separate calculation that starts to matter at much higher volumes.
 
 ## The same work, priced four ways
 
-If you buy a packaged agent, lines 1 and 2 are bundled into a unit price. These are published list prices before other licences and discounts, checked in December 2026. The per-conversation price dates from May 2025, so ask for the current one. "Simple" means three actions per request, "complicated" eight. We assume 60% of requests are resolved.
+If you buy a packaged agent, lines 1 and 2 are bundled into a unit price. These are published list prices as of December 2026, before other licences and discounts. The exception is the per-conversation price, which dates from May 2025, so ask for the current one. "Simple" means three actions per request, "complicated" eight. We assume 60% of requests are resolved.
 
 | Pricing unit | List price | Simple | Complicated |
 | --- | --- | --- | --- |
