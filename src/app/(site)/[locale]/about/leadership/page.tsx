@@ -1,3 +1,4 @@
+import { companyBoxes, withPhotos } from "@/content/landing/plans";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { Band, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
@@ -25,7 +26,7 @@ const LeadershipPage = async ({ params }: Props) => {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero note={false} hero={t.hero} trail={[{ label: c.pages.about.crumb, href: "/about" }, { label: t.crumb, href: "/about/leadership" }]}>
+        <LandingHero note={false} hero={withPhotos(t.hero, companyBoxes.leadership)} trail={[{ label: c.pages.about.crumb, href: "/about" }, { label: t.crumb, href: "/about/leadership" }]}>
           <EnquireButton>{t.request}</EnquireButton>
         </LandingHero>
         {leaders.length > 0 ? (

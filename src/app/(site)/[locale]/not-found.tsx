@@ -1,3 +1,4 @@
+import { companyBoxes, withPhotos } from "@/content/landing/plans";
 import FooterSection from "@/components/Home/FooterSection";
 import { LandingHero } from "@/components/landing/sections";
 import { Button } from "@/components/site/ui";
@@ -9,7 +10,7 @@ export default function NotFound() {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero hero={t.hero}>
+        <LandingHero hero={withPhotos(t.hero, companyBoxes.notFound)}>
           <Button href="/">{t.home}</Button>
           <Button href="/sitemap" variant="glass">{t.all}</Button>
         </LandingHero>

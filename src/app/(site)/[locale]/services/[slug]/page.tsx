@@ -7,7 +7,7 @@ import { Collage, ShiftShow, Showcase, StripSteps, TrackSteps } from "@/componen
 import Try from "@/components/landing/try/Try";
 import { Aside, Faq, PhotoLinks, type PhotoLink } from "@/components/site/blocks";
 import { Button, DefinitionGrid } from "@/components/site/ui";
-import { servicePlans } from "@/content/landing/plans";
+import { servicePlans, withPhotos } from "@/content/landing/plans";
 import type { SectionKey } from "@/content/landing/types";
 import { servicePhotos, solutionHeaders } from "@/content/media";
 import { bundles, findService, solutionForService, type Content } from "@/content";
@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero hero={l.hero} trail={[{ label: t.crumb, href: "/solutions" }, ...(parent ? [{ label: parent.title, href: `/solutions/${parent.slug}` }] : []), { label: s.title, href: path }]}>
+        <LandingHero hero={withPhotos(l.hero, plan.boxes)} trail={[{ label: t.crumb, href: "/solutions" }, ...(parent ? [{ label: parent.title, href: `/solutions/${parent.slug}` }] : []), { label: s.title, href: path }]}>
           <EnquireButton />
           <Button href="/work" variant="glass">{c.ui.exploreWork}</Button>
         </LandingHero>

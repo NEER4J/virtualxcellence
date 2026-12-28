@@ -7,7 +7,7 @@ import Try from "@/components/landing/try/Try";
 import { Aside, Faq, PhotoLinks, Statement } from "@/components/site/blocks";
 import { Button } from "@/components/site/ui";
 import { bundles, findIndustry } from "@/content";
-import { industryPlans } from "@/content/landing/plans";
+import { industryPlans, withPhotos } from "@/content/landing/plans";
 import { industryPhotos } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import Rich from "@/i18n/Rich";
@@ -42,7 +42,7 @@ export default async function IndustryPage({ params }: Props) {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero hero={l.hero} trail={[{ label: t.crumb, href: "/industries" }, { label: i.title, href: `/industries/${i.slug}` }]}>
+        <LandingHero hero={withPhotos(l.hero, plan.boxes)} trail={[{ label: t.crumb, href: "/industries" }, { label: i.title, href: `/industries/${i.slug}` }]}>
           <EnquireButton />
           <Button href="/work" variant="glass">{c.ui.exploreWork}</Button>
         </LandingHero>

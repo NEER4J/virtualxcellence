@@ -7,7 +7,7 @@ export const locations = {
     lead: "Headquartered in Mississauga, in the Greater Toronto Area, with a delivery centre in Delhi NCR and an office in Riyadh.",
   },
   /** One card for each kind of office in a country. The text after "|" is quieter. */
-  card: { say: "{city},| {country}", several: "Offices" },
+  card: { say: "{city},| {country}" },
   /** Joins two names. Repeated for longer lists. */
   and: "{a} and {b}",
   visit: "Arrange a visit",

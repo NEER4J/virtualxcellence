@@ -43,6 +43,10 @@ export const media = {
   summit: { src: img("summit"), stock: "AdobeStock_278619382" },
   callcentre: { src: img("callcentre-r"), stock: "AdobeStock_197151796" },
   delhi: { src: img("delhi"), stock: "AdobeStock_362283707" },
+  delhiDawn: { src: img("delhi-dawn"), stock: "AdobeStock_381084841" },
+  mississauga: { src: img("mississauga"), stock: "AdobeStock_296541252" },
+  calgary: { src: img("calgary"), stock: "AdobeStock_377584362" },
+  ontarioLake: { src: img("ontario-lake"), stock: "AdobeStock_301215439" },
   riyadhNight: { src: img("riyadh-night"), stock: "AdobeStock_614277482" },
   gulfLead: { src: img("gulf-lead"), stock: "AdobeStock_536785123" },
   overlook: { src: img("overlook-r"), stock: "AdobeStock_220692551" },
@@ -54,6 +58,15 @@ export const media = {
 };
 
 const clip = (name: string, stock: string) => ({ video: `/videos/${name}`, src: img(`${name}-poster`), stock });
+
+/** A view of each office's city. These are the places, not our buildings. */
+export const officePhotos: Record<string, { src: string; focus: string }> = {
+  mississauga: { src: media.mississauga.src, focus: "50% 40%" },
+  calgary: { src: media.calgary.src, focus: "60% 46%" },
+  "ahmic-harbour": { src: media.ontarioLake.src, focus: "50% 52%" },
+  delhi: { src: media.delhiDawn.src, focus: "52% 60%" },
+  riyadh: { src: media.riyadhNight.src, focus: "20% 40%" },
+};
 
 /** The city shown where a page talks about our offices: the one nearest to the reader. */
 export const homeCity: Record<Locale, { src: string; focus: string }> = {

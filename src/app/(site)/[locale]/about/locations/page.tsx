@@ -24,21 +24,11 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 /** "Delhi NCR" from "Delhi NCR", "Calgary" from "Calgary, Alberta". */
 const cityOf = (c: Content, l: Location) => c.offices[l.id].city.split(/[,،]/)[0];
 
-/** Offices with the same role in the same country share a card, which makes four. */
-const cardsFor = (c: Content, locale: Locale): HeroSpec["cards"] => {
-  const t = c.pages.locations, groups: Location[][] = [];
-  officesFor(locale).forEach((l) => {
-    const { role, country } = c.offices[l.id];
-    const same = groups.find(([x]) => c.offices[x.id].role === role && c.offices[x.id].country === country);
-    if (same) same.push(l);
-    else groups.push([l]);
-  });
-  return groups.map((g, i) => {
-    const { role, country } = c.offices[g[0].id];
-    const city = g.map((l) => cityOf(c, l)).reduce((a, b) => fill(t.and, { a, b }));
-    return { tone: i % 3 ? "glass" : "white", label: g.length > 1 ? t.card.several : role, say: fill(t.card.say, { city, country }), href: "#offices" };
-  });
-};
+/** One box per office, with the time there now. */
+const cardsFor = (c: Content, locale: Locale): HeroSpec["cards"] => officesFor(locale).map((l, i) => {
+  const { role, country } = c.offices[l.id];
+  return { tone: i ? "glass" : "white", label: role, say: fill(c.pages.locations.card.say, { city: cityOf(c, l), country }), zone: l.zone, href: "#offices" };
+});
 
 /** Winter time in minutes from UTC. Shown until the browser works out today's difference. */
 const winter: Record<string, number> = { "America/Toronto": -300, "America/Edmonton": -420, "Asia/Kolkata": 330, "Asia/Riyadh": 180 };
@@ -50,7 +40,7 @@ const LocationsPage = async ({ params }: Props) => {
   return (
   <div className="body-wrapper">
     <main>
-      <LandingHero hero={hero} trail={[{ label: t.crumbs.about, href: "/about" }, { label: t.crumbs.locations, href: "/about/locations" }]}>
+      <LandingHero note={false} hero={hero} trail={[{ label: t.crumbs.about, href: "/about" }, { label: t.crumbs.locations, href: "/about/locations" }]}>
         <EnquireButton>{t.visit}</EnquireButton>
       </LandingHero>
       <Band id="offices" title={t.offices}><LocationList /></Band>

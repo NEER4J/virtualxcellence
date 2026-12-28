@@ -1,3 +1,4 @@
+import { companyBoxes, withPhotos } from "@/content/landing/plans";
 import type { Metadata } from "next";
 import CareersSection from "@/components/Careers/CareersSection";
 import FooterSection from "@/components/Home/FooterSection";
@@ -21,7 +22,7 @@ const CareersPage = async ({ params }: Props) => {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero hero={t.hero} trail={[{ label: c.pages.about.crumb, href: "/about" }, { label: t.crumb, href: "/careers" }]}>
+        <LandingHero hero={withPhotos(t.hero, companyBoxes.careers)} trail={[{ label: c.pages.about.crumb, href: "/about" }, { label: t.crumb, href: "/careers" }]}>
           <Button href="#open-roles">{t.seeRoles}</Button>
         </LandingHero>
         <div className="ld-openroles"><CareersSection /></div>

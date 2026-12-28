@@ -1,3 +1,4 @@
+import { companyBoxes, withPhotos } from "@/content/landing/plans";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FooterSection from "@/components/Home/FooterSection";
@@ -32,7 +33,7 @@ const RegionPage = async ({ params }: Props) => {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero hero={t.hero} trail={[{ label: t.crumb, href: "/saudi-arabia-gcc" }]}>
+        <LandingHero hero={withPhotos(t.hero, companyBoxes.region)} trail={[{ label: t.crumb, href: "/saudi-arabia-gcc" }]}>
           <EnquireButton>{t.discuss}</EnquireButton>
         </LandingHero>
         <Section title={t.clients.title} intro={<Rich text={t.clients.intro} link="vx-link" />}>

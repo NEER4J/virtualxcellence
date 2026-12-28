@@ -7,7 +7,7 @@ export const locations = {
     lead: "مقرنا الرئيسي في ميسيساغا ضمن منطقة تورونتو الكبرى، ولنا مكتب في الرياض ومركز تنفيذ في دلهي الكبرى.",
   },
   /** One card for each kind of office in a country. The text after "|" is quieter. */
-  card: { say: "{city}،| {country}", several: "مكاتب" },
+  card: { say: "{city}،| {country}" },
   /** Joins two names. Repeated for longer lists. */
   and: "{a} و{b}",
   visit: "رتّب زيارة",

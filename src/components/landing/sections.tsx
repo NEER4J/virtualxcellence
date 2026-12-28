@@ -9,7 +9,10 @@ import { fill, list } from "@/i18n/text";
 import { logos } from "@/content/logos";
 import type { Topic } from "@/content/topics";
 import type { Backdrop as BackSpec, FeatureSpec, HeroCard, HeroSpec } from "@/content/landing/types";
+import Photo from "@/components/site/Photo";
+import { versions } from "@/i18n/config";
 import Backdrop from "./Backdrop";
+import { LocalTime } from "./Play";
 import ShotTile from "@/components/mock/ShotTile";
 import { ShotCard } from "@/components/mock/Shots";
 import InView from "./InView";
@@ -23,13 +26,18 @@ const Say = ({ text }: { text: string }) => {
 const Card = ({ c }: { c: HeroCard }) => {
   const inner = (
     <>
+      {c.photo && <Photo src={c.photo.src} focus={c.photo.focus} sizes="(max-width: 1099px) 264px, 420px" />}
       {c.visual && <Glance v={c.visual} />}
       {c.big && <strong>{c.big}</strong>}
       {c.say && <Say text={c.say} />}
+      {c.zone && <LocalTime zone={c.zone} t={content().pages.locations.hours} lang={versions[getLocale()].lang} />}
       <b className="label">{c.label}</b>
+      {c.href && !c.visual && <i className="go"><ArrowIcon /></i>}
     </>
   );
-  return <li className={`is-${c.tone}`}>{c.href ? <Link href={c.href}>{inner}</Link> : <div>{inner}</div>}</li>;
+  // Long sentences are set a little smaller, so every box is filled and none overflows.
+  const long = (c.say?.length || 0) > 34;
+  return <li className={`is-${c.photo ? "photo" : c.tone}${long ? " is-long" : ""}${c.zone ? " is-place" : ""}`}>{c.href ? <Link href={c.href}>{inner}</Link> : <div>{inner}</div>}</li>;
 };
 
 /** Opening screen of a landing page. */

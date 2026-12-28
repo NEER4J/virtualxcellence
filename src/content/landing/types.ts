@@ -31,6 +31,10 @@ export interface HeroCard {
   /** A short sentence. Text after "|" is quieter. */
   say?: string;
   href?: string;
+  /** Fills the card, with the words on top. */
+  photo?: Backdrop;
+  /** Shows the time there now, in place of `big`. */
+  zone?: string;
 }
 
 export interface HeroSpec {

@@ -1,3 +1,4 @@
+import { companyBoxes, withPhotos } from "@/content/landing/plans";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { Anatomy } from "@/components/landing/Play";
@@ -32,7 +33,7 @@ const WorkPage = async ({ params }: Props) => {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero hero={hero} trail={[{ label: t.crumb, href: "/work" }]}>
+        <LandingHero hero={withPhotos(hero, companyBoxes.work)} trail={[{ label: t.crumb, href: "/work" }]}>
           <EnquireButton>{t.button}</EnquireButton>
         </LandingHero>
         <Band id="case-studies" title={t.selected.title} intro={t.selected.intro} />

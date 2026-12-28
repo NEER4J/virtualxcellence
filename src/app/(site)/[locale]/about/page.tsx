@@ -1,3 +1,4 @@
+import { companyBoxes, withPhotos } from "@/content/landing/plans";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { PhotoLinks } from "@/components/site/blocks";
@@ -25,7 +26,7 @@ const AboutPage = async ({ params }: Props) => {
   return (
   <div className="body-wrapper">
     <main>
-      <LandingHero hero={hero} trail={[{ label: t.crumb, href: "/about" }]}>
+      <LandingHero hero={withPhotos(hero, companyBoxes.about)} trail={[{ label: t.crumb, href: "/about" }]}>
         <Button href="/about/leadership">{t.leadership}</Button>
         <Button href="/about/credentials" variant="glass">{t.credentials}</Button>
       </LandingHero>

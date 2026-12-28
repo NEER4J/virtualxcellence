@@ -6,7 +6,7 @@ export const about = {
   crumb: "من نحن",
   /** {year}, {years} and {offices} are filled in from content/company.ts. */
   hero: {
-    look: "cover", veil: true, back: { src: media.workshop.src, focus: "50% 56%" },
+    look: "cover", veil: true, back: { src: media.gulfLead.src, focus: "58% 22%" },
     title: "نبني تقنيات الأعمال ونشغّلها منذ عام {year}",
     lead: "نطور البرمجيات، وندمج الذكاء الاصطناعي في الأنظمة القائمة، ونؤمّنها، ونقدم المشورة لمن يديرونها.",
     cards: [

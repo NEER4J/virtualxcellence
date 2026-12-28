@@ -121,6 +121,25 @@ const clock = (m: number, t: { am: string; pm: string }) => {
   return fill(h < 12 ? t.am : t.pm, { time: `${h % 12 || 12}:${String(at % 60).padStart(2, "0")}` });
 };
 
+/** The time and day in a city now. Empty until the page has loaded, because the page itself may have been stored for a while. */
+export const LocalTime = ({ zone, t, lang }: { zone: string; t: { am: string; pm: string }; lang: string }) => {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    tick();
+    const timer = setInterval(tick, 10000);
+    return () => clearInterval(timer);
+  }, []);
+  if (!now) return <span className="now" aria-hidden="true"><strong>&nbsp;</strong><small>&nbsp;</small></span>;
+  const minutes = Math.floor(now.getTime() / 60000) + zoneOffset(zone, now);
+  return (
+    <span className="now">
+      <strong>{clock(minutes, t)}</strong>
+      <small>{new Intl.DateTimeFormat(`${lang}-u-nu-latn-ca-gregory`, { timeZone: zone, weekday: "long", day: "numeric", month: "long" }).format(now)}</small>
+    </span>
+  );
+};
+
 /** Slide through a day and compare local times. The bars show nine to five, not confirmed opening hours. */
 export const OfficeHours = ({ offices, t, and }: { offices: { city: string; zone: string; offset: number }[]; t: typeof locations.hours; /** "{a} and {b}" */ and: string }) => {
   const [rows, setRows] = useState(offices.map((o) => ({ ...o, you: false })));

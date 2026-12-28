@@ -1,3 +1,4 @@
+import { companyBoxes } from "@/content/landing/plans";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
@@ -44,7 +45,7 @@ const CredentialsPage = async ({ params }: Props) => {
             cards: [
               { tone: "white", label: t.hero.entities, visual: { k: "rows", r: entities.map(([name, country]) => [name.replace("Virtual Xcellence ", "VX "), country]) } },
               { tone: "dark", ...t.hero.relationships },
-              { tone: "white", ...t.hero.access },
+              { tone: "white", ...t.hero.access, photo: companyBoxes.credentials[2] },
               { tone: "dark", ...t.hero.questionnaire, href: "#enquire" },
             ],
           }}

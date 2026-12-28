@@ -8,7 +8,7 @@ import { Board, Pack, ShiftShow, Showcase } from "@/components/landing/showcase"
 import Try from "@/components/landing/try/Try";
 import { Duo, PhotoLinks } from "@/components/site/blocks";
 import { Button } from "@/components/site/ui";
-import { solutionPlans } from "@/content/landing/plans";
+import { solutionPlans, withPhotos } from "@/content/landing/plans";
 import { servicePhotos } from "@/content/media";
 import { bundles, findSolution } from "@/content";
 import { contactHref } from "@/content/topics";
@@ -49,7 +49,7 @@ export default async function SolutionPage({ params }: Props) {
   return (
     <div className="body-wrapper">
       <main>
-        <LandingHero hero={l.hero} trail={[{ label: t.crumb, href: "/solutions" }, { label: s.title, href: `/solutions/${s.slug}` }]}>
+        <LandingHero hero={withPhotos(l.hero, plan.boxes)} trail={[{ label: t.crumb, href: "/solutions" }, { label: s.title, href: `/solutions/${s.slug}` }]}>
           <EnquireButton />
           <Button href="/work" variant="glass">{c.ui.exploreWork}</Button>
         </LandingHero>
