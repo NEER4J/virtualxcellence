@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import type { ReactNode } from "react";
 import { ArrowIcon } from "./Icons";
 import Photo from "@/components/site/Photo";

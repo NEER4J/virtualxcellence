@@ -1,14 +1,14 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { ArrowIcon } from "./Icons";
 import { workPhotos } from "@/content/media";
-import { engagements } from "@/content/work";
+import { content } from "@/i18n/server";
 import { contactHref } from "@/content/topics";
 import Photo from "@/components/site/Photo";
 
 /** Photo cards for selected engagements. Without a published case study, a card links to an enquiry. */
 const WorkCards = ({ overview }: { overview?: boolean }) => (
   <ul className="lp-work">
-    {engagements.map((e) => {
+    {content().engagements.map((e) => {
       const href = e.caseStudy ? `/work/${e.slug}` : overview ? "/work" : `${contactHref("references")}&ref=${e.slug}`;
       return (
         <li key={e.slug}>
@@ -21,7 +21,7 @@ const WorkCards = ({ overview }: { overview?: boolean }) => (
               <h3>{e.title}</h3>
               {e.reported && <p>{e.reported.label}</p>}
               {(!e.reported || !overview) && <p>{e.summary}</p>}
-              {!overview && !e.caseStudy && <p className="ask">Ask about this project</p>}
+              {!overview && !e.caseStudy && <p className="ask">{content().ui.askProject}</p>}
             </div>
           </Link>
         </li>

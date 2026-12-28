@@ -1,13 +1,17 @@
 "use client";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { useMemo, useState } from "react";
+import type { insights } from "@/content/en/pages/insights";
+import { useLocale } from "@/i18n/client";
+import { count, fill } from "@/i18n/text";
 
-export interface IndexItem { slug: string; title: string; description: string; topic: string; label: string; minutes: number }
+export interface IndexItem { slug: string; title: string; description: string; topic: string; label: string; /** "7 min" */ time: string }
 
 const FIRST = 12;
 
 /** Every article with a search box and topic filter. All links stay in the page, so search engines see them too. */
-const ArticleIndex = ({ items, topics }: { items: IndexItem[]; topics: { key: string; title: string }[] }) => {
+const ArticleIndex = ({ items, topics, t }: { items: IndexItem[]; topics: { key: string; title: string }[]; t: (typeof insights)["index"] }) => {
+  const locale = useLocale();
   const [topic, setTopic] = useState("");
   const [query, setQuery] = useState("");
   const [all, setAll] = useState(false);
@@ -21,24 +25,24 @@ const ArticleIndex = ({ items, topics }: { items: IndexItem[]; topics: { key: st
   return (
     <div className="aix">
       <div className="aix__bar">
-        <label><span className="sr-only">Search articles</span><input type="search" placeholder="Search, for example invoices or Law 25" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
-        <div role="group" aria-label="Filter by topic">
-          {[{ key: "", title: "All" }, ...topics].map((t) => <button key={t.key} type="button" aria-pressed={topic === t.key} onClick={() => { setTopic(t.key); setAll(false); }}>{t.title}</button>)}
+        <label><span className="sr-only">{t.search}</span><input type="search" placeholder={t.hint} value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+        <div role="group" aria-label={t.filter}>
+          {[{ key: "", title: t.all }, ...topics].map((x) => <button key={x.key} type="button" aria-pressed={topic === x.key} onClick={() => { setTopic(x.key); setAll(false); }}>{x.title}</button>)}
         </div>
       </div>
-      <p className="aix__count" aria-live="polite">{shown.size === 0 ? "Nothing matches. Try a shorter word." : `${shown.size} ${shown.size === 1 ? "article" : "articles"}`}</p>
+      <p className="aix__count" aria-live="polite">{shown.size === 0 ? t.none : count(locale, t.articles, shown.size)}</p>
       <ul>
         {items.map((a) => {
           const match = shown.has(a.slug);
           if (match) place += 1;
           return (
             <li key={a.slug} hidden={!match || (!open && place > FIRST)}>
-              <Link href={`/insights/${a.slug}`}><small>{a.label} · {a.minutes} min</small><h3>{a.title}</h3><p>{a.description}</p></Link>
+              <Link href={`/insights/${a.slug}`}><small>{a.label} · {a.time}</small><h3>{a.title}</h3><p>{a.description}</p></Link>
             </li>
           );
         })}
       </ul>
-      {!open && shown.size > FIRST && <button type="button" className="vx-btn vx-btn--soft" onClick={() => setAll(true)}>Show all {shown.size}</button>}
+      {!open && shown.size > FIRST && <button type="button" className="vx-btn vx-btn--soft" onClick={() => setAll(true)}>{fill(t.more, { n: shown.size })}</button>}
     </div>
   );
 };

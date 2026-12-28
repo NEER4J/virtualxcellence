@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useUi } from "@/i18n/client";
 import type { FeatureSpec } from "@/content/landing/types";
 import ShotTile from "@/components/mock/ShotTile";
 
@@ -9,6 +10,7 @@ const Chevron = ({ back }: { back?: boolean }) => (
 
 /** Tall cards that slide sideways and run off the edge of the screen. */
 const Rail = ({ title, intro, items }: { title: string; intro?: string; items: FeatureSpec[] }) => {
+  const ui = useUi();
   const rail = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
   const [end, setEnd] = useState(false);
@@ -17,8 +19,10 @@ const Rail = ({ title, intro, items }: { title: string; intro?: string; items: F
     const el = rail.current;
     if (!el) return;
     const read = () => {
-      setAt(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth));
-      setEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8);
+      // Right to left, browsers count the scroll position down from zero.
+      const x = Math.abs(el.scrollLeft);
+      setAt(x / Math.max(1, el.scrollWidth - el.clientWidth));
+      setEnd(x + el.clientWidth >= el.scrollWidth - 8);
     };
     read();
     el.addEventListener("scroll", read, { passive: true });
@@ -32,7 +36,7 @@ const Rail = ({ title, intro, items }: { title: string; intro?: string; items: F
   const move = (dir: number) => {
     const el = rail.current;
     const card = el?.children[0] as HTMLElement | undefined;
-    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: "smooth" });
+    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 16) * (document.dir === "rtl" ? -1 : 1), behavior: "smooth" });
   };
 
   return (
@@ -41,8 +45,8 @@ const Rail = ({ title, intro, items }: { title: string; intro?: string; items: F
         <div><h2>{title}</h2>{intro && <p>{intro}</p>}</div>
         <div className="rl__nav">
           <span><b style={{ width: `${20 + at * 80}%` }} /></span>
-          <button type="button" aria-label="Previous" disabled={at < 0.01} onClick={() => move(-1)}><Chevron back /></button>
-          <button type="button" aria-label="Next" disabled={end} onClick={() => move(1)}><Chevron /></button>
+          <button type="button" aria-label={ui.previous} disabled={at < 0.01} onClick={() => move(-1)}><Chevron back /></button>
+          <button type="button" aria-label={ui.next} disabled={end} onClick={() => move(1)}><Chevron /></button>
         </div>
       </header>
       <ul ref={rail} tabIndex={0} aria-label={title}>

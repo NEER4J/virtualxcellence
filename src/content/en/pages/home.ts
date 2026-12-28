@@ -1,0 +1,42 @@
+export const home = {
+  title: "From technology ambition to measurable business impact",
+  lead: "We modernize critical systems and put AI to work, with one person accountable for the result.",
+  cards: {
+    skills: ["AI agents", "Cloud", "Integration", "Mobile apps", "Cybersecurity", "Forecasting"],
+    skillsLabel: "What we do",
+    trust: "Systems you can trust",
+    ask: "AI {spark} that stops and asks a person *when it should*",
+    askLabel: "Try the demo",
+    invoices: [["Supplies", "$640", "Posted"], ["Freight", "$4,200", "Posted"], ["New bank", "$2,750", "Ask me"]],
+    invoicesLabel: "Invoice agent, sample data",
+    /** {result} and {client} come from the logistics project in work.ts. */
+    result: "{result} for a logistics provider",
+  },
+  say: "We help teams get old systems {photo1} modernized, put AI {spark} to work, *and know exactly who* {photo2} *is accountable for the result.*",
+  about: "About Virtual Xcellence",
+  glance: "Company at a glance",
+  founded: "Founded",
+  foundedText: "Headquartered in Mississauga, Canada, with a delivery centre in Delhi NCR.",
+  teamVideo: "Two colleagues reviewing work on a tablet",
+  teamText: "One lead, from the first meeting to handover",
+  retail: "{result} from {project}",
+  ways: { title: "Four ways we help", text: "Each one starts with a small, clear first step, so you can judge the work before you commit." },
+  demo: {
+    title: "Ask a question, see the source",
+    text: "This knowledge search answers from company policies and respects who is asking. Change the role and watch the answer change.",
+    note: "Runs live on a fictional policy library. It shows the search step, without a language model. [More demos in the Innovation Lab](/lab)",
+  },
+  work: { title: "Selected work", all: "See all our work" },
+  start: {
+    video: "A specialist at his desk, smiling at the camera",
+    caption: "You meet the person who would lead your work first",
+    title: "Start small, then decide",
+    steps: [
+      { title: "Meet the lead", text: "You explain the problem. We say whether we're the right fit." },
+      { title: "Run one pilot", text: "One process, a fixed scope and a baseline recorded first. You keep the code." },
+      { title: "Expand if it works", text: "We continue only if the pilot met the target you set." },
+    ],
+    button: "Plan a pilot",
+  },
+  reading: "Before you spend",
+};

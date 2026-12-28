@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 /**
  * Every photo and video on the main site. To replace one, change its path here
  * or overwrite the file in public/assets/imgs/site. Stock ids are kept for licence records.
@@ -40,6 +42,7 @@ export const media = {
   bridge: { src: img("bridge-wide"), stock: "AdobeStock_528169628" },
   summit: { src: img("summit"), stock: "AdobeStock_278619382" },
   callcentre: { src: img("callcentre-r"), stock: "AdobeStock_197151796" },
+  delhi: { src: img("delhi"), stock: "AdobeStock_362283707" },
   riyadhNight: { src: img("riyadh-night"), stock: "AdobeStock_614277482" },
   gulfLead: { src: img("gulf-lead"), stock: "AdobeStock_536785123" },
   overlook: { src: img("overlook-r"), stock: "AdobeStock_220692551" },
@@ -51,6 +54,13 @@ export const media = {
 };
 
 const clip = (name: string, stock: string) => ({ video: `/videos/${name}`, src: img(`${name}-poster`), stock });
+
+/** The city shown where a page talks about our offices: the one nearest to the reader. */
+export const homeCity: Record<Locale, { src: string; focus: string }> = {
+  en: { src: media.toronto.src, focus: "50% 76%" },
+  in: { src: media.delhi.src, focus: "60% 62%" },
+  ar: { src: media.riyadh.src, focus: "60% 42%" },
+};
 
 /** Silent background clips. `src` is the still shown before and instead of the video. */
 export const clips = {

@@ -1,10 +1,13 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { usePathname } from "next/navigation";
 import { ArrowIcon } from "@/components/site/Icons";
 import Photo from "@/components/site/Photo";
-import { nav } from "@/content/nav";
+import type { NavItem } from "@/content/en/nav";
+import { useUi } from "@/i18n/client";
+import { splitPath } from "@/i18n/config";
+import Versions from "@/components/site/Versions";
 import { contactHref } from "@/content/topics";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -18,8 +21,9 @@ const OPEN = 70, SWITCH = 30, SWITCH_ON_THE_WAY_DOWN = 280, CLOSE = 220;
  * On computers all menus share one panel: its background glides to the height of the open menu
  * while the contents cross-fade sideways. On phones each menu opens in place as a list.
  */
-const Header: React.FC = () => {
-  const pathname = usePathname();
+const Header = ({ nav }: { nav: NavItem[] }) => {
+  const pathname = splitPath(usePathname()).path;
+  const ui = useUi();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<number | null>(null);
   /** True while moving from one open menu to another, so contents slide sideways instead of dropping in. */
@@ -141,22 +145,22 @@ const Header: React.FC = () => {
         onPointerEnter={(e) => { if (current.current !== null) hover(e, current.current, 0); }}
         onPointerLeave={(e) => hover(e, null, CLOSE)}
       >
-        <a href="#main" className="vx-skip">Skip to content</a>
+        <a href="#main" className="vx-skip">{ui.skip}</a>
         <div className="vx-mega" aria-hidden="true" />
         <div className="container vx-header__bar">
           <Link href="/" className="vx-header__logo" onClick={close}>
-            <img src="/assets/imgs/logo/VX-Logo.png" alt="Virtual Xcellence home" width={148} height={36} />
+            <img src="/assets/imgs/logo/VX-Logo.png" alt={ui.logoHome} width={148} height={36} />
           </Link>
 
           <button type="button" className="vx-header__toggle" aria-expanded={mobileOpen} aria-controls="site-nav" onClick={() => setMobileOpen((v) => !v)}>
-            {mobileOpen ? "Close" : "Menu"}
+            {mobileOpen ? ui.close : ui.menu}
           </button>
 
-          <nav id="site-nav" aria-label="Main" className={`vx-nav${mobileOpen ? " is-open" : ""}`}>
+          <nav id="site-nav" aria-label={ui.mainNav} className={`vx-nav${mobileOpen ? " is-open" : ""}`}>
             <ul>
               {nav.map((item, n) => {
                 const open = openMenu === n;
-                const id = `menu-${item.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+                const id = `menu-${item.href.slice(1)}`;
                 const side = openMenu === null || open ? "" : n < openMenu ? " is-before" : " is-after";
                 const state = `${open ? "is-open" : ""}${side}${isCurrent(item.href) ? " is-current" : ""}`.trim();
                 if (!item.children) {
@@ -203,7 +207,8 @@ const Header: React.FC = () => {
               })}
             </ul>
             <span className="vx-nav__line" aria-hidden="true" />
-            <Link href={contactHref("project")} className="vx-btn vx-btn--primary" onClick={close}>Discuss your project</Link>
+            <Versions />
+            <Link href={contactHref("project")} className="vx-btn vx-btn--primary" onClick={close}>{ui.discuss}</Link>
           </nav>
         </div>
       </header>

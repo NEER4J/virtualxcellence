@@ -1,4 +1,5 @@
 "use client";
+import { useUi } from "@/i18n/client";
 import { useEffect, useState } from "react";
 
 /** Contents list beside a long page. Marks the section being read. */
@@ -17,7 +18,7 @@ const Toc = ({ items }: { items: { id: string; label: string }[] }) => {
   }, [items]);
   return (
     <nav className="vx-toc" aria-labelledby="toc-title">
-      <h2 id="toc-title">On this page</h2>
+      <h2 id="toc-title">{useUi().onThisPage}</h2>
       {items.map((i) => <a key={i.id} href={`#${i.id}`} aria-current={i.id === current ? "true" : undefined}>{i.label}</a>)}
     </nav>
   );

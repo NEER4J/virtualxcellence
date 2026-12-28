@@ -1,9 +1,11 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import type { ReactNode } from "react";
 import ContactForm from "@/components/site/ContactForm";
 import { ArrowIcon } from "@/components/site/Icons";
-import { Button, Trail, type Crumb } from "@/components/site/ui";
-import { clients } from "@/content/company";
+import { Button, ClientLogo, Trail, type Crumb } from "@/components/site/ui";
+import { clientsFor } from "@/content/company";
+import { content, getLocale } from "@/i18n/server";
+import { fill, list } from "@/i18n/text";
 import { logos } from "@/content/logos";
 import type { Topic } from "@/content/topics";
 import type { Backdrop as BackSpec, FeatureSpec, HeroCard, HeroSpec } from "@/content/landing/types";
@@ -31,17 +33,17 @@ const Card = ({ c }: { c: HeroCard }) => {
 };
 
 /** Opening screen of a landing page. */
-export const LandingHero = ({ hero, trail, note = "Screens show sample data", home, children }: { hero: HeroSpec; trail?: Crumb[]; note?: string; home?: string; children?: ReactNode }) => (
+export const LandingHero = ({ hero, trail, note = true, children }: { hero: HeroSpec; trail?: Crumb[]; /** False when the small pictures show real data. */ note?: boolean; children?: ReactNode }) => (
   <section className={`vx ld-hero ld-hero--${hero.look}${hero.ink ? " is-ink" : ""}${hero.veil ? " is-veil" : ""}`}>
     {hero.back && <Backdrop back={hero.back} eager />}
     <div className="ld-hero__text">
-      <Trail items={trail} home={home} />
+      <Trail items={trail} />
       <h1>{hero.title}</h1>
       <p>{hero.lead}</p>
       {children && <div className="vx-actions">{children}</div>}
     </div>
     {hero.cards.length > 0 && <ul className={`ld-cards ld-cards--${hero.cards.length}`}>{hero.cards.map((c) => <Card key={c.label + c.say} c={c} />)}</ul>}
-    {note && hero.cards.some((c) => c.visual) && <p className="ld-hero__note">{note}</p>}
+    {note && hero.cards.some((c) => c.visual) && <p className="ld-hero__note">{content().ui.screensNote}</p>}
   </section>
 );
 
@@ -57,9 +59,9 @@ export const Band = ({ id, title, intro, action, tone = "plain", children }: { i
 
 export const LogoStrip = () => (
   <section className="vx lp-logos ld-logos">
-    <h2>Organizations we&apos;ve worked with</h2>
+    <h2>{content().ui.clients}</h2>
     <div className="lp-marquee">
-      {[0, 1].map((n) => <ul key={n} aria-hidden={n === 1}>{clients.map((c) => <li key={c.name}><img src={c.logo} alt={n ? "" : c.name} width={180} height={138} loading="lazy" /></li>)}</ul>)}
+      {[0, 1].map((n) => <ul key={n} aria-hidden={n === 1}>{clientsFor(getLocale()).map((o) => <li key={o.name}><ClientLogo org={o} quiet={n > 0} /></li>)}</ul>)}
     </div>
   </section>
 );
@@ -68,7 +70,7 @@ export const LogoStrip = () => (
 export const Shift = ({ title, rows }: { title: string; rows: string[][] }) => (
   <Band title={title}>
     <div className="ld-shift">
-      <p><span>Today</span><span>With us</span></p>
+      <p><span>{content().ui.today}</span><span>{content().ui.withUs}</span></p>
       <ul>{rows.map(([a, b]) => <li key={a} className="rise"><span>{a}</span><i><ArrowIcon /></i><strong>{b}</strong></li>)}</ul>
     </div>
   </Band>
@@ -99,15 +101,16 @@ export const ToolStrip = ({ names }: { names: string[] }) => {
   const tools = names.filter((n) => !/complian|encryption|authentication/i.test(n));
   const known = tools.filter((n) => logos[n]);
   const rest = tools.filter((n) => !logos[n]);
+  const t = content().ui.tools;
   return (
-    <Band title="Tools we work with" intro="We use what you already have where it does the job.">
+    <Band title={t.title} intro={t.intro}>
       <div className="ld-tools">
         {known.length > 6 ? (
           <>
             <div className="lp-marquee">
               {[0, 1].map((n) => <ul key={n} aria-hidden={n === 1}>{(known.length < 9 ? known.concat(known) : known).map((k, i) => <li key={k + i} aria-hidden={i >= known.length || undefined}><Logo name={k} /></li>)}</ul>)}
             </div>
-            {rest.length > 0 && <p>Also {rest.join(", ")}.</p>}
+            {rest.length > 0 && <p>{fill(t.also, { list: list(getLocale(), rest) })}</p>}
           </>
         ) : (
           <ul className="still">{known.concat(rest).map((k) => <li key={k}><Logo name={k} /></li>)}</ul>
@@ -122,13 +125,13 @@ export const Enquire = ({ title, text, topic, back }: { title: string; text?: st
   <section id="enquire" className="vx ld-enquire">
     <Backdrop back={back} />
     <div className="ld-enquire__in">
-      <div><h2>{title}</h2><p>{text || "Tell us what you're trying to fix. We'll say whether we can help, who would lead it and what a sensible first step looks like."}</p></div>
+      <div><h2>{title}</h2><p>{text || content().ui.enquire}</p></div>
       <div className="vx-panel"><ContactForm topic={topic} compact /></div>
     </div>
   </section>
 );
 
-export const EnquireButton = ({ children = "Discuss your project", variant = "primary" }: { children?: ReactNode; variant?: "primary" | "inverse" | "soft" | "glass" }) => <Button href="#enquire" variant={variant}>{children}</Button>;
+export const EnquireButton = ({ children = content().ui.discuss, variant = "primary" }: { children?: ReactNode; variant?: "primary" | "inverse" | "soft" | "glass" }) => <Button href="#enquire" variant={variant}>{children}</Button>;
 
 export interface Chapter { big?: string; note?: string; title: string; text: string; href: string; button: string; links?: { title: string; href: string }[]; back: BackSpec; visual: FeatureSpec["visual"] }
 

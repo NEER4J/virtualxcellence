@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { emailService } from '@/lib/email';
+import { emailService, emailTexts, websiteName } from '@/lib/email';
 import { createClient as createServiceClient } from '@supabase/supabase-js';
-import { isTopic, topics } from '@/content/topics';
+import { bundles } from '@/content';
+import { isTopic } from '@/content/topics';
+import { isLocale, type Locale } from '@/i18n/config';
 
 interface ContactFormData {
   name: string;
@@ -12,17 +14,30 @@ interface ContactFormData {
   country?: string;
   topic?: string;
   timeline?: string;
+  /** The version of the site the form was sent from. */
+  locale?: string;
 }
 
 const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
-/** The leads table has one message column, so qualification details go at the top of it. */
-const composeMessage = (body: ContactFormData) => {
+/** The answers to the timeline question are sent as shown, so they are put back into English for the company. */
+const englishTimeline = (timeline: string, from: Locale) => {
+  const i = bundles[from].ui.form.timelines.indexOf(timeline);
+  return bundles.en.ui.form.timelines[i] || timeline;
+};
+
+/**
+ * The leads table has one message column, so qualification details go at the top of it.
+ * The company reads them in English, with the version of the site. The visitor's own copy is in their language.
+ */
+const composeMessage = (body: ContactFormData, from: Locale, reader: 'company' | 'visitor') => {
+  const own = reader === 'visitor', language = own ? from : 'en', labels = emailTexts[language].labels, timeline = text(body.timeline, 60);
   const details = [
-    ['Organization', text(body.company, 160)],
-    ['Country', text(body.country, 80)],
-    ['Topic', isTopic(body.topic) ? topics[body.topic] : ''],
-    ['Timeline', text(body.timeline, 60)],
+    ...(own ? [] : [['Website', websiteName[from]]]),
+    [labels.organization, text(body.company, 160)],
+    [labels.country, text(body.country, 80)],
+    [labels.topic, isTopic(body.topic) ? bundles[language].ui.topics[body.topic] : ''],
+    [labels.timeline, own ? timeline : englishTimeline(timeline, from)],
   ].filter(([, value]) => value);
   const header = details.map(([label, value]) => `${label}: ${value}`).join('\n');
   return [header, text(body.message, 5000)].filter(Boolean).join('\n\n');
@@ -34,7 +49,8 @@ export async function POST(request: NextRequest) {
     const name = text(body.name, 120);
     const email = text(body.email, 200);
     const phone = text(body.phone, 40);
-    const message = text(body.message, 5000) && composeMessage(body);
+    const locale = isLocale(body.locale) ? body.locale : 'en';
+    const message = text(body.message, 5000) && composeMessage(body, locale, 'company');
 
     // Validate required fields
     if (!name || !email || !message) {
@@ -87,7 +103,7 @@ export async function POST(request: NextRequest) {
     
     // Send both emails in parallel
     const [customerEmailSent, adminEmailSent] = await Promise.all([
-      emailService.sendCustomerConfirmation(emailData),
+      emailService.sendCustomerConfirmation({ ...emailData, message: composeMessage(body, locale, 'visitor') }, locale),
       emailService.sendAdminNotification(emailData)
     ]);
 

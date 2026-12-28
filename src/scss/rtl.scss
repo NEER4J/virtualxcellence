@@ -1,0 +1,39 @@
+/* Arabic. The layout mirrors by itself, because every other file uses start and end instead of left and right.
+   This file holds what a browser can't work out: letters, pictures, arrows and charts. */
+
+/* Arabic letters join, so they never get letter spacing. They also stand taller than Latin ones. */
+:lang(ar) {
+  &:not(html), & body * { letter-spacing: 0 !important; }
+  .vx, .vx * { font-feature-settings: normal; }
+  h1, h2, h3, .ld-hero h1, .ld-head h2 { line-height: 1.32 !important; }
+  .vx p, .vx li, .vx dd { line-height: 1.75; }
+  .sh, .sh * { line-height: 1.6 !important; }
+  .ph, .ph *, .glance, .glance * { line-height: 1.55 !important; }
+  /* "ر.س" makes amounts longer than "$" does. */
+  .sh-duo strong { font-size: 1.62em !important; white-space: nowrap; }
+  .ph__sum strong { font-size: 2.35em; white-space: nowrap; }
+  .sh-fig strong, .sh-sumup { white-space: nowrap; font-size: 2.2em; }
+  @container (max-width: 335px) { .sh-fig strong { white-space: normal; font-size: 1.9em; } }
+  /* Numbers, codes and addresses keep their own direction inside a sentence. */
+  [dir="ltr"] { unicode-bidi: isolate; }
+}
+
+[dir="rtl"] {
+  /* Photos turn around with the page, so people stay clear of the text. `flip` in the content keeps a photo as it is. */
+  .ld-back:not(.is-flip, .is-fixed) :is(img, video), .lp-hero__photo { transform: scaleX(-1); }
+  .ld-back.is-flip:not(.is-fixed) :is(img, video) { transform: none; }
+
+  /* Arrows point the way people read. */
+  .vx-btn__icon svg, .go svg, .vx-menu svg, .vx-menu__all svg, .ld-shift i svg, .rl__nav svg, .vx-link svg { transform: scaleX(-1); }
+
+  /* Time runs from right to left, like the labels below it. */
+  .sh-line svg, .g-plot svg, .brd__course svg, .mk-spark { transform: scaleX(-1); }
+
+  .brd > ul > li strong { font-size: clamp(32px, 2.8vw, 41px); white-space: nowrap; }
+  .ld-direct b { text-align: right; }
+
+  /* Code reads left to right in every language. */
+  .sh-code, .sh-code * { direction: ltr; text-align: left; }
+
+  .vx-flow__stages > li:not(:last-child)::after { transform: rotate(-135deg); @media (max-width: 991px) { transform: rotate(135deg); } }
+}

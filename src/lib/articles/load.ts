@@ -2,12 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArticle, type Article } from "./parse";
 
-const dir = path.join(process.cwd(), "content/insights");
-let kept: Article[] | null = null;
+type Language = "en" | "ar";
+const kept: Partial<Record<Language, Article[]>> = {};
 
-/** Every article file, parsed. Kept in memory in production; read afresh while writing in development. */
-export const loadArticles = (): Article[] => {
-  if (kept && process.env.NODE_ENV === "production") return kept;
-  kept = fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !/^(README|_)/.test(f)).map((f) => parseArticle(f.slice(0, -3), fs.readFileSync(path.join(dir, f), "utf8")));
-  return kept;
+/** Every article file of a language, parsed. Kept in memory in production; read afresh while writing in development. */
+export const loadArticles = (language: Language): Article[] => {
+  const done = kept[language];
+  if (done && process.env.NODE_ENV === "production") return done;
+  const dir = path.join(process.cwd(), "content/insights", language);
+  return (kept[language] = fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !/^(README|_)/.test(f)).map((f) => parseArticle(f.slice(0, -3), fs.readFileSync(path.join(dir, f), "utf8"))));
 };

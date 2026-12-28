@@ -7,14 +7,17 @@
  *   empty facts in production and show a "content needed" note in development.
  */
 
+import type { Locale } from "@/i18n/config";
+
 export interface Location {
-  country: string;
-  city: string;
-  role: string;
-  entity: string;
-  address: string[];
+  /** Key of the texts in content/<version>/company.ts: city, country, role and address in that language. */
+  id: "mississauga" | "calgary" | "ahmic-harbour" | "delhi" | "riyadh";
+  /** Registered company at this address. Empty until confirmed. */
+  entity?: string;
   /** The same address in parts, for search engines. */
-  postal: { street: string; locality: string; region: string; code?: string; country: "CA" | "IN" };
+  postal: { street: string; locality: string; region: string; code?: string; country: "CA" | "IN" | "SA" };
+  /** For the local time next to the address. */
+  zone: string;
   phone?: { label: string; href: string };
 }
 
@@ -40,8 +43,10 @@ export interface Certification {
 export type Relationship = "customer" | "technology-partner" | "subcontract" | "unconfirmed";
 
 export interface ClientOrg {
+  /** Arabic names are in content/ar/company.ts. */
   name: string;
-  logo: string;
+  /** Without a logo the name is shown as text. */
+  logo?: string;
   region: "gcc" | "international";
   relationship: Relationship;
 }
@@ -52,13 +57,9 @@ export const company = {
   url: "https://www.virtualxcellence.com",
   /** LinkedIn says 2005. The old site timeline said 2004. Confirm against registration papers. */
   foundedYear: 2005,
-  foundedIn: "India",
-  headquarters: "Mississauga, Ontario, Canada",
   /** Current headcount and technical headcount. Null until confirmed. */
   employees: null as number | null,
   engineers: null as number | null,
-  summary:
-    "Virtual Xcellence is a technology and consulting company headquartered in Mississauga, Canada, with a delivery team in India. We build software, integrate AI into existing systems, secure them and advise the people who run them.",
   email: "info@virtualxcellence.com",
   supportEmail: "support@virtualxcellence.com",
   phones: {
@@ -75,49 +76,11 @@ export const company = {
 export const yearsInBusiness = () => new Date().getFullYear() - company.foundedYear;
 
 export const locations: Location[] = [
-  {
-    country: "Canada",
-    city: "Mississauga, Ontario",
-    role: "Headquarters",
-    entity: "Virtual Xcellence Inc.",
-    address: ["5160 Explorer Dr, Unit 30", "Mississauga, ON L4W 4T7"],
-    postal: { street: "5160 Explorer Dr, Unit 30", locality: "Mississauga", region: "ON", code: "L4W 4T7", country: "CA" },
-    phone: company.phones.canada,
-  },
-  {
-    country: "Canada",
-    city: "Calgary, Alberta",
-    role: "Office",
-    entity: "Virtual Xcellence Canada Inc.",
-    address: ["5120 47 St NE, Unit 119", "Calgary, AB T3J 4K3"],
-    postal: { street: "5120 47 St NE, Unit 119", locality: "Calgary", region: "AB", code: "T3J 4K3", country: "CA" },
-  },
-  {
-    country: "Canada",
-    city: "Ahmic Harbour, Ontario",
-    role: "Office",
-    entity: "Virtual Xcellence Canada Inc.",
-    address: ["81 Ahmic Street", "Ahmic Harbour, ON P0A 1P0"],
-    postal: { street: "81 Ahmic Street", locality: "Ahmic Harbour", region: "ON", code: "P0A 1P0", country: "CA" },
-  },
-  {
-    country: "India",
-    city: "Delhi NCR",
-    role: "Delivery centre",
-    entity: "Virtual Xcellence Innovations Pvt. Ltd.",
-    address: ["332, 3rd Floor, Angel Corporate Plaza", "Angel Mega Mall, Kaushambi, Delhi NCR"],
-    postal: { street: "332, 3rd Floor, Angel Corporate Plaza, Angel Mega Mall, Kaushambi", locality: "Delhi NCR", region: "Delhi NCR", country: "IN" },
-    phone: company.phones.india,
-  },
-];
-
-/** Same milestones as before, with one consistent founding story. */
-export const history = [
-  { period: "2005", text: "Founded in India as a software development company serving small and mid-sized businesses." },
-  { period: "2009", text: "Expanded to Canada, now home to our headquarters." },
-  { period: "2016", text: "Added consulting and fractional CTO and CFO services." },
-  { period: "2019", text: "Extended delivery into AI, automation and cloud." },
-  { period: "2022", text: "Took on larger transformation programmes with enterprise clients." },
+  { id: "mississauga", entity: "Virtual Xcellence Inc.", zone: "America/Toronto", postal: { street: "5160 Explorer Dr, Unit 30", locality: "Mississauga", region: "ON", code: "L4W 4T7", country: "CA" }, phone: company.phones.canada },
+  { id: "calgary", entity: "Virtual Xcellence Canada Inc.", zone: "America/Edmonton", postal: { street: "5120 47 St NE, Unit 119", locality: "Calgary", region: "AB", code: "T3J 4K3", country: "CA" } },
+  { id: "ahmic-harbour", entity: "Virtual Xcellence Canada Inc.", zone: "America/Toronto", postal: { street: "81 Ahmic Street", locality: "Ahmic Harbour", region: "ON", code: "P0A 1P0", country: "CA" } },
+  { id: "delhi", entity: "Virtual Xcellence Innovations Pvt. Ltd.", zone: "Asia/Kolkata", postal: { street: "332, 3rd Floor, Angel Corporate Plaza, Angel Mega Mall, Kaushambi", locality: "Delhi NCR", region: "Delhi NCR", country: "IN" }, phone: company.phones.india },
+  { id: "riyadh", zone: "Asia/Riyadh", postal: { street: "Salahuddin Street, Al-Malaz, P.O. Box 22680", locality: "Riyadh", region: "Riyadh", code: "11312", country: "SA" } },
 ];
 
 /** Add real people only. Order is the display order. */
@@ -143,13 +106,25 @@ export const clients: ClientOrg[] = [
   { name: "iGATE", logo: logo("igate"), region: "international", relationship: "unconfirmed" },
   { name: "Evernote", logo: logo("enernote"), region: "international", relationship: "unconfirmed" },
   { name: "Sony VAIO", logo: logo("sony-yio"), region: "international", relationship: "unconfirmed" },
+  { name: "HP", logo: logo("hp"), region: "international", relationship: "unconfirmed" },
+  { name: "Thales", logo: logo("thales"), region: "international", relationship: "unconfirmed" },
+  { name: "EADS", region: "international", relationship: "unconfirmed" },
+  { name: "Avis", logo: logo("avis"), region: "international", relationship: "unconfirmed" },
+  { name: "MG Rover", region: "international", relationship: "unconfirmed" },
+  { name: "Bank Albilad", logo: logo("albilad"), region: "gcc", relationship: "unconfirmed" },
+  { name: "Jarir Bookstore", logo: logo("jarir"), region: "gcc", relationship: "unconfirmed" },
+  { name: "Saudi Paper Group", logo: logo("saudi-paper"), region: "gcc", relationship: "unconfirmed" },
+  { name: "Philips SLC", logo: logo("philips-slc"), region: "gcc", relationship: "unconfirmed" },
+  { name: "Defence sector", region: "gcc", relationship: "unconfirmed" },
 ];
 
-/** Saudi and GCC presence. Null values stay off the public page. */
-export const gcc = {
-  /** LinkedIn lists Riyadh; the site has never published an address or entity. */
-  office: null as Location | null,
-  localPartner: null as string | null,
-  regionalLead: null as Leader | null,
-  supportHours: null as string | null,
+/** The order of the offices and phone numbers in each version. The first office is the one named first everywhere. */
+export const officeOrder: Record<Locale, Location["id"][]> = {
+  en: ["mississauga", "calgary", "ahmic-harbour", "delhi", "riyadh"],
+  in: ["delhi", "mississauga", "calgary", "ahmic-harbour", "riyadh"],
+  ar: ["riyadh", "mississauga", "calgary", "ahmic-harbour", "delhi"],
 };
+export const officesFor = (locale: Locale) => officeOrder[locale].map((id) => locations.find((l) => l.id === id)!);
+
+/** Every version shows the same organizations. The Arabic one starts with those from the region. */
+export const clientsFor = (locale: Locale) => (locale === "ar" ? [...clients.filter((c) => c.region === "gcc"), ...clients.filter((c) => c.region !== "gcc")] : clients);

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/mock/kit";
+import { useUi } from "@/i18n/client";
 import { Scene } from "@/components/mock/Shots";
 import Photo from "@/components/site/Photo";
 import type { Backdrop } from "@/content/landing/types";
@@ -8,6 +9,7 @@ import type { SceneName } from "@/content/scenes";
 
 /** Drag the handle: loose notes on the left, the same work in order on the right. */
 export const CompareSlider = ({ rows, bg }: { rows: string[][]; bg: SceneName }) => {
+  const ui = useUi();
   const box = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(50);
 
@@ -51,12 +53,12 @@ export const CompareSlider = ({ rows, bg }: { rows: string[][]; bg: SceneName })
           <Scene bg={bg} />
           <ul className="cmp__card">{rows.map(([, b]) => <li key={b}><i><Icon n="check" /></i>{b}</li>)}</ul>
         </div>
-        <span className="cmp__tag">Today</span>
-        <span className="cmp__tag is-right">With us</span>
+        <span className="cmp__tag">{ui.today}</span>
+        <span className="cmp__tag is-right">{ui.withUs}</span>
         <b className="cmp__line" />
-        <input type="range" min={6} max={94} value={x} onChange={(e) => setX(+e.target.value)} aria-label="Drag to compare today with working with us" />
+        <input type="range" min={6} max={94} value={x} onChange={(e) => setX(+e.target.value)} aria-label={ui.slider.label} />
       </div>
-      <dl className="sr-only">{rows.map(([a, b]) => <div key={a}><dt>Today: {a}</dt><dd>With us: {b}</dd></div>)}</dl>
+      <dl className="sr-only">{rows.map(([a, b]) => <div key={a}><dt>{ui.today}: {a}</dt><dd>{ui.withUs}: {b}</dd></div>)}</dl>
     </>
   );
 };
@@ -65,6 +67,7 @@ const signs: IconName[] = ["clock", "alert", "refresh", "users", "file"];
 
 /** A switch that turns every card over: the problem in front, a photo and the answer behind. */
 export const FlipCards = ({ rows, photos }: { rows: string[][]; photos: Backdrop[] }) => {
+  const ui = useUi();
   const box = useRef<HTMLDivElement>(null);
   const [after, setAfter] = useState(false);
 
@@ -82,9 +85,9 @@ export const FlipCards = ({ rows, photos }: { rows: string[][]; photos: Backdrop
 
   return (
     <div className={`flp${after ? " is-after" : ""}`} ref={box}>
-      <div className="swt" role="group" aria-label="Compare">
-        <button type="button" aria-pressed={!after} onClick={() => setAfter(false)}>Today</button>
-        <button type="button" aria-pressed={after} onClick={() => setAfter(true)}>With us</button>
+      <div className="swt" role="group" aria-label={ui.compare}>
+        <button type="button" aria-pressed={!after} onClick={() => setAfter(false)}>{ui.today}</button>
+        <button type="button" aria-pressed={after} onClick={() => setAfter(true)}>{ui.withUs}</button>
       </div>
       <ul className={`flp__grid is-${rows.length}`}>
         {rows.map(([a, b], i) => {
@@ -103,6 +106,7 @@ export const FlipCards = ({ rows, photos }: { rows: string[][]; photos: Backdrop
 
 /** Notes from a first meeting: what's in the way, and what people want in its place. */
 export const Untangle = ({ problems, goals }: { problems: string[]; goals: string[] }) => {
+  const ui = useUi();
   const box = useRef<HTMLDivElement>(null);
   const [tidy, setTidy] = useState(false);
 
@@ -121,8 +125,8 @@ export const Untangle = ({ problems, goals }: { problems: string[]; goals: strin
   return (
     <div className={`unt${tidy ? " is-tidy" : ""}`} ref={box}>
       <Scene bg="haze" />
-      <section><h3>What&apos;s in the way</h3><ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul></section>
-      <section className="is-goal"><h3>What you want instead</h3><ul>{goals.map((g, i) => <li key={g} style={{ "--i": i } as React.CSSProperties}><i><Icon n="check" /></i>{g}</li>)}</ul></section>
+      <section><h3>{ui.problems.now}</h3><ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul></section>
+      <section className="is-goal"><h3>{ui.problems.goal}</h3><ul>{goals.map((g, i) => <li key={g} style={{ "--i": i } as React.CSSProperties}><i><Icon n="check" /></i>{g}</li>)}</ul></section>
     </div>
   );
 };

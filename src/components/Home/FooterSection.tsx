@@ -1,6 +1,8 @@
-import Link from "next/link";
-import { company } from "@/content/company";
-import { solutions } from "@/content/solutions";
+import Link from "@/i18n/Link";
+import { company, officesFor } from "@/content/company";
+import { content, getLocale } from "@/i18n/server";
+import { fill } from "@/i18n/text";
+import Versions from "@/components/site/Versions";
 import { Button } from "@/components/site/ui";
 import { contactHref } from "@/content/topics";
 
@@ -13,19 +15,15 @@ interface FooterProps {
   cta?: boolean;
 }
 
-const FooterSection: React.FC<FooterProps> = ({
-  ctaHeading = "Start with a conversation, or a small pilot",
-  ctaText = "Tell us what you're trying to fix. We'll say whether we can help, who would lead it and what a sensible first step looks like.",
-  buttonLabel = "Discuss your project",
-  buttonLink = contactHref("project"),
-  cta = true,
-}) => (
+const FooterSection = ({ ctaHeading, ctaText, buttonLabel, buttonLink = contactHref("project"), cta = true }: FooterProps) => {
+  const c = content(), t = c.ui.footer;
+  return (
   <footer className="vx vx-footer">
     {cta && <div className="vx-footer__cta" style={{ backgroundImage: "url(/assets/imgs/site/sized/window-1080.webp)" }}>
       <div>
-        <h2>{ctaHeading}</h2>
-        <p>{ctaText}</p>
-        <Button href={buttonLink}>{buttonLabel}</Button>
+        <h2>{ctaHeading || t.heading}</h2>
+        <p>{ctaText || c.ui.enquire}</p>
+        <Button href={buttonLink}>{buttonLabel || c.ui.discuss}</Button>
       </div>
     </div>}
 
@@ -33,58 +31,58 @@ const FooterSection: React.FC<FooterProps> = ({
       <div className="vx-footer__cols">
         <div className="vx-footer__about">
           <img src="/assets/imgs/logo/VX-Logo.png" alt="Virtual Xcellence" width={148} height={36} />
-          <p>{company.summary}</p>
+          <p>{c.company.summary}</p>
           <ul className="vx-footer__social">
             <li><a href={company.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href={company.social.x} target="_blank" rel="noopener noreferrer">X</a></li>
             <li><a href={company.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
           </ul>
         </div>
-        <nav aria-label="Solutions">
-          <h3>Solutions</h3>
+        <nav aria-label={t.solutions}>
+          <h3>{t.solutions}</h3>
           <ul>
-            {solutions.map((s) => (
+            {c.solutions.map((s) => (
               <li key={s.slug}><Link href={`/solutions/${s.slug}`}>{s.title}</Link></li>
             ))}
-            <li><Link href="/industries">Industries</Link></li>
+            <li><Link href="/industries">{t.industries}</Link></li>
           </ul>
         </nav>
-        <nav aria-label="Company">
-          <h3>Company</h3>
+        <nav aria-label={t.company}>
+          <h3>{t.company}</h3>
           <ul>
-            <li><Link href="/about">About</Link></li>
-            <li><Link href="/about/leadership">Leadership</Link></li>
-            <li><Link href="/about/credentials">Credentials</Link></li>
-            <li><Link href="/work">Our work</Link></li>
-            <li><Link href="/lab">Innovation Lab</Link></li>
-            <li><Link href="/insights">Insights</Link></li>
-            <li><Link href="/saudi-arabia-gcc">Saudi Arabia & GCC</Link></li>
-            <li><Link href="/careers">Careers</Link></li>
+            <li><Link href="/about">{t.links.about}</Link></li>
+            <li><Link href="/about/leadership">{t.links.leadership}</Link></li>
+            <li><Link href="/about/credentials">{t.links.credentials}</Link></li>
+            <li><Link href="/work">{t.links.work}</Link></li>
+            <li><Link href="/lab">{t.links.lab}</Link></li>
+            <li><Link href="/insights">{t.links.insights}</Link></li>
+            {getLocale() === "ar" && <li><Link href="/saudi-arabia-gcc">{c.pages.sitemap.names.region}</Link></li>}
+            <li><Link href="/careers">{t.links.careers}</Link></li>
           </ul>
         </nav>
         <div>
-          <h3>Contact</h3>
+          <h3>{t.contact}</h3>
           <ul>
-            <li>Canada <a href={company.phones.canada.href}>{company.phones.canada.label}</a></li>
-            <li>India <a href={company.phones.india.href}>{company.phones.india.label}</a></li>
+            {officesFor(getLocale()).map((l) => l.phone && <li key={l.id}>{c.offices[l.id].country} <a href={l.phone.href} dir="ltr">{l.phone.label}</a></li>)}
             <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
-            <li><Link href="/about/locations">Office addresses</Link></li>
+            <li><Link href="/about/locations">{t.links.locations}</Link></li>
           </ul>
         </div>
       </div>
 
       <div className="vx-footer__legal">
-        <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
+        <p>{fill(t.rights, { year: new Date().getFullYear(), company: company.name })}</p>
         <ul>
-          <li><Link href="/terms-conditions">Terms & Conditions</Link></li>
-          <li><Link href="/terms-of-sale">Terms of Sale</Link></li>
-          <li><Link href="/refund-policy">Refund Policy</Link></li>
-          <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-          <li><Link href="/sitemap">Sitemap</Link></li>
+          <li><Link href="/terms-conditions">{t.legal.terms}</Link></li>
+          <li><Link href="/terms-of-sale">{t.legal.sale}</Link></li>
+          <li><Link href="/refund-policy">{t.legal.refund}</Link></li>
+          <li><Link href="/privacy-policy">{t.legal.privacy}</Link></li>
+          <li><Link href="/sitemap">{t.legal.sitemap}</Link></li>
         </ul>
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default FooterSection;

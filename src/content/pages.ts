@@ -1,7 +1,6 @@
-import { solutions } from "./solutions";
-import { articleTopics } from "./article-topics";
-import { articlesInTopic, publishedArticles } from "./articles";
-import { publishedCaseStudies } from "./work";
+import { locales, type Locale } from "@/i18n/config";
+import { bundles } from ".";
+import { articlesInTopic, getArticle, publishedArticles } from "./articles";
 
 export interface PageEntry {
   path: string;
@@ -10,85 +9,31 @@ export interface PageEntry {
   changed?: string;
 }
 
-/** Every public page. Feeds /sitemap and /sitemap.xml. A function, so articles dated for later join on their day. */
-export const pageGroups = (): { group: string; pages: PageEntry[] }[] => [
-  {
-    group: "Solutions",
-    pages: [{ path: "/solutions", title: "All solutions" }, ...solutions.map((s) => ({ path: `/solutions/${s.slug}`, title: s.title }))],
-  },
-  {
-    group: "Services",
-    pages: [
-      { path: "/services/ai-automation", title: "AI & Automation" },
-      { path: "/services/integration-and-professional-services", title: "Integration & Professional Services" },
-      { path: "/services/development", title: "Development" },
-      { path: "/services/cloud-infrastructure", title: "Cloud & Infrastructure" },
-      { path: "/services/cybersecurity", title: "Cybersecurity" },
-      { path: "/services/consultation", title: "Consultation" },
-      { path: "/services/fractional-cto", title: "Fractional CTO" },
-      { path: "/services/fractional-cfo", title: "Fractional CFO" },
-      { path: "/services/business-transformation", title: "Business Transformation" },
-      { path: "/services/business-process-outsourcing", title: "Business Process Outsourcing" },
-    ],
-  },
-  {
-    group: "Industries",
-    pages: [
-      { path: "/industries", title: "All industries" },
-      { path: "/industries/finance", title: "Finance" },
-      { path: "/industries/retail", title: "Retail & E-commerce" },
-      { path: "/industries/manufacturing", title: "Industrial & Manufacturing" },
-      { path: "/industries/government", title: "Government" },
-      { path: "/industries/healthcare", title: "Healthcare" },
-      { path: "/industries/education", title: "Education" },
-    ],
-  },
-  {
-    group: "Our work",
-    pages: [
-      { path: "/work", title: "Our work" },
-      ...publishedCaseStudies().map((e) => ({ path: `/work/${e.slug}`, title: `${e.sector}: ${e.title}` })),
-      { path: "/lab", title: "Innovation Lab" },
-    ],
-  },
-  {
-    group: "Company",
-    pages: [
-      { path: "/about", title: "About" },
-      { path: "/about/leadership", title: "Leadership" },
-      { path: "/about/credentials", title: "Credentials & due diligence" },
-      { path: "/about/locations", title: "Locations" },
-      { path: "/careers", title: "Careers" },
-      { path: "/contact", title: "Contact" },
-    ],
-  },
-  {
-    group: "Insights",
-    pages: [
-      { path: "/insights", title: "All insights", changed: publishedArticles()[0]?.published },
-      ...articleTopics.filter((t) => articlesInTopic(t.key).length).map((t) => ({ path: `/insights/topics/${t.slug}`, title: t.title, changed: articlesInTopic(t.key)[0].published })),
-    ],
-  },
-  ...articleTopics.filter((t) => articlesInTopic(t.key).length).map((t) => ({
-    group: `Guides: ${t.title}`,
-    pages: articlesInTopic(t.key).map((a) => ({ path: `/insights/${a.slug}`, title: a.title, changed: a.updated || a.published })),
-  })),
-  {
-    group: "Saudi Arabia & GCC",
-    pages: [
-      { path: "/saudi-arabia-gcc", title: "Saudi Arabia & GCC" },
-      { path: "/ar/saudi-arabia-gcc", title: "المملكة العربية السعودية ودول الخليج" },
-    ],
-  },
-  {
-    group: "Legal",
-    pages: [
-      { path: "/privacy-policy", title: "Privacy Policy" },
-      { path: "/terms-conditions", title: "Terms & Conditions" },
-      { path: "/terms-of-sale", title: "Terms of Sale" },
-      { path: "/refund-policy", title: "Refund Policy" },
-    ],
-  },
-];
+/** Every public page of a version. Feeds the sitemap page and /sitemap.xml. A function, so articles dated for later join on their day. */
+export const pageGroups = (locale: Locale): { group: string; pages: PageEntry[] }[] => {
+  const c = bundles[locale], t = c.pages.sitemap.names;
+  const topics = c.articleTopics.filter((x) => articlesInTopic(locale, x.key).length);
+  return [
+    { group: t.solutions, pages: [{ path: "/solutions", title: t.allSolutions }, ...c.solutions.map((s) => ({ path: `/solutions/${s.slug}`, title: s.title }))] },
+    { group: t.services, pages: c.services.map((s) => ({ path: `/services/${s.slug}`, title: s.title })) },
+    { group: t.industries, pages: [{ path: "/industries", title: t.allIndustries }, ...c.industries.map((i) => ({ path: `/industries/${i.slug}`, title: i.title }))] },
+    { group: t.work, pages: [{ path: "/work", title: t.work }, ...c.engagements.filter((e) => e.caseStudy).map((e) => ({ path: `/work/${e.slug}`, title: `${e.sector}: ${e.title}` })), { path: "/lab", title: t.lab }] },
+    { group: t.company, pages: [["/about", t.about], ["/about/leadership", t.leadership], ["/about/credentials", t.credentials], ["/about/locations", t.locations], ["/careers", t.careers], ["/contact", t.contact], ...(locale === "ar" ? [["/saudi-arabia-gcc", t.region]] : [])].map(([path, title]) => ({ path, title })) },
+    { group: t.insights, pages: [{ path: "/insights", title: t.allInsights, changed: publishedArticles(locale)[0]?.published }, ...topics.map((x) => ({ path: `/insights/topics/${x.slug}`, title: x.title, changed: articlesInTopic(locale, x.key)[0].published }))] },
+    ...topics.map((x) => ({ group: `${t.guides}: ${x.title}`, pages: articlesInTopic(locale, x.key).map((a) => ({ path: `/insights/${a.slug}`, title: a.title, changed: a.updated || a.published })) })),
+    { group: t.legal, pages: [["/privacy-policy", c.ui.footer.legal.privacy], ["/terms-conditions", c.ui.footer.legal.terms], ["/terms-of-sale", c.ui.footer.legal.sale], ["/refund-policy", c.ui.footer.legal.refund]].map(([path, title]) => ({ path, title })) },
+  ];
+};
 
-export const allPages = () => pageGroups().flatMap((g) => g.pages);
+export const allPages = (locale: Locale): PageEntry[] => [{ path: "/", title: bundles[locale].ui.home }, ...pageGroups(locale).flatMap((g) => g.pages)];
+
+/** The versions in which a page exists as a page of its own. Search engines are told about exactly these. */
+export const versionsOf = (path: string): Locale[] => {
+  const [, first, slug, topic] = path.split("/");
+  if (path === "/saudi-arabia-gcc") return ["ar"];
+  if (first === "careers" && slug) return ["en"];
+  if (first === "insights" && slug === "topics") return locales.filter((l) => { const t = bundles[l].articleTopics.find((x) => x.slug === topic); return t && l !== "in" && articlesInTopic(l, t.key).length > 0; });
+  // India shows the English articles, so the main site keeps the search listing.
+  if (first === "insights" && slug) return (["en", "ar"] as Locale[]).filter((l) => getArticle(l, slug));
+  return [...locales];
+};

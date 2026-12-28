@@ -1,6 +1,7 @@
 import { Brand, Icon } from "@/components/mock/kit";
 import type { Glance as Spec } from "@/content/landing/types";
 import InView from "./InView";
+import Week from "./Week";
 import { logos } from "@/content/logos";
 
 export const Logo = ({ name }: { name: string }) => {
@@ -39,7 +40,7 @@ const body = (v: Spec) => {
     case "gauge": return <div className="g-gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle className="is-on" cx="60" cy="60" r="50" pathLength={100} strokeDasharray={`${v.v} 100`} /></svg><p><strong>{v.n}</strong>{v.t && <small>{v.t}</small>}</p></div>;
     case "compare": return <table className="g-table"><thead><tr><td />{v.c.map((c, i) => <th key={c} className={i === v.hi ? "is-hi" : undefined}>{c}</th>)}</tr></thead><tbody>{v.r.map(([a, ...rest]) => <tr key={a}><th>{a}</th>{rest.map((x, i) => <td key={i} className={i === v.hi ? "is-hi" : undefined}>{x}</td>)}</tr>)}</tbody></table>;
     case "matrix": return <table className="g-table"><thead><tr><td />{v.c.map((c) => <th key={c}>{c}</th>)}</tr></thead><tbody>{v.r.map(([a, on]) => <tr key={a}><th>{a}</th>{on.map((x, i) => <td key={i}>{x ? <i className="g-tick"><Icon n="check" /></i> : <i className="g-no" />}</td>)}</tr>)}</tbody></table>;
-    case "week": return <div className="g-week">{["Mon", "Tue", "Wed", "Thu", "Fri"].map((d, i) => <span key={d} className={v.d[i] ? "is-on" : undefined}><small>{d}</small><b>{i + 2}</b></span>)}</div>;
+    case "week": return <Week on={v.d} />;
     case "feed": return <ol className="g-feed">{v.r.map(([t, x]) => <li key={t + x} className={hot(x)}><time>{t}</time><i /><span>{plain(x)}</span></li>)}</ol>;
   }
 };

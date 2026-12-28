@@ -13,6 +13,8 @@ export interface Article {
   page: string;
   /** Photo name in public/assets/imgs/site, without .webp */
   image?: string;
+  /** Set to en, in or ar when an article suits only that version. */
+  only?: string;
   advice?: "legal" | "tax" | "financial";
   /** Who has to approve it first. An article with this line is finished but not shown on the live site. */
   hold?: string;
@@ -26,10 +28,10 @@ export interface Article {
   minutes: number;
 }
 
-const QUESTIONS = /^## Common questions\s*$/m;
+const QUESTIONS = /^## (?:Common questions|أسئلة شائعة)\s*$/m;
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
-export const anchor = (s: string) => plain(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+export const anchor = (s: string) => plain(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9\u0621-\u064a]+/g, "-").replace(/^-|-$/g, "") || "section";
 
 const frontMatter = (raw: string) => {
   const meta: Record<string, string | string[]> = {};
@@ -97,6 +99,7 @@ export const parseArticle = (slug: string, raw: string): Article => {
     author: text("author"),
     page: text("page") || "/insights",
     image: text("image"),
+    only: text("only"),
     advice: text("advice") as Article["advice"],
     hold: text("hold"),
     takeaways: list("takeaways"),

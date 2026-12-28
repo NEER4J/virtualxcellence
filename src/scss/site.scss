@@ -1,7 +1,12 @@
 /* Virtual Xcellence site styles. Everything is scoped under .vx */
 
+/* 1 when the page reads left to right, -1 when it reads right to left. For movements and gradients, which CSS can't mirror itself. */
+:root { --dir: 1; }
+[dir="rtl"] { --dir: -1; }
+
 :root {
-  --font_instrumentsans: "Google Sans Flex Variable", system-ui, sans-serif;
+  /* The second font only has Arabic letters. */
+  --font_instrumentsans: "Google Sans Flex Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --vx-ink: #101011;
   --vx-navy: #161617;
   --vx-red: #db1f2b;
@@ -63,7 +68,7 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
 .lp-hero, .lp-frame, .vx-footer__cta { .vx-btn--primary { background: #fff; color: var(--vx-ink); &:hover { background: #ececea; color: var(--vx-ink); } } }
 
 /* Header */
-.vx-skip { position: absolute; left: -9999px; &:focus { left: 16px; top: 12px; z-index: 5; background: #fff; padding: 10px 14px; } }
+.vx-skip { position: absolute; inset-inline-start: -9999px; &:focus { inset-inline-start: 16px; top: 12px; z-index: 5; background: #fff; padding: 10px 14px; } }
 .vx-header {
   position: sticky; z-index: 100; top: 0; background: #fff; border-bottom: 1px solid var(--vx-line);
 
@@ -77,7 +82,7 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
 
   > ul { display: flex; align-items: center; }
   > ul > li > a, > ul > li > button { display: flex; align-items: center; height: var(--vx-header); padding: 0 14px; font-size: 15px; font-weight: var(--vx-mid); color: var(--vx-ink); white-space: nowrap; transition: color .2s, box-shadow .2s; }
-  > ul > li > button::after { content: ""; width: 6px; height: 6px; margin: -3px 0 0 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  > ul > li > button::after { content: ""; width: 6px; height: 6px; margin-block: -3px 0; margin-inline: 8px 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
   > ul > li.is-open > button::after { transform: translateY(3px) rotate(225deg); }
   > ul > li.is-current > a, > ul > li.is-current > button { box-shadow: inset 0 -2px 0 var(--vx-red); }
   > .vx-btn { min-height: 40px; padding: 8px 20px; font-size: 14px; }
@@ -97,14 +102,14 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
 @media (min-width: 1200px) {
   .vx-header { --glide: cubic-bezier(.32, .72, 0, 1); }
   .vx-header__bar { position: relative; z-index: 2; background: #fff; }
-  .vx-mega { display: block; position: absolute; z-index: 0; top: 100%; left: 0; right: 0; height: 1000px; background: #fff; transform: scaleY(var(--mega, 0)); transform-origin: top; transition: transform .36s var(--glide); pointer-events: none; .has-menu > & { transition-duration: .5s; } .is-switching > & { transition-duration: .42s; } }
+  .vx-mega { display: block; position: absolute; z-index: 0; top: 100%; inset-inline-start: 0; inset-inline-end: 0; height: 1000px; background: #fff; transform: scaleY(var(--mega, 0)); transform-origin: top; transition: transform .36s var(--glide); pointer-events: none; .has-menu > & { transition-duration: .5s; } .is-switching > & { transition-duration: .42s; } }
   .vx-nav__line { display: block; position: absolute; z-index: 3; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--vx-ink); opacity: 0; transform: translateX(var(--tab-x, 0)) scaleX(var(--tab-w, .5)); transform-origin: left; transition: opacity .2s; pointer-events: none; .has-menu & { opacity: 1; } .is-switching & { transition: opacity .2s, transform .42s var(--glide); } }
   .vx-nav { position: relative; }
 
   .vx-menu {
-    position: fixed; z-index: 1; top: calc(var(--vx-header) + 1px); left: 0; right: 0; max-height: calc(100svh - var(--vx-header)); overflow: hidden auto; overscroll-behavior: contain;
+    position: fixed; z-index: 1; top: calc(var(--vx-header) + 1px); inset-inline-start: 0; inset-inline-end: 0; max-height: calc(100svh - var(--vx-header)); overflow: hidden auto; overscroll-behavior: contain;
     visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .16s ease, transform .3s ease, visibility 0s .3s;
-    .is-before > & { transform: translateX(-36px); } .is-after > & { transform: translateX(36px); }
+    .is-before > & { transform: translateX(calc(var(--dir) * -36px)); } .is-after > & { transform: translateX(calc(var(--dir) * 36px)); }
     .is-open > & { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .32s .07s ease, transform .5s .02s var(--glide), visibility 0s; }
 
     &__in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 64px; padding: 52px max(24px, calc((100vw - 1240px) / 2)) 64px; }
@@ -125,13 +130,13 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
 @media (max-width: 1199px) {
   .vx-header__toggle { display: block; }
   .vx-nav {
-    display: block; position: absolute; top: 100%; left: 0; right: 0; height: calc(100svh - var(--vx-header)); padding: 8px 20px 40px; background: #fff; overflow-y: auto;
+    display: block; position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; height: calc(100svh - var(--vx-header)); padding: 8px 20px 40px; background: #fff; overflow-y: auto;
     visibility: hidden; opacity: 0; transform: translateY(-14px); transition: opacity .25s, transform .25s, visibility 0s .25s;
     &.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .35s, transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
     > ul { display: block; }
     > ul > li { border-bottom: 1px solid var(--vx-line); }
     > ul > li > a, > ul > li > button { width: 100%; height: 60px; padding: 0; font-size: 19px; letter-spacing: -.01em; justify-content: space-between; }
-    > ul > li > button::after { width: 9px; height: 9px; margin-right: 4px; }
+    > ul > li > button::after { width: 9px; height: 9px; margin-inline-end: 4px; }
     > ul > li.is-current > a, > ul > li.is-current > button { box-shadow: none; }
     > .vx-btn { width: 100%; min-height: 50px; margin-top: 28px; font-size: 16px; }
   }
@@ -148,7 +153,7 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
 /* Footer */
 .vx-footer { margin: 12px; padding: 12px 0 32px; border-radius: 24px; background: var(--vx-ink); color: #fff; overflow: hidden;
   &__cta { position: relative; display: flex; align-items: center; justify-content: end; min-height: 460px; margin: 0 12px; padding: 48px max(24px, calc((100vw - 1240px) / 2 - 24px)); border-radius: 16px; overflow: hidden; background-size: cover; background-position: 20% 30%;
-    &::before { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(16, 16, 17, .86) 10%, rgba(16, 16, 17, .1) 75%); } > div { position: relative; width: min(100%, 440px); }
+    &::before { content: ""; position: absolute; inset: 0; background: linear-gradient(calc(var(--dir) * 270deg), rgba(16, 16, 17, .86) 10%, rgba(16, 16, 17, .1) 75%); } > div { position: relative; width: min(100%, 440px); }
     h2 { font-size: clamp(28px, 3vw, 44px); font-weight: var(--vx-title); line-height: 1.14; letter-spacing: -.02em; } p { margin: 18px 0 32px; font-size: 16px; } }
   &__cols { display: grid; grid-template-columns: 4fr 3fr 2fr 3fr; gap: 56px 48px; padding: 80px 0 72px;
     h3 { font-size: 15px; margin-bottom: 14px; } li { padding: 6px 0; font-size: 14px; color: #b4b4b7; } a:hover { color: #fff; text-decoration: underline; } }
@@ -160,3 +165,11 @@ html { scroll-padding-top: calc(var(--vx-header) + 24px); }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vx *, .vx-nav, .vx-scrim { transition: none !important; } }
+
+/* Version switcher */
+.vx-versions { position: relative; margin-inline: 4px 10px;
+  summary { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 99px; font-size: 15px; cursor: pointer; list-style: none; transition: background-color .2s; &::-webkit-details-marker { display: none; } &:hover { background: var(--vx-tint); } &:focus-visible { outline: 3px solid var(--vx-red); outline-offset: 2px; } svg { width: 19px; height: 19px; } }
+  ul { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 5; display: grid; min-width: 170px; padding: 8px !important; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 16, 17, .06), 0 24px 50px -20px rgba(16, 16, 17, .35); }
+  a { display: block; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: var(--vx-ink); &:hover { background: var(--vx-tint); } &[aria-current] { background: var(--vx-tint); } }
+  @media (max-width: 1199px) { margin: 18px 0 8px; summary { display: none; } &::details-content { content-visibility: visible; block-size: auto; } ul { position: static; display: flex; min-width: 0; padding: 0 !important; box-shadow: none; } a { padding: 10px 18px; background: var(--vx-tint); &[aria-current] { background: var(--vx-ink); color: #fff; } } }
+}

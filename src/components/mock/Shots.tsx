@@ -1,14 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import Photo from "@/components/site/Photo";
 import { isDark, isPlain, plains, sceneSrc, type SceneName } from "@/content/scenes";
-import { Brand, Icon, type IconName } from "./kit";
-import { phones } from "./Phones";
-import type { Shot, Tone } from "./shot-types";
+import { Brand, Ic, Icon, Two } from "./kit";
+import PhoneShot from "./Phones";
+import type { Shot } from "./shot-types";
+
+export { Ic, Two };
 
 type Of<K extends Shot["k"]> = Extract<Shot, { k: K }>;
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
-export const Ic = ({ n, tone = "sand" }: { n: IconName; tone?: Tone }) => <i className={`sh-ic is-${tone}`}><Icon n={n} /></i>;
-export const Two = ({ a, b }: { a: string; b: string }) => <span className="sh-two"><b>{a}</b><small>{b}</small></span>;
 export const Rows = ({ r }: { r: [string, string][] }) => <dl className="sh-rows">{r.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>;
 
 /** Joins points gently without overshooting. */
@@ -26,7 +26,7 @@ export const Line = ({ a, b, dot, range, at }: { a: number[]; b?: number[]; dot?
   return (
     <span className="sh-line">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path className="is-fill" d={`${path(p.slice(0, cut))} L${p[cut - 1][0]},100 L0,100Z`} /><path d={path(p.slice(0, cut))} />{b && <path className="is-next" d={path(p.slice(cut - 1))} />}</svg>
-      {(dot || at !== undefined) && <i style={{ left: `${ex}%`, top: `${ey}%` }} />}
+      {(dot || at !== undefined) && <i style={{ insetInlineStart: `${ex}%`, top: `${ey}%` }} />}
     </span>
   );
 };
@@ -51,7 +51,7 @@ const draw: { [K in Shot["k"]]: (v: Of<K>) => ReactNode } = {
   code: (v) => <><p className="sh-dots"><i /><i /><i /><span>{v.t}</span></p><ol>{v.l.map((x) => <li key={x} className={x[0] === "+" ? "is-new" : x[0] === "#" ? "is-dim" : undefined}>{x.replace(/^[+#] ?/, "")}</li>)}</ol><p className="sh-ok"><Icon n="check" />{v.ok}</p></>,
   todo: (v) => <><p className="sh-cap">{v.t}</p><ul className="sh-todo">{v.r.map(([a, on]) => <li key={a} className={on ? "is-on" : undefined}><i>{on && <Icon n="check" />}</i>{a}</li>)}</ul></>,
   ask: (v) => <><Ic n={v.i} tone="rose" /><p className="sh-mid"><b>{v.t}</b><small>{v.s}</small></p>{v.n && <strong className="sh-sumup">{v.n}</strong>}<p className="sh-two-btn"><i>{v.no}</i><i className="is-on">{v.yes}</i></p></>,
-  phone: (v) => { const { screen, note: [ic, tone, a, b, top] } = phones[v.v]; return <>{screen()}<p className="sh-beside" style={{ top: `${top}%` }}><Ic n={ic} tone={tone} /><Two a={a} b={b} /></p></>; },
+  phone: (v) => <PhoneShot id={v.v} />,
   slots: (v) => <><p className="sh-who"><Ic n="calendar" tone="sky" /><Two a={v.t} b={v.s} /></p><p className="sh-days">{v.d.map(([a, b], i) => <span key={a} className={i === v.on ? "is-on" : undefined}><small>{a}</small><b>{b}</b></span>)}</p><p className="sh-chips">{v.h.map((x, i) => <i key={x} className={i === v.at ? "is-on" : undefined}>{x}</i>)}</p><i className="sh-btn">{v.go}</i></>,
   track: (v) => <><p className="sh-cap">{v.t}<small>{v.s}</small></p><ol className="sh-track">{v.r.map(([a, b, st]) => <li key={a} className={`is-${st}`}><i>{st === "done" && <Icon n="check" />}</i><Two a={a} b={b} /></li>)}</ol></>,
   versus: (v) => <table><thead><tr><td />{v.c.map((c, i) => <th key={c} className={i === v.hi ? "is-on" : undefined}>{c}</th>)}</tr></thead><tbody>{v.r.map(([a, on]) => <tr key={a}><th>{a}</th>{on.map((x, i) => <td key={i} className={i === v.hi ? "is-on" : undefined}><i className={x ? "is-yes" : undefined}>{x ? <Icon n="check" /> : null}</i></td>)}</tr>)}</tbody></table>,

@@ -10,11 +10,12 @@ import Rail from "./Rail";
 import Score from "./Score";
 import Scrolly from "./Scrolly";
 import StepStrips from "./StepStrips";
+import { content } from "@/i18n/server";
 import { Band, Shift } from "./sections";
 
 export type ShowLayout = "scrolly" | "explorer" | "mosaic" | "mirror" | "rail";
 
-const Note = () => <p className="ld-sample">Pictures of screens are illustrations with sample data.</p>;
+const Note = () => <p className="ld-sample">{content().ui.picturesNote}</p>;
 
 /** Tiles of different widths, each a small mockup with its text underneath. `mirror` swaps the wide and narrow ones. */
 const Mosaic = ({ items, mirror }: { items: FeatureSpec[]; mirror?: boolean }) => (
@@ -43,7 +44,7 @@ export const Showcase = ({ title, intro, items, layout }: { title: string; intro
 
 /** Today against with us: a drag handle, turning cards or plain rows. */
 export const ShiftShow = ({ title, rows, look, calm = "haze", photos }: { title: string; rows: string[][]; look: "slider" | "flip" | "rows"; calm?: SceneName; photos: BackSpec[] }) =>
-  look === "rows" ? <Shift title={title} rows={rows} /> : <Band title={title} intro={look === "slider" ? "Drag the handle to see the difference." : undefined}>{look === "slider" ? <CompareSlider rows={rows} bg={calm} /> : <FlipCards rows={rows} photos={photos} />}</Band>;
+  look === "rows" ? <Shift title={title} rows={rows} /> : <Band title={title} intro={look === "slider" ? content().ui.slider.hint : undefined}>{look === "slider" ? <CompareSlider rows={rows} bg={calm} /> : <FlipCards rows={rows} photos={photos} />}</Band>;
 
 /** Steps as expanding photos. */
 export const StripSteps = ({ title, intro, items, photos, plain }: { title: string; intro?: string; items: { title: string; text: string }[]; photos: BackSpec[]; plain?: boolean }) => (
@@ -59,7 +60,7 @@ export const TrackSteps = ({ title, intro, items }: { title: string; intro?: str
 
 /** The four things a client keeps. */
 export const Pack = ({ items, docs }: { items: string[]; docs: Shot[] }) => (
-  <Band title="What you receive" intro="Four things that are yours to keep, whoever you work with next.">
+  <Band title={content().ui.pack.title} intro={content().ui.pack.intro}>
     <ul className="pck">{items.map((t, i) => <li key={t} className="rise"><ShotTile v={docs[i]} /><h3>{t}</h3></li>)}</ul>
   </Band>
 );
@@ -67,7 +68,7 @@ export const Pack = ({ items, docs }: { items: string[]; docs: Shot[] }) => (
 export const Board = ({ items }: { items: ScoreSpec[] }) => <section className="vx brd-wrap"><Score items={items} /></section>;
 
 export const Problems = ({ title, problems, goals }: { title: string; problems: string[]; goals: string[] }) => (
-  <Band title={title} intro="The problems people bring us, and what they want in their place."><Untangle problems={problems} goals={goals} /></Band>
+  <Band title={title} intro={content().ui.problems.intro}><Untangle problems={problems} goals={goals} /></Band>
 );
 
 /** Text beside three overlapping photos that drift at different speeds. */

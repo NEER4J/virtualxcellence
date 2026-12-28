@@ -1,4 +1,5 @@
 "use client";
+import { useUi } from "@/i18n/client";
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/site/Icons";
 import { photoInfo } from "@/components/site/Photo";
@@ -9,6 +10,7 @@ import { photoInfo } from "@/components/site/Photo";
  * The still shows at once. The video starts downloading well before it scrolls into view.
  */
 const Clip = ({ src, poster, label, eager }: { src: string; poster: string; label: string; eager?: boolean }) => {
+  const ui = useUi();
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const still = photoInfo(poster);
@@ -52,7 +54,7 @@ const Clip = ({ src, poster, label, eager }: { src: string; poster: string; labe
         <source src={`${src}-720.mp4`} type="video/mp4" media="(max-width: 767px)" />
         <source src={`${src}-1280.mp4`} type="video/mp4" />
       </video>
-      <button type="button" className="lp-clip-btn" onClick={toggle} aria-label={playing ? "Pause video" : "Play video"}>
+      <button type="button" className="lp-clip-btn" onClick={toggle} aria-label={playing ? ui.clip.pause : ui.clip.play}>
         {playing ? <PauseIcon /> : <PlayIcon />}
       </button>
     </>

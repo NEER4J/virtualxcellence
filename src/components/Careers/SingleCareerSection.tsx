@@ -1,14 +1,18 @@
 'use client'
 
 import { useState } from 'react'
+import type { CareerText } from '@/content/en/pages/career'
+import { useLocale, useUi } from '@/i18n/client'
 import { CareerPost } from '@/types/database.types'
 import toast, { Toaster } from 'react-hot-toast'
 
 interface SingleCareerSectionProps {
   career: CareerPost
+  t: CareerText
 }
 
-export default function SingleCareerSection({ career }: SingleCareerSectionProps) {
+export default function SingleCareerSection({ career, t }: SingleCareerSectionProps) {
+  const locale = useLocale(), ui = useUi().form
   const [applicationData, setApplicationData] = useState({
     applicant_name: '',
     applicant_email: '',
@@ -46,6 +50,7 @@ export default function SingleCareerSection({ career }: SingleCareerSectionProps
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          locale,
           career_post_id: career.id,
           applicant_name: applicationData.applicant_name,
           applicant_email: applicationData.applicant_email,
@@ -68,7 +73,7 @@ export default function SingleCareerSection({ career }: SingleCareerSectionProps
         throw new Error(result.error || 'Failed to submit application');
       }
 
-      toast.success('Application sent. We will reply by email.')
+      toast.success(t.sent)
       setApplicationData({
         applicant_name: '',
         applicant_email: '',
@@ -85,22 +90,22 @@ export default function SingleCareerSection({ career }: SingleCareerSectionProps
       })
     } catch (error) {
       console.error('Error submitting application:', error)
-      toast.error('Your application was not sent. Please try again.')
+      toast.error(t.failed)
     } finally {
       setIsSubmitting(false)
     }
   }
 
   const lists = [
-    { title: 'What you will do', items: career.responsibilities },
-    { title: 'What we look for', items: career.requirements },
-    { title: 'Skills', items: career.skills_required },
-    { title: 'Benefits', items: career.benefits }
+    { title: t.responsibilities, items: career.responsibilities },
+    { title: t.requirements, items: career.requirements },
+    { title: t.skills, items: career.skills_required },
+    { title: t.benefits, items: career.benefits }
   ].filter((l) => l.items && l.items.length > 0)
 
   const field = (name: keyof typeof applicationData, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <label className={`vx-field${props.type === 'url' ? ' wide' : ''}`}>
-      <span>{label} {!props.required && <small>(optional)</small>}</span>
+      <span>{label} {!props.required && <small>{ui.optional}</small>}</span>
       <input name={name} value={applicationData[name]} onChange={handleInputChange} {...props} />
     </label>
   )
@@ -110,7 +115,7 @@ export default function SingleCareerSection({ career }: SingleCareerSectionProps
       <Toaster position="top-center" />
       <div className="container vx-contact">
         <div className="vx-prose vx-prose--legal">
-          <h2>About the role</h2>
+          <h2>{t.about}</h2>
           <div dangerouslySetInnerHTML={{ __html: career.content }} />
           {lists.map((l) => (
             <div key={l.title}>
@@ -121,23 +126,23 @@ export default function SingleCareerSection({ career }: SingleCareerSectionProps
         </div>
 
         <div className="vx-panel">
-          <h2>Apply for this role</h2>
+          <h2>{t.apply}</h2>
           <form onSubmit={handleSubmit} className="vx-form">
-            {field('applicant_name', 'Full name', { required: true, autoComplete: 'name' })}
-            {field('applicant_email', 'Email', { required: true, type: 'email', autoComplete: 'email' })}
-            {field('applicant_phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
-            {field('experience_years', 'Years of experience', { type: 'number', min: 0 })}
-            {field('current_position', 'Current position', { autoComplete: 'organization-title' })}
-            {field('current_company', 'Current company', { autoComplete: 'organization' })}
-            {field('resume_url', 'Link to your CV', { type: 'url', placeholder: 'https://' })}
-            {field('portfolio_url', 'Portfolio link', { type: 'url', placeholder: 'https://' })}
-            {field('linkedin_url', 'LinkedIn profile', { type: 'url', placeholder: 'https://linkedin.com/in/' })}
+            {field('applicant_name', t.fields.name, { required: true, autoComplete: 'name' })}
+            {field('applicant_email', t.fields.email, { required: true, type: 'email', dir: 'ltr', autoComplete: 'email' })}
+            {field('applicant_phone', t.fields.phone, { type: 'tel', dir: 'ltr', autoComplete: 'tel' })}
+            {field('experience_years', t.fields.years, { type: 'number', min: 0 })}
+            {field('current_position', t.fields.position, { autoComplete: 'organization-title' })}
+            {field('current_company', t.fields.company, { autoComplete: 'organization' })}
+            {field('resume_url', t.fields.cv, { type: 'url', dir: 'ltr', placeholder: 'https://' })}
+            {field('portfolio_url', t.fields.portfolio, { type: 'url', dir: 'ltr', placeholder: 'https://' })}
+            {field('linkedin_url', t.fields.linkedin, { type: 'url', dir: 'ltr', placeholder: 'https://linkedin.com/in/' })}
             <label className="vx-field wide">
-              <span>Why this role? <small>(optional)</small></span>
+              <span>{t.fields.why} <small>{ui.optional}</small></span>
               <textarea name="cover_letter" value={applicationData.cover_letter} onChange={handleInputChange} />
             </label>
             <div className="wide">
-              <button type="submit" className="vx-btn vx-btn--primary" disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Send application'}</button>
+              <button type="submit" className="vx-btn vx-btn--primary" disabled={isSubmitting}>{isSubmitting ? ui.sending : t.send}</button>
             </div>
           </form>
         </div>

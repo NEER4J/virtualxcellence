@@ -2,36 +2,32 @@
 import { useState } from "react";
 import Out from "@/components/landing/try/Out";
 import { Rows } from "@/components/mock/Shots";
+import { useUi } from "@/i18n/client";
+import { fill, money, whole, type Currency } from "@/i18n/text";
 import { impact, type ImpactInput } from "./impact";
 
-const fields: { key: keyof ImpactInput; label: string; unit: string; max?: number }[] = [
-  { key: "volume", label: "Cases each month", unit: "cases" },
-  { key: "before", label: "Time per case", unit: "minutes" },
-  { key: "exceptions", label: "Still done by a person", unit: "%", max: 100 },
-  { key: "review", label: "Checking an automated case", unit: "minutes" },
-  { key: "rate", label: "Staff cost", unit: "$ an hour" },
-  { key: "running", label: "Running the system", unit: "$ a month" },
-];
-const num = (n: number) => Math.round(n).toLocaleString("en-CA");
-const cash = (n: number) => `$${num(n)}`;
+const fields: { key: keyof ImpactInput; max?: number }[] = [{ key: "volume" }, { key: "before" }, { key: "exceptions", max: 100 }, { key: "review" }, { key: "rate" }, { key: "running" }];
 
-const ImpactCalculator = () => {
-  const [input, setInput] = useState<ImpactInput>({ volume: 2000, before: 12, exceptions: 30, review: 1, rate: 40, running: 3000 });
-  const r = impact(input), top = Math.max(r.costBefore, r.costAfter, 1);
+/** `start` holds the values it opens with, in the currency of the version. */
+const ImpactCalculator = ({ start, currency }: { start: ImpactInput; currency: Currency }) => {
+  const t = useUi().lab.impact;
+  const [input, setInput] = useState<ImpactInput>(start);
+  const r = impact(input), top = Math.max(r.costBefore, r.costAfter, 1), less = r.saving > 0;
   const set = (key: keyof ImpactInput, raw: string, max = 1e7) => setInput((v) => ({ ...v, [key]: Math.min(max, Math.max(0, Number(raw) || 0)) }));
-  const bars: [string, number][] = [["Today", r.costBefore], ["With automation", r.costAfter]];
+  const each = (cost: number) => money(currency, cost / (input.volume || 1), 2);
+  const bars: [string, number][] = [[t.today, r.costBefore], [t.after, r.costAfter]];
 
   return (
     <div className="try lab">
       <div className="try__card">
         <div className="try__in">
-          <div className="lab__nums">{fields.map((f) => <label key={f.key}><span>{f.label}</span><span><input type="number" inputMode="decimal" min={0} max={f.max} value={input[f.key]} onChange={(e) => set(f.key, e.target.value, f.max)} /><small>{f.unit}</small></span></label>)}</div>
-          <p className="try__note">Starting values are placeholders, not results we&apos;ve achieved. Build cost isn&apos;t included: divide it by the monthly difference to see how long it takes to recover.</p>
+          <div className="lab__nums">{fields.map(({ key, max }) => <label key={key}><span>{t.fields[key].label}</span><span><input type="number" inputMode="decimal" min={0} max={max} value={input[key]} onChange={(e) => set(key, e.target.value, max)} /><small>{t.fields[key].unit}</small></span></label>)}</div>
+          <p className="try__note">{t.note}</p>
         </div>
         <Out bg="sky">
-          <p className="sh-fig" aria-live="polite"><small>Each month</small><strong>{cash(Math.abs(r.saving))} {r.saving > 0 ? "less" : "more"}</strong><small>{r.saving > 0 ? "Worth testing with a pilot" : "On these figures, leave it as it is"}</small></p>
-          <ul className="tr-bars">{bars.map(([a, v], i) => <li key={a} className={i ? "is-on" : undefined}><p><span>{a}</span><b>{cash(v)}</b></p><i><u style={{ width: `${Math.max(2, (v / top) * 100)}%` }} /></i></li>)}</ul>
-          <Rows r={[["Hours freed", num(r.hoursBefore - r.hoursAfter)], ["Cost per case", `$${(r.costBefore / (input.volume || 1)).toFixed(2)} to $${(r.costAfter / (input.volume || 1)).toFixed(2)}`]]} />
+          <p className="sh-fig" aria-live="polite"><small>{t.month}</small><strong>{fill(less ? t.less : t.more, { amount: money(currency, Math.abs(r.saving)) })}</strong><small>{less ? t.good : t.bad}</small></p>
+          <ul className="tr-bars">{bars.map(([a, v], i) => <li key={a} className={i ? "is-on" : undefined}><p><span>{a}</span><b>{money(currency, v)}</b></p><i><u style={{ width: `${Math.max(2, (v / top) * 100)}%` }} /></i></li>)}</ul>
+          <Rows r={[[t.hours, whole(currency, r.hoursBefore - r.hoursAfter)], [t.perCase, fill(t.change, { from: each(r.costBefore), to: each(r.costAfter) })]]} />
         </Out>
       </div>
     </div>

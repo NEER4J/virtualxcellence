@@ -1,19 +1,14 @@
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/SEO/JsonLd";
-import { clients, type ClientOrg } from "@/content/company";
+import { clientName } from "@/content";
+import { clientsFor, type ClientOrg } from "@/content/company";
+import { content, getLocale } from "@/i18n/server";
 import { breadcrumbs } from "@/lib/schema";
 import { ArrowIcon } from "./Icons";
 import Photo from "@/components/site/Photo";
 
-export type ButtonVariant = "primary" | "secondary" | "inverse" | "glass" | "soft";
-
-export const Button = ({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: ButtonVariant }) => (
-  <Link href={href} className={`vx-btn vx-btn--${variant}`}>
-    {children}
-    <span className="vx-btn__icon"><ArrowIcon /></span>
-  </Link>
-);
+export { Button, type ButtonVariant } from "./Button";
 
 export const TextLink = ({ href, children }: { href: string; children: ReactNode }) => (
   <Link href={href} className="vx-link">
@@ -56,8 +51,10 @@ export const Section = ({
 
 export interface Crumb { label: string; href: string }
 
-export const Trail = ({ items = [], home = "Home" }: { items?: Crumb[]; home?: string }) => (
-  <nav aria-label="Breadcrumb">
+export const Trail = ({ items = [] }: { items?: Crumb[] }) => {
+  const { home, breadcrumb } = content().ui;
+  return (
+  <nav aria-label={breadcrumb}>
     {items.length > 0 && <JsonLd data={breadcrumbs(items, home)} />}
     <ol className="vx-trail">
       <li><Link href="/">{home}</Link></li>
@@ -66,7 +63,8 @@ export const Trail = ({ items = [], home = "Home" }: { items?: Crumb[]; home?: s
       ))}
     </ol>
   </nav>
-);
+  );
+};
 
 /**
  * Page header.
@@ -153,15 +151,13 @@ export const DataTable = ({ head, rows, caption }: { head: string[]; rows: React
   </div>
 );
 
-export const LogoGrid = ({ items = clients }: { items?: ClientOrg[] }) => (
-  <ul className="vx-logos">
-    {items.map((c) => (
-      <li key={c.name}>
-        <img src={c.logo} alt={c.name} width={180} height={138} loading="lazy" />
-      </li>
-    ))}
-  </ul>
-);
+/** An organization's logo, or its name when there is no logo. */
+export const ClientLogo = ({ org, quiet }: { org: ClientOrg; /** For a repeated copy that screen readers skip. */ quiet?: boolean }) => {
+  const name = clientName(content(), org.name);
+  return org.logo ? <img src={org.logo} alt={quiet ? "" : name} width={180} height={138} loading="lazy" /> : <b>{name}</b>;
+};
+
+export const LogoGrid = ({ items = clientsFor(getLocale()) }: { items?: ClientOrg[] }) => <ul className="vx-logos">{items.map((o) => <li key={o.name}><ClientLogo org={o} /></li>)}</ul>;
 
 export interface FlowStage {
   title: string;

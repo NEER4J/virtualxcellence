@@ -1,0 +1,31 @@
+"use client";
+import { usePathname } from "next/navigation";
+import { useLocale, useUi } from "@/i18n/client";
+import { CHOICE, localePath, locales, splitPath, versions, type Locale } from "@/i18n/config";
+
+/** Pages that don't exist in every version. The switcher goes to the nearest page that does. */
+const target = (path: string, to: Locale) => {
+  if (/^\/insights\/.+/.test(path) || /^\/careers\/.+/.test(path)) return path.startsWith("/insights") ? "/insights" : "/careers";
+  return path === "/saudi-arabia-gcc" && to !== "ar" ? "/" : path;
+};
+
+/** Links to the other versions of the site. The choice is remembered, so the visitor's country never overrules it. */
+const Versions = () => {
+  const here = useLocale(), { version } = useUi(), { path } = splitPath(usePathname());
+  const remember = (l: Locale) => { document.cookie = `${CHOICE}=${l}; path=/; max-age=31536000; samesite=lax`; };
+  return (
+    <details className="vx-versions">
+      <summary aria-label={version.label}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.400 5.600 12 3z" /></svg>
+        <span lang={versions[here].lang}>{version[here]}</span>
+      </summary>
+      <ul>
+        {locales.map((l) => (
+          <li key={l}><a href={localePath(l, target(path, l))} lang={versions[l].lang} hrefLang={versions[l].lang} dir={versions[l].dir} aria-current={l === here || undefined} onClick={() => remember(l)}>{version[l]}</a></li>
+        ))}
+      </ul>
+    </details>
+  );
+};
+
+export default Versions;

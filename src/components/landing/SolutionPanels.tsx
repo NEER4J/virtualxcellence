@@ -1,17 +1,19 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
-import { Button } from "@/components/site/ui";
+import Link from "@/i18n/Link";
+import { Button } from "@/components/site/Button";
 import { solutionPhotos } from "@/content/media";
-import { solutions } from "@/content/solutions";
+import type { Solution } from "@/content/en/solutions";
+import { useUi } from "@/i18n/client";
 import Photo from "@/components/site/Photo";
 
 /** Four photo panels. The active one widens to show its services. */
-const SolutionPanels = () => {
-  const [active, setActive] = useState(solutions[0].slug);
+const SolutionPanels = ({ items }: { items: Solution[] }) => {
+  const ui = useUi();
+  const [active, setActive] = useState(items[0].slug);
   return (
     <div className="lp-panels">
-      {solutions.map((s) => {
+      {items.map((s) => {
         const open = s.slug === active;
         return (
           <article key={s.slug} className={open ? "is-open" : ""} onMouseEnter={() => setActive(s.slug)}>
@@ -26,7 +28,7 @@ const SolutionPanels = () => {
               <ul>
                 {s.services.map((x) => <li key={x.href}><Link href={x.href}>{x.title}</Link></li>)}
               </ul>
-              <Button href={`/solutions/${s.slug}`} variant="inverse">See how it works</Button>
+              <Button href={`/solutions/${s.slug}`} variant="inverse">{ui.seeHow}</Button>
             </div>
           </article>
         );

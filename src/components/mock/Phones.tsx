@@ -1,7 +1,9 @@
+"use client";
 import type { ReactNode } from "react";
 import Photo from "@/components/site/Photo";
 import { clips, media } from "@/content/media";
-import { Icon, type IconName } from "./kit";
+import { useUi } from "@/i18n/client";
+import { Ic, Icon, Two, type IconName } from "./kit";
 import type { Tone } from "./shot-types";
 
 export type PhoneId = "bank" | "shop" | "jobs" | "approve" | "gov" | "care" | "learn";
@@ -15,7 +17,8 @@ const Phone = ({ children, over, dim }: { children: ReactNode; over?: boolean; d
     </div>
   </div>
 );
-const List = ({ r }: { r: [IconName, string, string, string?][] }) => <ul className="ph__list">{r.map(([ic, a, b, c]) => <li key={a}><i><Icon n={ic} /></i><span><b>{a}</b><small>{b}</small></span>{c && <b>{c}</b>}</li>)}</ul>;
+/** One row for each icon: a name, a line under it and an amount. */
+const List = ({ icons, rows }: { icons: IconName[]; rows: string[][] }) => <ul className="ph__list">{rows.map(([a, b, c], i) => <li key={a}><i><Icon n={icons[i]} /></i><span><b>{a}</b><small>{b}</small></span><b>{c}</b></li>)}</ul>;
 const Head = ({ a, b }: { a: string; b: string }) => <p className="ph__head"><b>{a}</b><small>{b}</small></p>;
 
 const Streets = () => (
@@ -28,79 +31,77 @@ const Streets = () => (
   </svg>
 );
 
-/** Each phone shows one screen and, where there is room, one card beside it. The number is how far down the card sits, in percent. */
-export const phones: Record<PhoneId, { screen: () => ReactNode; note: [IconName, Tone, string, string, number] }> = {
-  bank: {
-    screen: () => (
-      <Phone>
-        <div className="ph__body">
-          <p className="ph__sum"><small>Everyday account</small><strong>$3,204</strong></p>
-          <p className="ph__acts">{([["send", "Send"], ["plus", "Add"], ["card", "Cards"]] as [IconName, string][]).map(([i, t], n) => <span key={t}><i className={n ? undefined : "is-on"}><Icon n={i} /></i>{t}</span>)}</p>
-          <List r={[["cart", "Greenfield", "Today", "$84"], ["truck", "City Transit", "Today", "$61"], ["store", "Corner Bakery", "Yesterday", "$9"], ["bank", "Salary", "Monday", "$2,480"]]} />
-        </div>
-      </Phone>
-    ),
-    note: ["shieldalert", "rose", "Was this you?", "$2,900 in Lisbon", 19],
-  },
-  shop: {
-    screen: () => (
-      <Phone over>
-        <div className="ph__photo"><Photo src={media.retail.src} focus="84% 60%" sizes="300px" /></div>
-        <div className="ph__body"><p className="ph__head"><b>Wool coat</b><small>$189</small></p><p className="ph__sizes">{["S", "M", "L", "XL"].map((s) => <i key={s} className={s === "M" ? "is-on" : undefined}>{s}</i>)}</p><i className="ph__cta">Add to bag</i></div>
-      </Phone>
-    ),
-    note: ["store", "mint", "Ready today", "Queen Street, 4 left", 36],
-  },
-  jobs: {
-    screen: () => (
-      <Phone over>
-        <Streets />
-        <div className="ph__body"><Head a="12 minutes" b="48 Lakeshore Road, dock 3" /><i className="ph__cta">Navigate</i></div>
-      </Phone>
-    ),
-    note: ["check", "mint", "2 of 6 delivered", "On time", 46],
-  },
-  approve: {
-    screen: () => (
-      <Phone>
-        <div className="ph__body is-mid">
-          <i className="ph__big"><Icon n="laptop" /></i>
-          <p className="ph__sum"><small>Laptop for Ines Duarte</small><strong>$1,280</strong></p>
-          <p className="ph__line"><small>Left in the budget</small><b>$6,400</b></p>
-          <i className="ph__cta">Approve</i><i className="ph__cta is-soft">Ask a question</i>
-        </div>
-      </Phone>
-    ),
-    note: ["zap", "sand", "11 approved by rule", "All under $200", 17],
-  },
-  gov: {
-    screen: () => (
-      <Phone>
-        <div className="ph__body">
-          <Head a="Business permit" b="With an officer" />
-          <ol className="ph__steps"><li className="is-ok"><i><Icon n="check" /></i>Received</li><li className="is-ok"><i><Icon n="check" /></i>Documents checked</li><li className="is-now"><i />Officer review</li><li><i />Decision</li></ol>
-          <i className="ph__cta is-soft">Ask a question</i>
-        </div>
-      </Phone>
-    ),
-    note: ["calendar", "sky", "Answer by 14 May", "By email and here", 50],
-  },
-  care: {
-    screen: () => (
-      <Phone over>
-        <div className="ph__photo"><Photo src={media.healthcare.src} focus="62% 24%" sizes="300px" /></div>
-        <div className="ph__body"><Head a="Dr. Lena Osei" b="Video visit, today at 10:20" /><i className="ph__cta"><Icon n="video" />Join</i></div>
-      </Phone>
-    ),
-    note: ["file", "mint", "Blood test", "Ready to read", 45],
-  },
-  learn: {
-    screen: () => (
-      <Phone over dim>
-        <div className="ph__photo"><Photo src={clips.classroom.src} focus="50% 30%" sizes="300px" /><i className="ph__play"><Icon n="play" /></i></div>
-        <div className="ph__body"><Head a="How cells take in water" b="Biology 11, 6 minutes" /><p className="ph__bar"><u style={{ width: "42%" }} /></p><i className="ph__cta">Take the quiz</i></div>
-      </Phone>
-    ),
-    note: ["chat", "lilac", "Captions on", "English and French", 40],
-  },
+/** The card beside the phone: its icon, its colour and how far down it sits, in percent. */
+const notes: Record<PhoneId, [IconName, Tone, number]> = {
+  bank: ["shieldalert", "rose", 19], shop: ["store", "mint", 36], jobs: ["check", "mint", 46], approve: ["zap", "sand", 17], gov: ["calendar", "sky", 50], care: ["file", "mint", 45], learn: ["chat", "lilac", 40],
 };
+
+type Texts = ReturnType<typeof useUi>["phones"];
+
+const screens: { [K in PhoneId]: (t: Texts[K]) => ReactNode } = {
+  bank: (t) => (
+    <Phone>
+      <div className="ph__body">
+        <p className="ph__sum"><small>{t.account}</small><strong>{t.balance}</strong></p>
+        <p className="ph__acts">{([["send", t.send], ["plus", t.add], ["card", t.cards]] as [IconName, string][]).map(([i, x], n) => <span key={x}><i className={n ? undefined : "is-on"}><Icon n={i} /></i>{x}</span>)}</p>
+        <List icons={["cart", "truck", "store", "bank"]} rows={t.rows} />
+      </div>
+    </Phone>
+  ),
+  shop: (t) => (
+    <Phone over>
+      <div className="ph__photo"><Photo src={media.retail.src} focus="84% 60%" sizes="300px" /></div>
+      <div className="ph__body"><Head a={t.item} b={t.price} /><p className="ph__sizes">{t.sizes.map((s, i) => <i key={s} className={i === 1 ? "is-on" : undefined}>{s}</i>)}</p><i className="ph__cta">{t.add}</i></div>
+    </Phone>
+  ),
+  jobs: (t) => (
+    <Phone over>
+      <Streets />
+      <div className="ph__body"><Head a={t.time} b={t.place} /><i className="ph__cta">{t.go}</i></div>
+    </Phone>
+  ),
+  approve: (t) => (
+    <Phone>
+      <div className="ph__body is-mid">
+        <i className="ph__big"><Icon n="laptop" /></i>
+        <p className="ph__sum"><small>{t.item}</small><strong>{t.price}</strong></p>
+        <p className="ph__line"><small>{t.budget}</small><b>{t.left}</b></p>
+        <i className="ph__cta">{t.yes}</i><i className="ph__cta is-soft">{t.question}</i>
+      </div>
+    </Phone>
+  ),
+  gov: (t) => (
+    <Phone>
+      <div className="ph__body">
+        <Head a={t.title} b={t.state} />
+        <ol className="ph__steps">{t.steps.map((x, i) => <li key={x} className={i < 2 ? "is-ok" : i === 2 ? "is-now" : undefined}><i>{i < 2 && <Icon n="check" />}</i>{x}</li>)}</ol>
+        <i className="ph__cta is-soft">{t.question}</i>
+      </div>
+    </Phone>
+  ),
+  care: (t) => (
+    <Phone over>
+      <div className="ph__photo"><Photo src={media.healthcare.src} focus="62% 24%" sizes="300px" /></div>
+      <div className="ph__body"><Head a={t.name} b={t.when} /><i className="ph__cta"><Icon n="video" />{t.join}</i></div>
+    </Phone>
+  ),
+  learn: (t) => (
+    <Phone over dim>
+      <div className="ph__photo"><Photo src={clips.classroom.src} focus="50% 30%" sizes="300px" /><i className="ph__play"><Icon n="play" /></i></div>
+      <div className="ph__body"><Head a={t.title} b={t.about} /><p className="ph__bar"><u style={{ width: "42%" }} /></p><i className="ph__cta">{t.quiz}</i></div>
+    </Phone>
+  ),
+};
+
+/** A phone with one screen, and one card beside it where there is room. The texts are in ui.phones. */
+const PhoneShot = ({ id }: { id: PhoneId }) => {
+  const texts = useUi().phones, [title, text] = texts[id].note, [icon, tone, top] = notes[id];
+  return (
+    <>
+      {(screens[id] as (t: Texts[PhoneId]) => ReactNode)(texts[id])}
+      <p className="sh-beside" style={{ top: `${top}%` }}><Ic n={icon} tone={tone} /><Two a={title} b={text} /></p>
+    </>
+  );
+};
+
+export default PhoneShot;

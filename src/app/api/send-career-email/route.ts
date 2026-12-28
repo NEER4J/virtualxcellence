@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { emailService } from '@/lib/email';
 import { createClient as createServiceClient } from '@supabase/supabase-js';
+import { isLocale } from '@/i18n/config';
 
 interface CareerApplicationData {
   applicant_name: string;
@@ -16,6 +17,8 @@ interface CareerApplicationData {
   expected_salary?: string;
   availability_date?: string;
   career_post_id: string;
+  /** The version of the site the form was sent from. */
+  locale?: string;
 }
 
 export async function POST(request: NextRequest) {
@@ -36,6 +39,7 @@ export async function POST(request: NextRequest) {
       availability_date,
       career_post_id
     } = body;
+    const locale = isLocale(body.locale) ? body.locale : 'en';
 
     // Validate required fields
     if (!applicant_name || !applicant_email || !career_post_id) {
@@ -129,8 +133,8 @@ export async function POST(request: NextRequest) {
     
     // Send both emails in parallel
     const [applicantEmailSent, adminEmailSent] = await Promise.all([
-      emailService.sendCareerApplicationConfirmation(emailData),
-      emailService.sendCareerApplicationAdminNotification(emailData)
+      emailService.sendCareerApplicationConfirmation(emailData, locale),
+      emailService.sendCareerApplicationAdminNotification(emailData, locale)
     ]);
 
     // Log email results

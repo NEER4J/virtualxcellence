@@ -2,12 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/site/Icons";
 import ShotTile from "@/components/mock/ShotTile";
+import { useUi } from "@/i18n/client";
 import type { FeatureSpec } from "@/content/landing/types";
 
 const STEP = 7000;
 
 /** Tabs across the top, one mockup with its text below. Moves on by itself until someone takes over. */
 const Explorer = ({ items }: { items: FeatureSpec[] }) => {
+  const ui = useUi();
   const [on, setOn] = useState(0);
   const [auto, setAuto] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -28,13 +30,15 @@ const Explorer = ({ items }: { items: FeatureSpec[] }) => {
   }, [auto, on, items.length]);
 
   useEffect(() => {
-    const tab = strip.current?.children[on] as HTMLElement | undefined;
-    if (tab && strip.current) strip.current.scrollTo({ left: tab.offsetLeft - 24, behavior: "smooth" });
+    const el = strip.current, tab = el?.children[on];
+    if (!el || !tab) return;
+    const a = tab.getBoundingClientRect(), b = el.getBoundingClientRect();
+    el.scrollBy({ left: document.dir === "rtl" ? a.right - b.right + 24 : a.left - b.left - 24, behavior: "smooth" });
   }, [on]);
 
   const choose = (n: number) => { setAuto(false); setOn(n); };
   const keys = (e: React.KeyboardEvent) => {
-    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    const step = (e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0) * (document.dir === "rtl" ? -1 : 1);
     if (!step) return;
     const next = (on + step + items.length) % items.length;
     choose(next);
@@ -49,7 +53,7 @@ const Explorer = ({ items }: { items: FeatureSpec[] }) => {
             <button key={i.title} type="button" role="tab" id={`tab-${n}`} aria-selected={n === on} aria-controls="xp-panel" tabIndex={n === on ? 0 : -1} className={n === on && auto ? "is-timed" : undefined} onClick={() => choose(n)}>{i.title}</button>
           ))}
         </div>
-        <button type="button" className="xp__play" aria-label={auto ? "Stop moving between tabs" : "Move between tabs automatically"} onClick={() => setAuto(!auto)}>{auto ? <PauseIcon /> : <PlayIcon />}</button>
+        <button type="button" className="xp__play" aria-label={auto ? ui.explorer.stop : ui.explorer.play} onClick={() => setAuto(!auto)}>{auto ? <PauseIcon /> : <PlayIcon />}</button>
       </div>
       <div className="xp__stage" role="tabpanel" id="xp-panel" aria-labelledby={`tab-${on}`}>
         <div className="xp__text" key={`t${on}`}>
