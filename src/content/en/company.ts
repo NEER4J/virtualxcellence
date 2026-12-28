@@ -23,9 +23,11 @@ export const clientNames: Record<string, string> = {};
 
 /** Same milestones on every page, with one consistent founding story. */
 export const history = [
-  { period: "2005", text: "Founded in India as a software development company serving small and mid-sized businesses." },
+  { period: "2004", text: "Founded in India as a software development company serving small and mid-sized businesses." },
   { period: "2009", text: "Expanded to Canada, now home to our headquarters." },
+  { period: "2013", text: "Expanded to the United States." },
   { period: "2016", text: "Added consulting and fractional CTO and CFO services." },
   { period: "2019", text: "Extended delivery into AI, automation and cloud." },
   { period: "2022", text: "Took on larger transformation programmes with enterprise clients." },
+  { period: "2025", text: "Expanded to Saudi Arabia, with an office in Riyadh." },
 ];

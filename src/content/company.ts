@@ -55,8 +55,8 @@ export const company = {
   name: "Virtual Xcellence",
   /** The address visitors end up on. Hosting redirects the version without www here, so search tags must use this one. */
   url: "https://www.virtualxcellence.com",
-  /** LinkedIn says 2005. The old site timeline said 2004. Confirm against registration papers. */
-  foundedYear: 2005,
+  /** Confirmed by the company: India 2004, Canada 2009, USA 2013, Saudi Arabia 2025. */
+  foundedYear: 2004,
   /** Current headcount and technical headcount. Null until confirmed. */
   employees: null as number | null,
   engineers: null as number | null,

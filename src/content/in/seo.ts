@@ -33,7 +33,7 @@ export const seo = entries(main, {
   "/work": { title: "Our Work: AI, Retail & Finance Projects", description: "Selected projects in retail forecasting, logistics support and banking, the organisations we've worked with, and how to speak to a reference from India." },
   "/lab": { title: "AI Innovation Lab: Try Working Demos", description: "Try a knowledge search that respects permissions, an invoice agent with bills in rupees and a before-and-after calculator. No sign-up needed." },
 
-  "/about": { title: "About Us: Technology Company, Delhi NCR", description: "Founded in India in 2005, with a delivery centre in Kaushambi, Delhi NCR, and group headquarters in Canada. Read our history and the six rules we work by." },
+  "/about": { title: "About Us: Technology Company, Delhi NCR", description: "Founded in India in 2004, with a delivery centre in Kaushambi, Delhi NCR, and group headquarters in Canada. Read our history and the six rules we work by." },
   "/about/leadership": { title: "Leadership & Engagement Leads in India", description: "Every engagement has one named lead. See how to read their CV, meet them in Delhi NCR or on a call, and speak to a reference before you sign." },
   "/about/credentials": { title: "Credentials & Vendor Due Diligence, India", description: "The Indian company you sign with, how we describe client relationships, where data sits and a ready-made request list for your vendor registration." },
   "/about/locations": { title: "India Office in Kaushambi, Delhi NCR", description: "Visit Virtual Xcellence at Angel Mega Mall, Kaushambi, Delhi NCR, or call +91 84471 00088. Plus maps and local times for our other four offices." },

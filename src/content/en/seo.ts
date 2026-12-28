@@ -36,7 +36,7 @@ export const seo: Record<string, { title: string; description: string }> = {
   "/work": { title: "Our Work: AI, Retail & Finance Projects", description: "Selected projects in retail forecasting, logistics support and banking, the organizations we've worked with, and how to speak to a reference." },
   "/lab": { title: "AI Innovation Lab: Try Working Demos", description: "Try a knowledge search that respects permissions, an invoice agent that knows when to stop, and a before-and-after calculator. No sign-up needed." },
 
-  "/about": { title: "About Our Technology Consulting Company", description: "Founded in India in 2005 and headquartered in Mississauga, Canada. Read our history, the six rules we work by and where our teams are based." },
+  "/about": { title: "About Our Technology Consulting Company", description: "Founded in India in 2004 and headquartered in Mississauga, Canada. Read our history, the six rules we work by and where our teams are based." },
   "/about/leadership": { title: "Leadership & Engagement Leads", description: "Every engagement has one named lead. See how to read their CV, interview them and call a reference before you sign with us." },
   "/about/credentials": { title: "Credentials & Supplier Due Diligence", description: "Legal entities, how we describe client relationships, security commitments and a ready-made request list for your supplier review." },
   "/about/locations": { title: "Offices in Canada, India & Saudi Arabia", description: "Five offices in Canada, India and Saudi Arabia: addresses, maps and local times for Mississauga, Calgary, Ahmic Harbour, Delhi NCR and Riyadh." },

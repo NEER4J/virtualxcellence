@@ -46,6 +46,7 @@ export const media = {
   delhiDawn: { src: img("delhi-dawn"), stock: "AdobeStock_381084841" },
   mississauga: { src: img("mississauga"), stock: "AdobeStock_296541252" },
   calgary: { src: img("calgary"), stock: "AdobeStock_377584362" },
+  newYork: { src: img("new-york"), stock: "AdobeStock_205102938" },
   ontarioLake: { src: img("ontario-lake"), stock: "AdobeStock_301215439" },
   riyadhNight: { src: img("riyadh-night"), stock: "AdobeStock_614277482" },
   gulfLead: { src: img("gulf-lead"), stock: "AdobeStock_536785123" },

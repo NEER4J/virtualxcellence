@@ -4,7 +4,7 @@ import { at } from "./change";
 
 export const company: typeof main = {
   ...main,
-  summary: "Virtual Xcellence Innovations Pvt. Ltd. is the Indian company of the Virtual Xcellence group, with its delivery centre in Kaushambi, Delhi NCR. We build software, integrate AI into existing systems, secure them and advise the people who run them. The group was founded in India in 2005 and is headquartered in Mississauga, Canada.",
+  summary: "Virtual Xcellence Innovations Pvt. Ltd. is the Indian company of the Virtual Xcellence group, with its delivery centre in Kaushambi, Delhi NCR. We build software, integrate AI into existing systems, secure them and advise the people who run them. The group was founded in India in 2004 and is headquartered in Mississauga, Canada.",
 };
 
 export const offices: Record<Location["id"], OfficeText> = {

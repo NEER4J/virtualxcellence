@@ -21,7 +21,7 @@ For readers in Saudi Arabia, the Gulf and other Arab countries: managers and tec
 - Sample people: Arabic names (سارة الحربي، خالد العتيبي، نورة القحطاني، عمر حداد، ليلى منصور، فهد الدوسري). Sample companies: neutral, clearly invented (مؤسسة النخيل للتوريدات، شركة الواحة للتقنية).
 - Sample places: Riyadh, Jeddah, Dammam, Dubai, instead of Toronto or Hamilton. Working week Sunday to Thursday. Dates Gregorian: «14 مايو».
 - Rules: where English mentions Canadian or European rules as an example, use the regional ones where they truly correspond: نظام حماية البيانات الشخصية، ضوابط الهيئة الوطنية للأمن السيبراني، البنك المركزي السعودي (ساما)، هيئة الزكاة والضريبة والجمارك. Don't claim that the company is certified or licensed in any of them.
-- Facts about the company stay facts: founded in India in 2005, headquartered in Mississauga, Canada; offices in Riyadh, Mississauga, Calgary, Ahmic Harbour, Delhi NCR.
+- Facts about the company stay facts: founded in India in 2004, headquartered in Mississauga, Canada; offices in Riyadh, Mississauga, Calgary, Ahmic Harbour, Delhi NCR.
 
 ## Glossary
 | English | Arabic |

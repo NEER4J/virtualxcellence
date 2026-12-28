@@ -7,7 +7,7 @@ In development, a yellow "Content needed" note marks each missing fact. Visitors
 
 | Finding in the review | Status | What was done |
 | --- | --- | --- |
-| 10+ and 21+ years both claimed | Fixed, confirm date | One founding year (2005) in `company.ts`, used everywhere |
+| 10+ and 21+ years both claimed | Fixed, confirm date | One founding year (2004, confirmed) in `company.ts`, used everywhere |
 | Founded in Canada or in India | Fixed, confirm | One story: founded in India, headquartered in Canada |
 | LinkedIn says US headquarters | **Needs you** | The site says Mississauga. Change the LinkedIn page to match |
 | No leadership profiles | **Needs you** | Page built at `/about/leadership`; add people to `leaders` |
@@ -36,7 +36,7 @@ In development, a yellow "Content needed" note marks each missing fact. Visitors
 
 ## Needed from the company
 
-1. Founding year, checked against registration papers (LinkedIn 2005, old site timeline 2004).
+1. Founding year: confirmed as 2004 (India). Canada 2009, USA 2013, Saudi Arabia 2025. LinkedIn still says 2005.
 2. Leaders: name, title, biography, real photograph, LinkedIn link, credentials.
 3. For each client logo: direct customer, technology partner or subcontract, and permission to show it.
 4. Case studies, ideally five: dates, scope, architecture, baseline, result, reference. This includes the evidence for the 35% and 65% figures.
