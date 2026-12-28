@@ -18,12 +18,14 @@ export interface Version {
   og: string;
   /** The name of the version in its own language, for the switcher. */
   name: string;
+  /** Who it is for, in its own language. Shown below the name in the switcher. */
+  note: string;
 }
 
 export const versions: Record<Locale, Version> = {
-  en: { prefix: "", lang: "en", dir: "ltr", og: "en_CA", name: "English" },
-  in: { prefix: "/in", lang: "en-IN", dir: "ltr", og: "en_IN", name: "India" },
-  ar: { prefix: "/ar", lang: "ar", dir: "rtl", og: "ar_SA", name: "العربية" },
+  en: { prefix: "", lang: "en", dir: "ltr", og: "en_CA", name: "English", note: "Worldwide" },
+  in: { prefix: "/in", lang: "en-IN", dir: "ltr", og: "en_IN", name: "India", note: "In English" },
+  ar: { prefix: "/ar", lang: "ar", dir: "rtl", og: "ar_SA", name: "العربية", note: "الدول العربية" },
 };
 
 const arab = "SA AE QA KW BH OM YE JO LB SY IQ PS EG LY TN DZ MA SD MR SO DJ KM".split(" ");

@@ -24,7 +24,7 @@ export const ui = {
   viewMap: "View map",
   mapOf: "Map of {place}",
   onThisPage: "On this page",
-  version: { label: "Choose a version of this site", en: "English", in: "India", ar: "العربية" },
+  version: { label: "Choose a language and region", heading: "Language and region" },
   explorer: { stop: "Stop moving between tabs", play: "Move between tabs automatically" },
   clip: { play: "Play video", pause: "Pause video" },
   screensNote: "Screens show sample data",

@@ -24,7 +24,7 @@ export const ui: Ui = {
   viewMap: "عرض الخريطة",
   mapOf: "خريطة {place}",
   onThisPage: "في هذه الصفحة",
-  version: { label: "اختر نسخة الموقع", en: "English", in: "India", ar: "العربية" },
+  version: { label: "اختر اللغة والمنطقة", heading: "اللغة والمنطقة" },
   explorer: { stop: "إيقاف التنقل التلقائي بين الأقسام", play: "تشغيل التنقل التلقائي بين الأقسام" },
   clip: { play: "تشغيل الفيديو", pause: "إيقاف الفيديو مؤقتًا" },
   screensNote: "تعرض الشاشات بيانات توضيحية",

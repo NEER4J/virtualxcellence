@@ -2,7 +2,7 @@ import Link from "@/i18n/Link";
 import { company, officesFor } from "@/content/company";
 import { content, getLocale } from "@/i18n/server";
 import { fill } from "@/i18n/text";
-import Versions from "@/components/site/Versions";
+import { VersionLinks } from "@/components/site/Versions";
 import { Button } from "@/components/site/ui";
 import { contactHref } from "@/content/topics";
 
@@ -69,6 +69,11 @@ const FooterSection = ({ ctaHeading, ctaText, buttonLabel, buttonLink = contactH
           </ul>
         </div>
       </div>
+
+      <nav className="vx-footer__langs" aria-label={c.ui.version.label}>
+        <h3>{c.ui.version.heading}</h3>
+        <VersionLinks notes />
+      </nav>
 
       <div className="vx-footer__legal">
         <p>{fill(t.rights, { year: new Date().getFullYear(), company: company.name })}</p>

@@ -152,6 +152,7 @@ const Header = ({ nav }: { nav: NavItem[] }) => {
             <img src="/assets/imgs/logo/VX-Logo.png" alt={ui.logoHome} width={148} height={36} />
           </Link>
 
+          <Versions className="is-bar" />
           <button type="button" className="vx-header__toggle" aria-expanded={mobileOpen} aria-controls="site-nav" onClick={() => setMobileOpen((v) => !v)}>
             {mobileOpen ? ui.close : ui.menu}
           </button>
