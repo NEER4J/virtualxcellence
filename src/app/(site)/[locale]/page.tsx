@@ -64,7 +64,7 @@ const Home = async ({ params }: Props) => {
           <li className="white">
             <Link href="/lab#invoice-agent">
               <span className="rows">
-                {t.cards.invoices.map(([what, amount, state], i) => <span key={what}><i>{what}</i><i>{amount}</i><i className={i === 2 ? "ask" : "ok"}>{state}</i></span>)}
+                {t.cards.invoices.map(([what, amount, state], i) => <span key={what}><i>{what}</i><i>{amount}</i><i className={i === 2 ? "stop" : "ok"}>{state}</i></span>)}
               </span>
               <b>{t.cards.invoicesLabel}</b>
             </Link>
