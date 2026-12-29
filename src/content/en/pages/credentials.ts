@@ -31,7 +31,7 @@ export const credentials = {
     intro: "These are the documents we'd expect a careful buyer to ask any supplier for, including us. Tick what you need and send it.",
     groups: [
       { title: "About the company", items: ["Corporate capability presentation", "Three recent client references", "Relevant financial and corporate documents", "Insurance and contract terms"] },
-      { title: "About the work", items: ["Technical team profiles", "A live technical demonstration", "Sample project plan and status report", "Certifications, with numbers you can verify"] },
+      { title: "About the work", items: ["Technical team profiles", "A live technical demonstration", "Sample project plan and status report", "How we protect your code and data"] },
     ],
     /** The letter that is put together from the ticked documents. */
     letter: {

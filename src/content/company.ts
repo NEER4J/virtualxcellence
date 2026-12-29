@@ -65,6 +65,7 @@ export const company = {
   phones: {
     canada: { label: "+1 905 823 7677", href: "tel:+19058237677" },
     india: { label: "+91 84471 00088", href: "tel:+918447100088" },
+    saudi: { label: "+966 55 763 1758", href: "tel:+966557631758" },
   },
   social: {
     linkedin: "https://www.linkedin.com/company/virtualxcellence/",
@@ -79,14 +80,14 @@ export const locations: Location[] = [
   { id: "mississauga", entity: "Virtual Xcellence Inc.", zone: "America/Toronto", postal: { street: "5160 Explorer Dr, Unit 30", locality: "Mississauga", region: "ON", code: "L4W 4T7", country: "CA" }, phone: company.phones.canada },
   { id: "calgary", entity: "Virtual Xcellence Canada Inc.", zone: "America/Edmonton", postal: { street: "5120 47 St NE, Unit 119", locality: "Calgary", region: "AB", code: "T3J 4K3", country: "CA" } },
   { id: "ahmic-harbour", entity: "Virtual Xcellence Canada Inc.", zone: "America/Toronto", postal: { street: "81 Ahmic Street", locality: "Ahmic Harbour", region: "ON", code: "P0A 1P0", country: "CA" } },
-  { id: "delhi", entity: "Virtual Xcellence Innovations Pvt. Ltd.", zone: "Asia/Kolkata", postal: { street: "332, 3rd Floor, Angel Corporate Plaza, Angel Mega Mall, Kaushambi", locality: "Delhi NCR", region: "Delhi NCR", country: "IN" }, phone: company.phones.india },
-  { id: "riyadh", zone: "Asia/Riyadh", postal: { street: "Salahuddin Street, Al-Malaz, P.O. Box 22680", locality: "Riyadh", region: "Riyadh", code: "11312", country: "SA" } },
+  { id: "delhi", entity: "Virtual Xcellence Innovations Pvt. Ltd.", zone: "Asia/Kolkata", postal: { street: "332, 3rd Floor, Angel Corporate Plaza, Angel Mega Mall, Kaushambi", locality: "Delhi NCR", region: "Delhi NCR", code: "201010", country: "IN" }, phone: company.phones.india },
+  { id: "riyadh", zone: "Asia/Riyadh", postal: { street: "Salahuddin Street, Al-Malaz, P.O. Box 22680", locality: "Riyadh", region: "Riyadh", code: "11312", country: "SA" }, phone: company.phones.saudi },
 ];
 
 /** Add real people only. Order is the display order. */
 export const leaders: Leader[] = [];
 
-/** Add only certifications a buyer can verify. */
+/** Add only certifications a buyer can verify. The company confirmed in December 2026 that it holds none. */
 export const certifications: Certification[] = [];
 
 const logo = (file: string) => `/assets/imgs/clients/${file}.webp`;
@@ -108,7 +109,7 @@ export const clients: ClientOrg[] = [
   { name: "Sony VAIO", logo: logo("sony-yio"), region: "international", relationship: "unconfirmed" },
   { name: "HP", logo: logo("hp"), region: "international", relationship: "unconfirmed" },
   { name: "Thales", logo: logo("thales"), region: "international", relationship: "unconfirmed" },
-  { name: "EADS", region: "international", relationship: "unconfirmed" },
+  { name: "EADS Defence & Security", logo: logo("eads"), region: "international", relationship: "unconfirmed" },
   { name: "Avis", logo: logo("avis"), region: "international", relationship: "unconfirmed" },
   { name: "MG Rover", region: "international", relationship: "unconfirmed" },
   { name: "Bank Albilad", logo: logo("albilad"), region: "gcc", relationship: "unconfirmed" },

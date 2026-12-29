@@ -79,7 +79,7 @@ export const pages: typeof main = {
       ...credentials.request,
       groups: [
         { title: "About the company", items: ["Corporate capability presentation", "Three recent client references", "Company registration, PAN and GST details", "Insurance and contract terms"] },
-        { title: "About the work", items: ["Technical team profiles", "A live technical demonstration", "Where personal data is stored, and who processes it", "Certifications, with numbers you can verify"] },
+        { title: "About the work", items: ["Technical team profiles", "A live technical demonstration", "Where personal data is stored, and who processes it", "How we protect your code and accounts"] },
       ],
     },
     safeguards: {

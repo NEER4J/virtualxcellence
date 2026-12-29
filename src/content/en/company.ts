@@ -14,7 +14,7 @@ export const offices: Record<Location["id"], OfficeText> = {
   mississauga: { country: "Canada", city: "Mississauga, Ontario", role: "Headquarters", address: ["5160 Explorer Dr, Unit 30", "Mississauga, ON L4W 4T7"] },
   calgary: { country: "Canada", city: "Calgary, Alberta", role: "Office", address: ["5120 47 St NE, Unit 119", "Calgary, AB T3J 4K3"] },
   "ahmic-harbour": { country: "Canada", city: "Ahmic Harbour, Ontario", role: "Office", address: ["81 Ahmic Street", "Ahmic Harbour, ON P0A 1P0"] },
-  delhi: { country: "India", city: "Delhi NCR", role: "Delivery centre", address: ["332, 3rd Floor, Angel Corporate Plaza", "Angel Mega Mall, Kaushambi, Delhi NCR"] },
+  delhi: { country: "India", city: "Delhi NCR", role: "Delivery centre", address: ["332, 3rd Floor, Angel Corporate Plaza", "Angel Mega Mall, Kaushambi, Delhi NCR 201010"] },
   riyadh: { country: "Saudi Arabia", city: "Riyadh", role: "Office", address: ["Salahuddin Street, Al-Malaz", "P.O. Box 22680, Riyadh 11312"] },
 };
 

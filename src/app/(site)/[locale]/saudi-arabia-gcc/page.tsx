@@ -50,7 +50,7 @@ const RegionPage = async ({ params }: Props) => {
           <p>{t.critical.text}</p>
           <Button href="/about/credentials" variant="soft">{t.critical.button}</Button>
         </Collage>
-        <ContentNeeded title="Saudi & GCC facts" items={["Riyadh office: registered entity or authorized partner, and a local phone number", "Named country manager or regional director", "In-country support hours and SLAs", "At least one named Saudi case study", "Native Arabic review of this page"]} />
+        <ContentNeeded title="Saudi & GCC facts" items={["Riyadh office: registered entity or authorized partner", "Named country manager or regional director", "In-country support hours and SLAs", "At least one named Saudi case study", "Native Arabic review of this page"]} />
         <RelatedReading path="/saudi-arabia-gcc" title={t.reading} />
         <Enquire title={t.enquire} topic="project" back={{ src: media.riyadhNight.src, focus: "50% 50%" }} />
       </main>

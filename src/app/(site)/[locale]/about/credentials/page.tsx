@@ -84,9 +84,9 @@ const CredentialsPage = async ({ params }: Props) => {
           title="Credentials"
           items={[
             "Company registration numbers for each entity",
-            "The registered company and phone number of the Riyadh office, if there are any",
+            "The registered company of the Riyadh office, if there is one",
             "Relationship type for each client logo, with permission to display it",
-            "Certifications and partner status, with certificate numbers (the old site claimed certified Zoho partner, ISO and HIPAA)",
+            "Partner status, with proof (the company holds no ISO 27001 or SOC 2 certificate, so never claim one)",
             "Employee and technical headcount",
           ]}
         />
