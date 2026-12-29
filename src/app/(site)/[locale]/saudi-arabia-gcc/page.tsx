@@ -5,7 +5,7 @@ import FooterSection from "@/components/Home/FooterSection";
 import { Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
 import { Collage, StripSteps, TrackSteps } from "@/components/landing/showcase";
 import RelatedReading from "@/components/site/RelatedReading";
-import { Button, ContentNeeded, DefinitionGrid, Flow, LogoGrid, Section } from "@/components/site/ui";
+import { Button, DefinitionGrid, Flow, LogoGrid, Section } from "@/components/site/ui";
 import { region as t } from "@/content/ar/pages/region";
 import { clientsFor } from "@/content/company";
 import { media } from "@/content/media";
@@ -50,7 +50,6 @@ const RegionPage = async ({ params }: Props) => {
           <p>{t.critical.text}</p>
           <Button href="/about/credentials" variant="soft">{t.critical.button}</Button>
         </Collage>
-        <ContentNeeded title="Saudi & GCC facts" items={["Riyadh office: registered entity or authorized partner", "Named country manager or regional director", "In-country support hours and SLAs", "At least one named Saudi case study", "Native Arabic review of this page"]} />
         <RelatedReading path="/saudi-arabia-gcc" title={t.reading} />
         <Enquire title={t.enquire} topic="project" back={{ src: media.riyadhNight.src, focus: "50% 50%" }} />
       </main>

@@ -14,10 +14,16 @@ export const leadership = {
       { tone: "soft", label: "Not the right match?", say: "Meet someone else| before you decide." },
     ],
   } as HeroSpec,
-  request: "Request leadership profiles",
+  request: "Meet your project lead",
   team: { title: "Our leadership team", linkedin: "{name} on LinkedIn" },
-  /** Shown while content/company.ts has no leaders. */
-  pending: { label: "Leadership profiles", text: "We're preparing profiles for this page.", more: "Until they're published, ask us who runs the company and who would lead your work." },
+  /** What the named lead of a project does. Shown above the steps. */
+  lead: {
+    title: "One person answers for your project",
+    text: "The same named lead is responsible from the first meeting to handover, so you always know who to call.",
+    points: ["Agrees scope, price and dates with you in writing", "Shows you working software in short stages", "Raises risks early and brings you the decisions", "Hands over code, documents and accounts in your name"],
+    note: "The same lead until handover.",
+    photos: [{ src: media.advisor.src, focus: "22% 30%" }, { src: media.pair.src, focus: "58% 46%" }, { src: media.workshop.src, focus: "78% 50%" }],
+  },
   steps: {
     title: "Before a fractional CTO or CFO starts",
     intro: "You're hiring a person's judgement, so choose the person and not just the company.",

@@ -4,7 +4,7 @@ import FooterSection from "@/components/Home/FooterSection";
 import { PhotoLinks } from "@/components/site/blocks";
 import { Band, Enquire, LandingHero, LogoStrip } from "@/components/landing/sections";
 import { Collage, Showcase, StripSteps } from "@/components/landing/showcase";
-import { Button, ContentNeeded } from "@/components/site/ui";
+import { Button } from "@/components/site/ui";
 import { company, locations, yearsInBusiness } from "@/content/company";
 import { fill } from "@/i18n/text";
 import { homeCity, media } from "@/content/media";
@@ -50,7 +50,6 @@ const AboutPage = async ({ params }: Props) => {
           items={t.links}
         />
       </Band>
-      <ContentNeeded title="Company facts" items={["Employee and technical headcount", "Real photographs of the team and offices"]} />
       <Enquire title={t.enquire} topic="project" back={homeCity[locale]} />
     </main>
     <PageSchema path="/about" type="AboutPage" />

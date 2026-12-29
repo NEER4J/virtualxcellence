@@ -48,7 +48,7 @@ export const nav: NavItem[] = [
       { title: "القيادة", href: "/about/leadership", text: "المسؤولون عن تنفيذ العمل" },
       { title: "الاعتمادات والموثوقية", href: "/about/credentials", text: "الكيانات القانونية والضمانات والتحقق من المورّد" },
       { title: "مكاتبنا", href: "/about/locations", text: "في السعودية وكندا والهند" },
-      { title: "الوظائف", href: "/careers", text: "الوظائف المتاحة" },
+      { title: "الوظائف", href: "/careers", text: "انضم إلى فريقنا" },
     ],
   },
   { title: "مقالات", href: "/insights" },

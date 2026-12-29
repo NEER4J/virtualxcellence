@@ -62,7 +62,7 @@ export const nav: NavItem[] = [
       { title: "Leadership", href: "/about/leadership", text: "The people accountable for delivery" },
       { title: "Credentials", href: "/about/credentials", text: "Legal entities, assurance and due diligence" },
       { title: "Locations", href: "/about/locations", text: "Offices in Canada, India and Saudi Arabia" },
-      { title: "Careers", href: "/careers", text: "Open roles" },
+      { title: "Careers", href: "/careers", text: "Work with us" },
     ],
   },
   { title: "Insights", href: "/insights" },

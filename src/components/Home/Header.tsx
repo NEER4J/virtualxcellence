@@ -7,7 +7,6 @@ import Photo from "@/components/site/Photo";
 import type { NavItem } from "@/content/en/nav";
 import { useUi } from "@/i18n/client";
 import { splitPath } from "@/i18n/config";
-import Versions from "@/components/site/Versions";
 import { contactHref } from "@/content/topics";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -152,7 +151,6 @@ const Header = ({ nav }: { nav: NavItem[] }) => {
             <img src="/assets/imgs/logo/VX-Logo.png" alt={ui.logoHome} width={148} height={36} />
           </Link>
 
-          <Versions className="is-bar" />
           <button type="button" className="vx-header__toggle" aria-expanded={mobileOpen} aria-controls="site-nav" onClick={() => setMobileOpen((v) => !v)}>
             {mobileOpen ? ui.close : ui.menu}
           </button>
@@ -208,7 +206,6 @@ const Header = ({ nav }: { nav: NavItem[] }) => {
               })}
             </ul>
             <span className="vx-nav__line" aria-hidden="true" />
-            <Versions />
             <Link href={contactHref("project")} className="vx-btn vx-btn--primary" onClick={close}>{ui.discuss}</Link>
           </nav>
         </div>

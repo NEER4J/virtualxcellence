@@ -154,7 +154,9 @@ export const DataTable = ({ head, rows, caption }: { head: string[]; rows: React
 /** An organization's logo, or its name when there is no logo. */
 export const ClientLogo = ({ org, quiet }: { org: ClientOrg; /** For a repeated copy that screen readers skip. */ quiet?: boolean }) => {
   const name = clientName(content(), org.name);
-  return org.logo ? <img src={org.logo} alt={quiet ? "" : name} width={180} height={138} loading="lazy" /> : <b>{name}</b>;
+  return org.logo ? <img src={org.logo} alt={quiet ? "" : name} width={180} height={138} loading="lazy" /> : (
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 5 5.6v5.2c0 4.500 2.9 8.2 7 9.7 4.1-1.500 7-5.2 7-9.7V5.6z" /><path d="m9 12 2.2 2.2L15.2 10" strokeLinecap="round" /></svg>{name}</b>
+  );
 };
 
 export const LogoGrid = ({ items = clientsFor(getLocale()) }: { items?: ClientOrg[] }) => <ul className="vx-logos">{items.map((o) => <li key={o.name}><ClientLogo org={o} /></li>)}</ul>;
@@ -194,21 +196,3 @@ export const Flow = ({ stages, boundary, foundation, caption }: { stages: FlowSt
     <figcaption>{caption}</figcaption>
   </figure>
 );
-
-/** Visible only in development: marks a fact the company still has to supply. */
-export const ContentNeeded = ({ title, items }: { title: string; items: string[] }) => {
-  if (process.env.NODE_ENV === "production") return null;
-  return (
-    <aside className="vx vx-needed">
-      <div className="container">
-        <strong>Content needed: {title}</strong>
-        <ul>
-          {items.map((i) => (
-            <li key={i}>{i}</li>
-          ))}
-        </ul>
-        <small>This note appears only in development. Add the content in src/content.</small>
-      </div>
-    </aside>
-  );
-};

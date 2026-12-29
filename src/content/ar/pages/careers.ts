@@ -11,15 +11,15 @@ export const careers = {
       { tone: "white", label: "عمل يصل إلى المستخدمين", say: "تُطلق شفرتك على مراحل| يختبرها المستخدمون." },
       { tone: "dark", label: "مسؤول واحد لكل مشروع", say: "تعرف دائمًا| من يتخذ القرار." },
       { tone: "glass", label: "أين نعمل", say: "الرياض وميسيساغا وكالغاري| وأهميك هاربر ودلهي الكبرى.", href: "/about/locations" },
-      { tone: "soft", label: "لم تجد ما يناسبك؟", say: "عرّفنا بنفسك| على أي حال.", href: "#open-roles" },
+      { tone: "soft", label: "يسعدنا أن نسمع منك", say: "عرّفنا بنفسك| في أي وقت.", href: "#open-roles" },
     ],
   } as HeroSpec,
   seeRoles: "عرض الوظائف المتاحة",
   roles: {
     title: "الوظائف المتاحة",
-    none: { title: "لا توجد وظائف متاحة حاليًا", text: "يمكنك مع ذلك أن تعرّفنا بنفسك. أرسل سيرتك الذاتية، وأخبرنا بما تود العمل عليه." },
-    failed: { title: "تعذّر تحميل الوظائف المتاحة", text: "حاول مرة أخرى بعد دقائق، أو راسلنا لتسأل عن الوظائف المتاحة." },
-    email: "راسلنا",
+    /** Shown in place of the list when there are no roles. */
+    hello: { title: "عرّفنا بنفسك", text: "أخبرنا بما تتقنه وما تود العمل عليه.", people: ["مهندسون", "محللون", "مستشارون"] },
+    email: "أرسل سيرتك الذاتية",
     /** Subject of the email someone starts from this page. */
     subject: "الوظائف",
   },

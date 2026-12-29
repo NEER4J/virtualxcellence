@@ -84,7 +84,8 @@
   .rise { animation: ld-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 62%; }
   .ld-steps > .ld-back, .ld-enquire > .ld-back { inset: -8% 0; animation: ld-drift linear both; animation-timeline: view(); }
 } }
-@keyframes ld-rise { from { opacity: 0; transform: translateY(56px); } }
+/* Movement only: text is never hidden, so printouts, previews and quick scrolling show no gaps. */
+@keyframes ld-rise { from { transform: translateY(22px); } }
 @keyframes ld-drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
 @media (prefers-reduced-motion: reduce) { .ld-cards { animation: none !important; } .ld-tools .lp-marquee ul, .ld-logos .lp-marquee ul { animation: none !important; } .ld-tools .lp-marquee, .ld-logos .lp-marquee { overflow-x: auto; } }
 

@@ -11,15 +11,15 @@ export const careers = {
       { tone: "white", label: "Work that ships", say: "Your code goes live| in stages people can test." },
       { tone: "dark", label: "One lead per project", say: "You always know| who decides." },
       { tone: "glass", label: "Where we work", say: "Mississauga, Calgary,| Ahmic Harbour and Delhi NCR.", href: "/about/locations" },
-      { tone: "soft", label: "Nothing that fits?", say: "Introduce yourself| anyway.", href: "#open-roles" },
+      { tone: "soft", label: "Say hello", say: "Introduce yourself| any time.", href: "#open-roles" },
     ],
   } as HeroSpec,
   seeRoles: "See open roles",
   roles: {
     title: "Open roles",
-    none: { title: "No open roles right now", text: "You can still introduce yourself. Send us your CV and tell us what you'd like to work on." },
-    failed: { title: "We couldn't load the open roles", text: "Please try again in a few minutes, or email us to ask what's open." },
-    email: "Email us",
+    /** Shown in place of the list when there are no roles. */
+    hello: { title: "Introduce yourself", text: "Tell us what you do well and what you'd like to work on.", people: ["Engineers", "Analysts", "Consultants"] },
+    email: "Send your CV",
     /** Subject of the email someone starts from this page. */
     subject: "Careers",
   },

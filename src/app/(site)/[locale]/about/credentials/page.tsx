@@ -5,7 +5,7 @@ import { Enquire, EnquireButton, LandingHero } from "@/components/landing/sectio
 import { RequestPack } from "@/components/landing/Play";
 import { Showcase } from "@/components/landing/showcase";
 import { Aside } from "@/components/site/blocks";
-import { Button, ContentNeeded, DataTable, DefinitionGrid, LogoGrid, Section } from "@/components/site/ui";
+import { Button, DataTable, DefinitionGrid, LogoGrid, Section } from "@/components/site/ui";
 import { certifications, clientsFor, company, officesFor, type Relationship } from "@/content/company";
 import { media } from "@/content/media";
 import { openPage } from "@/i18n/server";
@@ -80,16 +80,6 @@ const CredentialsPage = async ({ params }: Props) => {
             <DataTable head={t.certifications.head} rows={certifications.map((x) => [x.name, x.issuer, x.reference, x.validUntil || ""])} />
           </Section>
         )}
-        <ContentNeeded
-          title="Credentials"
-          items={[
-            "Company registration numbers for each entity",
-            "The registered company of the Riyadh office, if there is one",
-            "Relationship type for each client logo, with permission to display it",
-            "Partner status, with proof (the company holds no ISO 27001 or SOC 2 certificate, so never claim one)",
-            "Employee and technical headcount",
-          ]}
-        />
 
         <Section title={t.request.title} intro={t.request.intro}>
           <RequestPack email={company.email} groups={t.request.groups} t={t.request.letter} />

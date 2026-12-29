@@ -2,9 +2,9 @@ import { companyBoxes, withPhotos } from "@/content/landing/plans";
 import type { Metadata } from "next";
 import FooterSection from "@/components/Home/FooterSection";
 import { Band, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
-import { StripSteps } from "@/components/landing/showcase";
-import { PhotoLinks, Statement } from "@/components/site/blocks";
-import { CheckList, ContentNeeded, Section } from "@/components/site/ui";
+import { Collage, StripSteps } from "@/components/landing/showcase";
+import { PhotoLinks } from "@/components/site/blocks";
+import { CheckList, Section } from "@/components/site/ui";
 import { findService } from "@/content";
 import { leaders } from "@/content/company";
 import { clips, servicePhotos } from "@/content/media";
@@ -45,9 +45,12 @@ const LeadershipPage = async ({ params }: Props) => {
             </ul>
           </Section>
         ) : (
-          <Statement {...t.pending} />
+          <Collage photos={t.lead.photos} note={t.lead.note}>
+            <h2>{t.lead.title}</h2>
+            <p>{t.lead.text}</p>
+            <CheckList items={t.lead.points} />
+          </Collage>
         )}
-        <ContentNeeded title="Leadership profiles" items={["Founder and each executive: name, title, short biography", "Professional photograph (not stock)", "LinkedIn profile link", "Credentials, especially for the people offered as fractional CTO and CFO"]} />
         <StripSteps {...t.steps} />
         <Band title={t.services}>
           <PhotoLinks

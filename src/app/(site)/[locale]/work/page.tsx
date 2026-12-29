@@ -4,7 +4,7 @@ import FooterSection from "@/components/Home/FooterSection";
 import { Anatomy } from "@/components/landing/Play";
 import { Band, Chapters, Enquire, EnquireButton, LandingHero } from "@/components/landing/sections";
 import DemoTiles from "@/components/site/lab/DemoTiles";
-import { Button, ContentNeeded, LogoGrid } from "@/components/site/ui";
+import { Button, LogoGrid } from "@/components/site/ui";
 import { clips, workPhotos } from "@/content/media";
 import { contactHref } from "@/content/topics";
 import Rich from "@/i18n/Rich";
@@ -29,7 +29,6 @@ const WorkPage = async ({ params }: Props) => {
     finance: finance.title,
   };
   const hero = { ...t.hero, cards: t.hero.cards.map((x) => ({ ...x, label: fill(x.label, facts), ...(x.big ? { big: fill(x.big, facts) } : {}) })) };
-  const incomplete = c.engagements.filter((e) => !e.caseStudy);
   return (
     <div className="body-wrapper">
       <main>
@@ -49,9 +48,6 @@ const WorkPage = async ({ params }: Props) => {
             visual: c.shots.work[i],
           }))}
         />
-        {incomplete.length > 0 && (
-          <ContentNeeded title={`${incomplete.length} full case studies (aim for five)`} items={incomplete.map((e) => `${e.title}: ${c.evidence.join(", ").toLowerCase()}`)} />
-        )}
         <Band id="references" title={t.references.title} intro={<Rich text={t.references.intro} link="vx-link" />}>
           <LogoGrid />
         </Band>

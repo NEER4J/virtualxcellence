@@ -97,7 +97,6 @@ export const pages: typeof main = {
   leadership: {
     ...leadership,
     hero: { ...leadership.hero, lead: "Every engagement has one named lead. You can see their background and meet them first, at our Delhi NCR office or on a call." },
-    pending: { ...leadership.pending, more: "Until they're published, ask us who runs the company in India and who would lead your work." },
     steps: { ...leadership.steps, items: at(leadership.steps.items, { 3: { title: "Put it in writing", text: "Agree days per month, days in your office, decision rights and notice period." } }) },
     enquire: { title: "Meet the people first", text: "Tell us what you need led and in which city. We'll introduce the person we'd put forward." },
   },

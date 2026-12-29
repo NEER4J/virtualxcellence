@@ -111,7 +111,7 @@ export const clients: ClientOrg[] = [
   { name: "Thales", logo: logo("thales"), region: "international", relationship: "unconfirmed" },
   { name: "EADS Defence & Security", logo: logo("eads"), region: "international", relationship: "unconfirmed" },
   { name: "Avis", logo: logo("avis"), region: "international", relationship: "unconfirmed" },
-  { name: "MG Rover", region: "international", relationship: "unconfirmed" },
+  { name: "MG Rover", logo: logo("mg-rover"), region: "international", relationship: "unconfirmed" },
   { name: "Bank Albilad", logo: logo("albilad"), region: "gcc", relationship: "unconfirmed" },
   { name: "Jarir Bookstore", logo: logo("jarir"), region: "gcc", relationship: "unconfirmed" },
   { name: "Saudi Paper Group", logo: logo("saudi-paper"), region: "gcc", relationship: "unconfirmed" },

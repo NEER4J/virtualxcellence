@@ -13,28 +13,9 @@ const target = (path: string, to: Locale) => {
 /** The choice is remembered, so the visitor's country never overrules it. */
 const remember = (l: Locale) => { document.cookie = `${CHOICE}=${l}; path=/; max-age=31536000; samesite=lax`; };
 
-/** Plain links to every version of this page. `notes` adds who each one is for. */
-export const VersionLinks = ({ notes }: { notes?: boolean }) => {
-  const here = useLocale(), { path } = splitPath(usePathname());
-  return (
-    <ul>
-      {locales.map((l) => {
-        const v = versions[l];
-        return (
-          <li key={l}>
-            <a href={localePath(l, target(path, l))} lang={v.lang} hrefLang={v.lang} aria-current={l === here || undefined} onClick={() => remember(l)}>
-              <bdi>{v.name}</bdi>{notes && <small><bdi>{v.note}</bdi></small>}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
-};
-
-/** The button with a globe in the header. Works without JavaScript too. */
-const Versions = ({ className = "" }: { className?: string }) => {
-  const here = useLocale(), { version } = useUi(), box = useRef<HTMLDetailsElement>(null);
+/** Language and region, in the last line of the footer. The list opens upwards. Works without JavaScript too. */
+const Versions = () => {
+  const here = useLocale(), { version } = useUi(), { path } = splitPath(usePathname()), box = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const shut = (e: Event) => {
@@ -52,12 +33,23 @@ const Versions = ({ className = "" }: { className?: string }) => {
   }, []);
 
   return (
-    <details className={`vx-versions ${className}`.trim()} ref={box}>
+    <details className="vx-versions" ref={box}>
       <summary aria-label={`${version.label}: ${versions[here].name}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" /></svg>
         <span lang={versions[here].lang}>{versions[here].name}</span>
       </summary>
-      <VersionLinks notes />
+      <ul>
+        {locales.map((l) => {
+          const v = versions[l];
+          return (
+            <li key={l}>
+              <a href={localePath(l, target(path, l))} lang={v.lang} hrefLang={v.lang} aria-current={l === here || undefined} onClick={() => remember(l)}>
+                <bdi>{v.name}</bdi><small><bdi>{v.note}</bdi></small>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </details>
   );
 };

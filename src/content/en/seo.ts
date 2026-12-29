@@ -40,7 +40,7 @@ export const seo: Record<string, { title: string; description: string }> = {
   "/about/leadership": { title: "Leadership & Engagement Leads", description: "Every engagement has one named lead. See how to read their CV, interview them and call a reference before you sign with us." },
   "/about/credentials": { title: "Credentials & Supplier Due Diligence", description: "Legal entities, how we describe client relationships, security commitments and a ready-made request list for your supplier review." },
   "/about/locations": { title: "Offices in Canada, India & Saudi Arabia", description: "Five offices in Canada, India and Saudi Arabia: addresses, maps and local times for Mississauga, Calgary, Ahmic Harbour, Delhi NCR and Riyadh." },
-  "/careers": { title: "Careers in AI, Software & Consulting", description: "Open roles for engineers, analysts and consultants in Canada and India. See what you'd work on, how we work and how to apply or introduce yourself." },
+  "/careers": { title: "Careers in AI, Software & Consulting", description: "For engineers, analysts and consultants in Canada, India and Saudi Arabia. See what you'd work on, how we work and how to apply or introduce yourself." },
   "/contact": { title: "Contact Us & Book a Consultation", description: "Tell us what you're trying to fix. We'll say whether we can help and suggest a first step. Offices in Mississauga, Calgary and Delhi NCR." },
   "/insights": { title: "Insights on AI, Cloud, Security & Cost", description: "Practical guides on AI projects, software contracts, cloud costs, security and Canadian rules, with worked examples and linked sources." },
 

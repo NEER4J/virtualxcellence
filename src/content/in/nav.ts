@@ -20,7 +20,7 @@ export const nav: NavItem[] = at(main, {
     intro: "Our Indian company, and how to check us out.",
     children: at(x.children || [], {
       2: { title: "Locations", href: "/about/locations", text: "Delhi NCR, and offices in Canada and Saudi Arabia" },
-      3: { title: "Careers", href: "/careers", text: "Open roles in India and Canada" },
+      3: { title: "Careers", href: "/careers", text: "Work with us in India or Canada" },
     }),
   }),
 });
